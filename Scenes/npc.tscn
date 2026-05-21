@@ -1,0 +1,36 @@
+[gd_scene load_steps=5 format=3 uid="uid://dojkoueujfgeo"]
+
+[ext_resource type="Script" uid="uid://ot1n43t6swf8" path="res://Scripts/npc.gd" id="1_xxsvc"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_6atyd"]
+animations = []
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xxsvc"]
+size = Vector2(40, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_acqhf"]
+size = Vector2(23, 20)
+
+[node name="NPC" type="CharacterBody2D"]
+y_sort_enabled = true
+script = ExtResource("1_xxsvc")
+nome_personaggio = ""
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -14)
+scale = Vector2(3, 3)
+sprite_frames = SubResource("SpriteFrames_6atyd")
+animation = &""
+
+[node name="Profondita" type="CollisionShape2D" parent="."]
+position = Vector2(1, 6)
+shape = SubResource("RectangleShape2D_xxsvc")
+
+[node name="ChatBoxPadre" type="Area2D" parent="."]
+position = Vector2(7.5, -7.5)
+
+[node name="ChatBox" type="CollisionShape2D" parent="ChatBoxPadre"]
+position = Vector2(-7.5, -7.5)
+scale = Vector2(3, 3)
+shape = SubResource("RectangleShape2D_acqhf")
+debug_color = Color(0, 0.595942, 0.722788, 0.42)

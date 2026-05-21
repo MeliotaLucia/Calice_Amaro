@@ -1,4 +1,4 @@
-[gd_scene load_steps=36 format=4 uid="uid://b150yn4bnqned"]
+[gd_scene load_steps=37 format=4 uid="uid://b150yn4bnqned"]
 
 [ext_resource type="Texture2D" uid="uid://caqnl0vtm2j5s" path="res://Assets/Images/Tiles/Water_Tile.png" id="1_7uu5i"]
 [ext_resource type="Texture2D" uid="uid://d3e37e5et1uf3" path="res://Assets/Images/Tiles/Beach_Tile.png" id="2_ep7v4"]
@@ -11,6 +11,7 @@
 [ext_resource type="Texture2D" uid="uid://kggmyxtypnb2" path="res://Assets/Images/Characters/NPC/Sheep.png" id="9_jhj7x"]
 [ext_resource type="Resource" uid="uid://ij6ujwgp66jk" path="res://Assets/Dialogues/dialogo_di_prova.dialogue" id="10_5lgp2"]
 [ext_resource type="Texture2D" uid="uid://coer25vdsj68q" path="res://Assets/Images/Characters/NPC/Skeleton.png" id="10_p17ka"]
+[ext_resource type="Texture2D" uid="uid://c0b0k2clkokje" path="res://Assets/Images/Decorations/House_1_Wood_Base_Blue.png" id="12_5lgp2"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_lwa1k"]
 texture = ExtResource("1_7uu5i")
@@ -248,3 +249,9 @@ nome_personaggio = "Scheletro"
 animazioni_personalizzate = SubResource("SpriteFrames_ucyjx")
 risorsa_dialogo = ExtResource("10_5lgp2")
 titolo_dialogo = "inizio_omar"
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+
+[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D"]
+position = Vector2(340, 67)
+texture = ExtResource("12_5lgp2")

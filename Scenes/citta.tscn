@@ -1,4 +1,4 @@
-[gd_scene load_steps=35 format=4 uid="uid://b150yn4bnqned"]
+[gd_scene load_steps=36 format=4 uid="uid://b150yn4bnqned"]
 
 [ext_resource type="Texture2D" uid="uid://caqnl0vtm2j5s" path="res://Assets/Images/Tiles/Water_Tile.png" id="1_7uu5i"]
 [ext_resource type="Texture2D" uid="uid://d3e37e5et1uf3" path="res://Assets/Images/Tiles/Beach_Tile.png" id="2_ep7v4"]
@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://c7o23oknsaym3" path="res://Assets/Images/Tiles/Water_Middle.png" id="7_7v2wh"]
 [ext_resource type="PackedScene" uid="uid://dojkoueujfgeo" path="res://Scenes/npc.tscn" id="8_ep7v4"]
 [ext_resource type="Texture2D" uid="uid://kggmyxtypnb2" path="res://Assets/Images/Characters/NPC/Sheep.png" id="9_jhj7x"]
+[ext_resource type="Resource" uid="uid://ij6ujwgp66jk" path="res://Assets/Dialogues/dialogo_di_prova.dialogue" id="10_5lgp2"]
 [ext_resource type="Texture2D" uid="uid://coer25vdsj68q" path="res://Assets/Images/Characters/NPC/Skeleton.png" id="10_p17ka"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_lwa1k"]
@@ -237,10 +238,13 @@ tile_set = SubResource("TileSet_rq73k")
 
 [node name="NPC" parent="." instance=ExtResource("8_ep7v4")]
 position = Vector2(416, 187)
-nome_personaggio = "Pecora"
 animazioni_personalizzate = SubResource("SpriteFrames_hedhl")
+risorsa_dialogo = ExtResource("10_5lgp2")
+titolo_dialogo = "inizio_pecora"
 
 [node name="NPC2" parent="." instance=ExtResource("8_ep7v4")]
-position = Vector2(338, 208)
+position = Vector2(117, 297)
 nome_personaggio = "Scheletro"
 animazioni_personalizzate = SubResource("SpriteFrames_ucyjx")
+risorsa_dialogo = ExtResource("10_5lgp2")
+titolo_dialogo = "inizio_omar"

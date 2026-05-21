@@ -8,9 +8,6 @@ var sta_parlando: bool = false
 var npc_con_cui_sto_parlando: Node2D = null
 @onready var animatedSprite2D: AnimatedSprite2D = $AnimatedSprite2D
 @onready var chat_box: Area2D = $ChatBox
-@onready var panel_dialogo: Panel = $Camera2D/Panel
-@onready var nome_npc_label: RichTextLabel = $Camera2D/Panel/NomeNPC
-@onready var testo_dialogo_label: RichTextLabel = $Camera2D/Panel/TestoDialogo
 
 
 func _ready() -> void:
@@ -79,8 +76,6 @@ func chat() -> void:
 
 func chiudi_dialogo() -> void:
 	sta_parlando = false
-	panel_dialogo.visible = false
-	
 	if npc_vicini.size() > 0:
 		var npc_corrente = npc_vicini[0]
 		if npc_corrente.has_method("finisci_parlare"):

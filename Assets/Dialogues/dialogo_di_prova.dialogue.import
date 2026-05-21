@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=15
+type="Resource"
+uid="uid://ij6ujwgp66jk"
+path="res://.godot/imported/dialogo_di_prova.dialogue-9870b4babed7e702b872ac5cce0fa169.tres"
+
+[deps]
+
+source_file="res://Assets/Dialogues/dialogo_di_prova.dialogue"
+dest_files=["res://.godot/imported/dialogo_di_prova.dialogue-9870b4babed7e702b872ac5cce0fa169.tres"]
+
+[params]
+
+defaults=true

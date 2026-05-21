@@ -5,6 +5,7 @@ var last_direction: Vector2 = Vector2.RIGHT
 var chatbox_offset: Vector2
 var npc_vicini: Array[Node2D] = []
 var sta_parlando: bool = false
+var npc_con_cui_sto_parlando: Node2D = null
 @onready var animatedSprite2D: AnimatedSprite2D = $AnimatedSprite2D
 @onready var chat_box: Area2D = $ChatBox
 @onready var panel_dialogo: Panel = $Camera2D/Panel
@@ -15,6 +16,7 @@ var sta_parlando: bool = false
 func _ready() -> void:
 	chatbox_offset = chat_box.position
 	chat_box.monitoring = true
+	DialogueManager.dialogue_ended.connect(_on_dialogo_finito)
 
 func _physics_process(_delta: float) -> void:
 	if Input.is_action_just_pressed("chat"):
@@ -65,21 +67,15 @@ func update_chat_box_offset() -> void:
 
 func chat() -> void:
 	if sta_parlando:
-		chiudi_dialogo()
 		return
-	elif npc_vicini.size() > 0:
-		velocity = Vector2.ZERO
-		var npc_corrente = npc_vicini[0]
-		if npc_corrente.has_method("inizia_parlare"):
-			npc_corrente.inizia_parlare()
+	if npc_vicini.size() > 0:
+		npc_con_cui_sto_parlando = npc_vicini[0]
+		if npc_con_cui_sto_parlando.risorsa_dialogo and npc_con_cui_sto_parlando.titolo_dialogo != "":
+			velocity = Vector2.ZERO
 			sta_parlando = true
-			panel_dialogo.visible = true
-			if "nome_personaggio" in npc_corrente:
-				nome_npc_label.text = npc_corrente.nome_personaggio
-			else:
-				nome_npc_label.text = "Sconosciuto"
-			testo_dialogo_label.text = "Ciao Osammà! Benvenuto nel villaggio. Come va la produzione di sidro?"
-
+			if npc_con_cui_sto_parlando.has_method("inizia_parlare"):
+				npc_con_cui_sto_parlando.inizia_parlare()
+			DialogueManager.show_dialogue_balloon(npc_con_cui_sto_parlando.risorsa_dialogo, npc_con_cui_sto_parlando.titolo_dialogo)
 
 func chiudi_dialogo() -> void:
 	sta_parlando = false
@@ -94,9 +90,14 @@ func _on_chat_box_body_entered(body: Node2D) -> void:
 	if body != self: # non è sè stesso
 		if not npc_vicini.has(body):
 			npc_vicini.append(body)
-			print("NPC entrato nell'area di interazione")
 
 func _on_chat_box_body_exited(body: Node2D) -> void:
 	if npc_vicini.has(body):
 		npc_vicini.erase(body)
-		print("NPC uscito dall'area di interazione")
+		
+func _on_dialogo_finito(_resource: DialogueResource) -> void:
+	sta_parlando = false
+	if npc_con_cui_sto_parlando != null:
+		if npc_con_cui_sto_parlando.has_method("finisci_parlare"):
+			npc_con_cui_sto_parlando.finisci_parlare()
+		npc_con_cui_sto_parlando = null

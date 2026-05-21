@@ -18,4 +18,3 @@ func carica_mappa(nuova_mappa_scena: PackedScene, posizione_giocatore: Vector2) 
 	player.global_position = posizione_giocatore
 	remove_child(player)
 	mappa_istanziata.call_deferred("add_child", player)
-	print("Mappa caricata crazy")

@@ -1,0 +1,12 @@
+~ inizio_pecora
+Pecora: Beeee! Benvenuto nel mio pascolo, straniero.
+Pecora: L'erba del vicino è sempre più verde, dovremmo mangiarla!
+=> END
+
+~ inizio_omar
+Omar: Ehi Osammà! Ti servono delle mele fresche?
+- Sì, grazie!
+	Omar: Ottimo, ecco a te!
+- No, sono a posto.
+	Omar: Va bene, passa più tardi.
+=> END

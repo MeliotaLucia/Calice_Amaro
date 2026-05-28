@@ -3,12 +3,18 @@ extends CharacterBody2D
 const SPEED = 500.0
 var last_direction: Vector2 = Vector2.RIGHT
 var chatbox_offset: Vector2
-var npc_vicini: Array[Node2D] = []
+var npc_vicini: Array[CharacterBody2D] = []
+var objects: Array[Node2D] = []
 var sta_parlando: bool = false
 var npc_con_cui_sto_parlando: Node2D = null
 @onready var animatedSprite2D: AnimatedSprite2D = $AnimatedSprite2D
 @onready var chat_box: Area2D = $ChatBox
 
+#DA CANCELLARE ALLA FINE; SERVE SOLO PER AVERE LA POSIZIONE QUANDO CLICCO P
+func _input(event: InputEvent) -> void:
+	if event is InputEventKey and event.pressed and event.keycode == KEY_P:
+		print("Coordinate attuali: Vector2", global_position)
+		print("Arrotondato: Vector2", global_position.round())
 
 func _ready() -> void:
 	chatbox_offset = chat_box.position
@@ -18,6 +24,8 @@ func _ready() -> void:
 func _physics_process(_delta: float) -> void:
 	if Input.is_action_just_pressed("chat"):
 		chat()
+	if Input.is_action_just_pressed("interagisci"):
+		interagisci()
 	if sta_parlando:
 		velocity = Vector2.ZERO
 		move_and_slide()
@@ -56,7 +64,7 @@ func update_chat_box_offset() -> void:
 	var x := chatbox_offset.x
 	var y := chatbox_offset.y
 	
-	match last_direction: #switch
+	match last_direction:
 		Vector2.RIGHT: chat_box.position = Vector2(x,y)
 		Vector2.LEFT: chat_box.position = Vector2(-x,y)
 		Vector2.UP: chat_box.position = Vector2(y,-x)
@@ -74,6 +82,16 @@ func chat() -> void:
 				npc_con_cui_sto_parlando.inizia_parlare()
 			DialogueManager.show_dialogue_balloon(npc_con_cui_sto_parlando.risorsa_dialogo, npc_con_cui_sto_parlando.titolo_dialogo)
 
+func interagisci() -> void:
+	if objects.is_empty():
+		return
+	if objects[0] == null or not is_instance_valid(objects[0]):
+		objects.clear()
+		return
+	if objects.size() > 0:
+		if objects[0].has_method("interagisci"):
+			objects[0].interagisci()
+
 func chiudi_dialogo() -> void:
 	sta_parlando = false
 	if npc_vicini.size() > 0:
@@ -82,14 +100,30 @@ func chiudi_dialogo() -> void:
 			npc_corrente.finisci_parlare()
 
 func _on_chat_box_body_entered(body: Node2D) -> void:
-	if body != self: # non è sè stesso
-		if not npc_vicini.has(body):
-			npc_vicini.append(body)
+	if body != self:
+		var nome = smistaElementi(body.name)
+		match nome:
+			"npc": if not npc_vicini.has(body): npc_vicini.append(body)
+			"letto": if not objects.has(body): objects.append(body)
+			"casa": if not objects.has(body): objects.append(body)
+
+func smistaElementi(nome: String) -> String:
+	if nome.begins_with("npc"):
+		return "npc"
+	elif nome.begins_with("casa"):
+		return "casa"
+	elif nome.begins_with("letto"):
+		return "letto"
+	else:
+		return ""
 
 func _on_chat_box_body_exited(body: Node2D) -> void:
-	if npc_vicini.has(body):
-		npc_vicini.erase(body)
-		
+	var nome = smistaElementi(body.name)
+	match nome:
+		"npc": if npc_vicini.has(body): npc_vicini.erase(body)
+		"letto": if objects.has(body): objects.erase(body)
+		"casa": if not objects.has(body): objects.append(body)
+
 func _on_dialogo_finito(_resource: DialogueResource) -> void:
 	sta_parlando = false
 	if npc_con_cui_sto_parlando != null:

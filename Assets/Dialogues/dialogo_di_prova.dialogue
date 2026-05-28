@@ -1,12 +1,54 @@
 ~ inizio_pecora
-Pecora: Beeee! Benvenuto nel mio pascolo, straniero. 
-Pecora: L'erba del vicino è sempre più verde, dovremmo mangiarla!
+if StatoGioco.personaggi_ascoltati_oggi.has("Pecora") == false
+	Pecora: Beeee! Benvenuto nel mio pascolo, straniero. 
+	Pecora: L'erba del vicino è sempre più verde, dovremmo mangiarla!
+	set StatoGioco.personaggi_ascoltati_oggi.append("Pecora")
+else
+	Pecora: Ti ho già detto che l'erba è verde, sono una pecora, non è che dico tanto.
 => END
 
 ~ inizio_omar
-Omar: Ehi Osammà! Ti servono delle mele fresche?
-- Sì, grazie!
-	Omar: Ottimo, ecco a te!
-- No, sono a posto.
-	Omar: Va bene, passa più tardi.
-=> END
+if StatoGioco.personaggi_ascoltati_oggi.has("Omar") == false
+	# Usiamo un'etichetta interna per creare il punto di ritorno del ciclo
+	~ loop_spiegazione_omar
+	match StatoGioco.ottieni_momento_attuale()
+		when "LUNEDI_1":
+			Omar: Oggi è lunedì DELLA PRIMA SETTIMANA.
+		when "MARTEDI_1":
+			Omar: Oggi è martedì della prima settimana.
+		when "MERCOLEDI_1":
+			Omar: Oggi è MERCOLEDI_1 DELLA PRIMA SETTIMANA.
+		when "GIOVEDI_1":
+			Omar: Oggi è GIOVEDI_1 della prima settimana.
+		when "VENERDI_1":
+			Omar: Oggi è VENERDI_1 DELLA PRIMA SETTIMANA.
+		when "SABATO_1":
+			Omar: Oggi è SABATO_1 della prima settimana.
+		when "DOMENICA_1":
+			Omar: Oggi è DOMENICA_1 DELLA PRIMA SETTIMANA.
+		when "LUNEDI_2":
+			Omar: Oggi è LUNEDI_2 DELLA SECONDA SETTIMANA.
+		when "MARTEDI_2":
+			Omar: Oggi è MARTEDI_2 della seconda settimana.
+		when "MERCOLEDI_2":
+			Omar: Oggi è MERCOLEDI_2 DELLA SECONDA SETTIMANA.
+		when "GIOVEDI_2":
+			Omar: Oggi è GIOVEDI_2 della seconda settimana.
+		when "VENERDI_2":
+			Omar: Oggi è VENERDI_2 DELLA SECONDA SETTIMANA.
+		when "SABATO_2":
+			Omar: Oggi è SABATO_2 della seconda settimana.
+		when "DOMENICA_2":
+			Omar: Oggi è DOMENICA_2 della seconda settimana.
+	Omar: Hai capito cosa dobbiamo fare?
+	- Sì, ho capito tutto.
+		Omar: Ottimo. Allora ci aggiorniamo domani!
+		set StatoGioco.personaggi_ascoltati_oggi.append("Omar")
+		=> END
+	- Puoi ripetere?
+		Omar: Va bene, ti rilancio la spiegazione... ascolta bene stavolta!
+		#Dice al codice di saltare indietro all'etichetta sopra
+		=> loop_spiegazione_omar
+else
+	Omar: Ti ho già detto tutto per oggi Osammà! Concentrati sulla tua missione.
+	=> END

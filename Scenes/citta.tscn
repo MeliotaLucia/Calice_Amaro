@@ -1,6 +1,8 @@
-[gd_scene load_steps=37 format=4 uid="uid://b150yn4bnqned"]
+[gd_scene load_steps=42 format=4 uid="uid://b150yn4bnqned"]
 
 [ext_resource type="Texture2D" uid="uid://caqnl0vtm2j5s" path="res://Assets/Images/Tiles/Water_Tile.png" id="1_7uu5i"]
+[ext_resource type="Script" uid="uid://d4j73oppaj4uw" path="res://Scripts/citta.gd" id="1_7v2wh"]
+[ext_resource type="PackedScene" uid="uid://d3m5u4vcnx3lu" path="res://Scenes/fadeAnimation.tscn" id="2_arl07"]
 [ext_resource type="Texture2D" uid="uid://d3e37e5et1uf3" path="res://Assets/Images/Tiles/Beach_Tile.png" id="2_ep7v4"]
 [ext_resource type="Texture2D" uid="uid://cta3ifmpjex2h" path="res://Assets/Images/Tiles/Cliff_Tile.png" id="3_s3k2p"]
 [ext_resource type="Texture2D" uid="uid://cg43andix6h0c" path="res://Assets/Images/Tiles/FarmLand_Tile.png" id="4_jhj7x"]
@@ -12,8 +14,9 @@
 [ext_resource type="Resource" uid="uid://ij6ujwgp66jk" path="res://Assets/Dialogues/dialogo_di_prova.dialogue" id="10_5lgp2"]
 [ext_resource type="Texture2D" uid="uid://coer25vdsj68q" path="res://Assets/Images/Characters/NPC/Skeleton.png" id="10_p17ka"]
 [ext_resource type="Texture2D" uid="uid://c0b0k2clkokje" path="res://Assets/Images/Decorations/House_1_Wood_Base_Blue.png" id="12_5lgp2"]
+[ext_resource type="Script" uid="uid://cfnjmd2rkxeg7" path="res://Scripts/casaOsamma.gd" id="13_arl07"]
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_lwa1k"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_arl07"]
 texture = ExtResource("1_7uu5i")
 0:0/0 = 0
 1:0/0 = 0
@@ -32,7 +35,7 @@ texture = ExtResource("1_7uu5i")
 1:5/0 = 0
 2:5/0 = 0
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_arl07"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_hedhl"]
 texture = ExtResource("2_ep7v4")
 0:0/0 = 0
 1:0/0 = 0
@@ -48,7 +51,7 @@ texture = ExtResource("2_ep7v4")
 1:2/0 = 0
 2:2/0 = 0
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_hedhl"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_1rboj"]
 texture = ExtResource("3_s3k2p")
 0:0/0 = 0
 1:0/0 = 0
@@ -67,7 +70,7 @@ texture = ExtResource("3_s3k2p")
 1:5/0 = 0
 2:5/0 = 0
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_1rboj"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_1aa0t"]
 texture = ExtResource("4_jhj7x")
 0:0/0 = 0
 1:0/0 = 0
@@ -79,26 +82,26 @@ texture = ExtResource("4_jhj7x")
 1:2/0 = 0
 2:2/0 = 0
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_1aa0t"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_2dlhm"]
 texture = ExtResource("5_p17ka")
 0:0/0 = 0
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_2dlhm"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_8ck0b"]
 texture = ExtResource("6_5lgp2")
 0:0/0 = 0
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_8ck0b"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_rq73k"]
 texture = ExtResource("7_7v2wh")
 0:0/0 = 0
 
 [sub_resource type="TileSet" id="TileSet_rq73k"]
-sources/0 = SubResource("TileSetAtlasSource_lwa1k")
-sources/1 = SubResource("TileSetAtlasSource_arl07")
-sources/2 = SubResource("TileSetAtlasSource_hedhl")
-sources/3 = SubResource("TileSetAtlasSource_1rboj")
-sources/4 = SubResource("TileSetAtlasSource_1aa0t")
-sources/5 = SubResource("TileSetAtlasSource_2dlhm")
-sources/6 = SubResource("TileSetAtlasSource_8ck0b")
+sources/0 = SubResource("TileSetAtlasSource_arl07")
+sources/1 = SubResource("TileSetAtlasSource_hedhl")
+sources/2 = SubResource("TileSetAtlasSource_1rboj")
+sources/3 = SubResource("TileSetAtlasSource_1aa0t")
+sources/4 = SubResource("TileSetAtlasSource_2dlhm")
+sources/5 = SubResource("TileSetAtlasSource_8ck0b")
+sources/6 = SubResource("TileSetAtlasSource_rq73k")
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_5lgp2"]
 atlas = ExtResource("9_jhj7x")
@@ -224,8 +227,15 @@ animations = [{
 "speed": 10.0
 }]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7v2wh"]
+size = Vector2(16, 34)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5lgp2"]
+size = Vector2(67, 31)
+
 [node name="Citta" type="Node2D"]
 y_sort_enabled = true
+script = ExtResource("1_7v2wh")
 
 [node name="Terreno" type="TileMapLayer" parent="."]
 use_parent_material = true
@@ -237,21 +247,36 @@ y_sort_enabled = true
 use_parent_material = true
 tile_set = SubResource("TileSet_rq73k")
 
-[node name="NPC" parent="." instance=ExtResource("8_ep7v4")]
+[node name="npcPecora" parent="." instance=ExtResource("8_ep7v4")]
 position = Vector2(416, 187)
 animazioni_personalizzate = SubResource("SpriteFrames_hedhl")
 risorsa_dialogo = ExtResource("10_5lgp2")
 titolo_dialogo = "inizio_pecora"
 
-[node name="NPC2" parent="." instance=ExtResource("8_ep7v4")]
+[node name="npcScheletro" parent="." instance=ExtResource("8_ep7v4")]
 position = Vector2(117, 297)
 nome_personaggio = "Scheletro"
 animazioni_personalizzate = SubResource("SpriteFrames_ucyjx")
 risorsa_dialogo = ExtResource("10_5lgp2")
 titolo_dialogo = "inizio_omar"
 
-[node name="StaticBody2D" type="StaticBody2D" parent="."]
+[node name="casaOsamma" type="StaticBody2D" parent="."]
+y_sort_enabled = true
+script = ExtResource("13_arl07")
 
-[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D"]
+[node name="FadeAnimation" parent="casaOsamma" instance=ExtResource("2_arl07")]
+
+[node name="Sprite2D" type="Sprite2D" parent="casaOsamma"]
 position = Vector2(340, 67)
 texture = ExtResource("12_5lgp2")
+
+[node name="porta" type="Area2D" parent="casaOsamma"]
+
+[node name="collisioneporta" type="CollisionShape2D" parent="casaOsamma/porta"]
+position = Vector2(332, 106)
+shape = SubResource("RectangleShape2D_7v2wh")
+
+[node name="profondita" type="CollisionShape2D" parent="casaOsamma"]
+y_sort_enabled = true
+position = Vector2(341.5, 102.5)
+shape = SubResource("RectangleShape2D_5lgp2")

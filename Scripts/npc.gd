@@ -21,9 +21,3 @@ func inizia_parlare() -> void:
 
 func finisci_parlare() -> void:
 	animatedSprite2D.play("idle")
-
-func _on_collision_shape_2d_child_entered_tree(node: Node) -> void:
-	if Input.is_action_just_pressed("chat"):
-		StatoGioco.avanza_giorno()
-		if StatoGioco.is_DOMENICA():
-			StatoGioco.avanza_settimana()

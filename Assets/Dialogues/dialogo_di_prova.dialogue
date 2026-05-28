@@ -40,8 +40,6 @@ if StatoGioco.personaggi_ascoltati_oggi.has("Omar") == false
 			Omar: Oggi è SABATO_2 della seconda settimana.
 		when "DOMENICA_2":
 			Omar: Oggi è DOMENICA_2 della seconda settimana.
-		when _:
-			Omar: Boh
 	Omar: Hai capito cosa dobbiamo fare?
 	- Sì, ho capito tutto.
 		Omar: Ottimo. Allora ci aggiorniamo domani!

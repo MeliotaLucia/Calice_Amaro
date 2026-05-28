@@ -1,0 +1,11 @@
+[gd_scene load_steps=3 format=3 uid="uid://d2gj7dxotdxch"]
+
+[ext_resource type="PackedScene" uid="uid://bxebqsj0ueqvs" path="res://Scenes/osammà.tscn" id="1_l756w"]
+[ext_resource type="Script" uid="uid://c7t5x2dssq15h" path="res://Scripts/main_game.gd" id="1_pu3va"]
+
+[node name="main_game" type="Node2D"]
+script = ExtResource("1_pu3va")
+
+[node name="MappaAttuale" type="Node2D" parent="."]
+
+[node name="Osammà" parent="." instance=ExtResource("1_l756w")]

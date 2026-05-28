@@ -1,7 +1,11 @@
+@warning_ignore("int_as_enum_without_cast")
 extends Node
 
+var player: CharacterBody2D = null
+var mappa_attuale_container: Node2D = null
+
 var personaggi_ascoltati_oggi: Array = []
-enum Giorni {
+enum Giorno {
 	LUNEDI,
 	MARTEDI,
 	MERCOLEDI,
@@ -10,7 +14,7 @@ enum Giorni {
 	SABATO,
 	DOMENICA
 }
-var giorno_corrente = Giorni.LUNEDI
+var giorno_corrente = Giorno.LUNEDI
 enum Settimana {
 	PRIMA,
 	SECONDA,
@@ -22,24 +26,47 @@ var settimana_corrente = Settimana.PRIMA
 func ottieni_momento_attuale() -> String:
 	var stringa_giorno = ""
 	match giorno_corrente:
-		Giorni.LUNEDI: stringa_giorno = "LUNEDI"
-		Giorni.MARTEDI: stringa_giorno = "MARTEDI"
-		Giorni.MERCOLEDI: stringa_giorno = "MERCOLEDI"
-		Giorni.GIOVEDI: stringa_giorno = "GIOVEDI"
-		Giorni.VENERDI: stringa_giorno = "VENERDI"
-		Giorni.SABATO: stringa_giorno = "SABATO"
-		Giorni.DOMENICA: stringa_giorno = "DOMENICA"
+		Giorno.LUNEDI: stringa_giorno = "LUNEDI"
+		Giorno.MARTEDI: stringa_giorno = "MARTEDI"
+		Giorno.MERCOLEDI: stringa_giorno = "MERCOLEDI"
+		Giorno.GIOVEDI: stringa_giorno = "GIOVEDI"
+		Giorno.VENERDI: stringa_giorno = "VENERDI"
+		Giorno.SABATO: stringa_giorno = "SABATO"
+		Giorno.DOMENICA: stringa_giorno = "DOMENICA"
 	if settimana_corrente == Settimana.PRIMA:
 		return stringa_giorno + "_1"
-	else:
+	elif settimana_corrente == Settimana.SECONDA:
 		return stringa_giorno + "_2"
+	else:
+		return stringa_giorno + "_N"
 
 func avanza_giorno() -> void:
-	giorno_corrente += 1
+	if giorno_corrente >= Giorno.LUNEDI and giorno_corrente < Giorno.DOMENICA:
+		giorno_corrente += 1 as Giorno
+	elif giorno_corrente == Giorno.DOMENICA:
+		giorno_corrente = Giorno.LUNEDI
 	personaggi_ascoltati_oggi.clear()
 
 func avanza_settimana() -> void:
-	settimana_corrente += 1
+	settimana_corrente += 1 as Settimana
 	
-func is_DOMENICA() -> bool:
-	return giorno_corrente == Giorni.DOMENICA
+func is_LUNEDI() -> bool:
+	return giorno_corrente == Giorno.LUNEDI
+
+func carica_mappa(nuova_mappa_scena: PackedScene, posizione_giocatore: Vector2) -> void:
+	if player == null or mappa_attuale_container == null:
+		print("Errore: Player o Container null!")
+		return
+	for figlio in mappa_attuale_container.get_children():
+		figlio.queue_free()
+	var mappa_istanziata = nuova_mappa_scena.instantiate()
+	if mappa_istanziata == null:
+		print("ATTENZIONE: Impossibile istanziare la mappa")
+		return
+	mappa_attuale_container.add_child(mappa_istanziata)
+	player.global_position = posizione_giocatore
+	if player.get_parent() != null:
+		player.get_parent().remove_child(player)
+	mappa_istanziata.call_deferred("add_child", player)
+	if get_tree().paused:
+		get_tree().paused = false

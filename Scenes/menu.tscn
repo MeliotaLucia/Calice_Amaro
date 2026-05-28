@@ -1,0 +1,94 @@
+[gd_scene load_steps=9 format=3 uid="uid://bl4xe670ty6yx"]
+
+[ext_resource type="Texture2D" uid="uid://dy6a5rpgpya10" path="res://Assets/Images/IntroMenu/menu.png" id="1_1rerr"]
+[ext_resource type="Script" uid="uid://bi1i8h110tbdt" path="res://Scripts/menu.gd" id="1_xhh6f"]
+[ext_resource type="Texture2D" uid="uid://8f4u88f6ngxp" path="res://Assets/Images/IntroMenu/titolo.png" id="3_q3rjx"]
+[ext_resource type="Texture2D" uid="uid://ckwr0iff6bvp5" path="res://Assets/Images/IntroMenu/start.png" id="4_6swd7"]
+[ext_resource type="Texture2D" uid="uid://dx2yx3twwkjhg" path="res://Assets/Images/IntroMenu/continua.png" id="5_7qvly"]
+[ext_resource type="Texture2D" uid="uid://rlesbqn6xumr" path="res://Assets/Images/IntroMenu/impostazioni.png" id="6_rfqti"]
+[ext_resource type="Texture2D" uid="uid://x884cvlawt4m" path="res://Assets/Images/IntroMenu/crediti.png" id="7_g8i7c"]
+[ext_resource type="Texture2D" uid="uid://bc2ub5n7nj3yi" path="res://Assets/Images/IntroMenu/esci.png" id="8_23t3j"]
+
+[node name="Menu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_xhh6f")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+texture_repeat = 2
+layout_mode = 1
+offset_right = 2318.0
+offset_bottom = 651.0
+texture = ExtResource("1_1rerr")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="MenuEffettivo" type="CanvasLayer" parent="."]
+
+[node name="NameGioco" type="TextureRect" parent="MenuEffettivo"]
+offset_left = 207.0
+offset_top = 15.0
+offset_right = 930.0
+offset_bottom = 191.0
+texture = ExtResource("3_q3rjx")
+expand_mode = 1
+
+[node name="start" type="TextureButton" parent="MenuEffettivo"]
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 413.0
+offset_top = 200.0
+offset_right = -468.0
+offset_bottom = -373.0
+texture_normal = ExtResource("4_6swd7")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="continua" type="TextureButton" parent="MenuEffettivo"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 416.0
+offset_top = 278.0
+offset_right = -468.0
+offset_bottom = -293.0
+grow_horizontal = 2
+grow_vertical = 2
+texture_normal = ExtResource("5_7qvly")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="settings" type="TextureButton" parent="MenuEffettivo"]
+offset_left = 420.0
+offset_top = 360.0
+offset_right = 690.0
+offset_bottom = 431.0
+texture_normal = ExtResource("6_rfqti")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="crediti" type="TextureButton" parent="MenuEffettivo"]
+offset_left = 422.0
+offset_top = 438.0
+offset_right = 691.0
+offset_bottom = 512.0
+texture_normal = ExtResource("7_g8i7c")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="exit" type="TextureButton" parent="MenuEffettivo"]
+offset_left = 427.0
+offset_top = 518.0
+offset_right = 698.0
+offset_bottom = 589.0
+texture_normal = ExtResource("8_23t3j")
+ignore_texture_size = true
+stretch_mode = 0
+
+[connection signal="pressed" from="MenuEffettivo/start" to="." method="_on_start_pressed"]
+[connection signal="pressed" from="MenuEffettivo/exit" to="." method="_on_exit_pressed"]

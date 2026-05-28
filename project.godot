@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Calice_Amaro"
-run/main_scene="uid://d2gj7dxotdxch"
+run/main_scene="uid://bnnyf0fkwsobm"
 config/features=PackedStringArray("4.4", "Forward Plus")
 config/icon="res://icon.svg"
 
@@ -27,6 +27,8 @@ runtime/balloon_path="uid://dlbrpt6024vth"
 [display]
 
 window/size/mode=2
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
 
 [editor_plugins]
 

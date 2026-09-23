@@ -1,7 +1,8 @@
-[gd_scene load_steps=3 format=3 uid="uid://d2gj7dxotdxch"]
+[gd_scene load_steps=4 format=3 uid="uid://d2gj7dxotdxch"]
 
 [ext_resource type="PackedScene" uid="uid://bxebqsj0ueqvs" path="res://Scenes/osammà.tscn" id="1_l756w"]
 [ext_resource type="Script" uid="uid://c7t5x2dssq15h" path="res://Scripts/main_game.gd" id="1_pu3va"]
+[ext_resource type="Script" uid="uid://ce2b2d8eq3pfk" path="res://Scripts/interfaccia_ui.gd" id="3_0e3vx"]
 
 [node name="main_game" type="Node2D"]
 y_sort_enabled = true
@@ -11,3 +12,90 @@ script = ExtResource("1_pu3va")
 
 [node name="Osammà" parent="." instance=ExtResource("1_l756w")]
 scale = Vector2(2, 2)
+
+[node name="InterfacciaUI" type="CanvasLayer" parent="."]
+process_mode = 3
+layer = 100
+script = ExtResource("3_0e3vx")
+
+[node name="Menu" type="Button" parent="InterfacciaUI"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -53.0
+offset_bottom = 31.0
+grow_horizontal = 0
+text = "Menu"
+
+[node name="PulsanteMenu" type="PanelContainer" parent="InterfacciaUI"]
+process_mode = 3
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -126.0
+offset_top = -166.5
+offset_right = 126.0
+offset_bottom = 166.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="InterfacciaUI/PulsanteMenu"]
+layout_mode = 2
+theme_override_constants/separation = -35
+
+[node name="Riprendi" type="Button" parent="InterfacciaUI/PulsanteMenu/VBoxContainer"]
+process_mode = 3
+custom_minimum_size = Vector2(150, 10)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 6
+text = "Riprendi"
+
+[node name="Opzioni" type="Button" parent="InterfacciaUI/PulsanteMenu/VBoxContainer"]
+process_mode = 3
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 6
+text = "Opzioni"
+
+[node name="Ritorna al Menu" type="Button" parent="InterfacciaUI/PulsanteMenu/VBoxContainer"]
+process_mode = 3
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 6
+text = "Ritorna al Menu"
+
+[node name="Esci dal gioco" type="Button" parent="InterfacciaUI/PulsanteMenu/VBoxContainer"]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 6
+text = "Esci dal gioco"
+
+[node name="PopupEsci" type="ConfirmationDialog" parent="InterfacciaUI/PulsanteMenu"]
+title = ""
+size = Vector2i(231, 100)
+ok_button_text = "Si"
+dialog_text = "Sei sicuro di voler chiudere?"
+dialog_hide_on_ok = false
+cancel_button_text = "No"
+
+[node name="PopupRitorno" type="ConfirmationDialog" parent="InterfacciaUI/PulsanteMenu"]
+title = ""
+size = Vector2i(379, 106)
+ok_button_text = "Si"
+dialog_text = "Sei sicuro di volere tornare al menù principale?"
+dialog_hide_on_ok = false
+cancel_button_text = "No"
+
+[connection signal="pressed" from="InterfacciaUI/Menu" to="." method="_on_menu_pressed"]
+[connection signal="pressed" from="InterfacciaUI/PulsanteMenu/VBoxContainer/Riprendi" to="." method="_on_riprendi_pressed"]
+[connection signal="pressed" from="InterfacciaUI/PulsanteMenu/VBoxContainer/Ritorna al Menu" to="." method="_on_ritorna_al_menu_pressed"]
+[connection signal="pressed" from="InterfacciaUI/PulsanteMenu/VBoxContainer/Esci dal gioco" to="." method="_on_esci_pressed"]
+[connection signal="confirmed" from="InterfacciaUI/PulsanteMenu/PopupEsci" to="." method="_on_popup_esci_confirmed"]
+[connection signal="confirmed" from="InterfacciaUI/PulsanteMenu/PopupRitorno" to="." method="_on_popup_ritorno_confirmed"]

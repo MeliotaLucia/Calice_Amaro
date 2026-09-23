@@ -11,4 +11,7 @@ func avvia_caricamento() -> void:
 	tween.finished.connect(_on_caricamento_completato)
 
 func _on_caricamento_completato() -> void:
-	get_tree().change_scene_to_file("res://Scenes/main_game.tscn")
+	if StatoGioco.scena_destinazione != "":
+		get_tree().change_scene_to_file(StatoGioco.scena_destinazione)
+	else:
+		get_tree().change_scene_to_file("res://Scenes/main_game.tscn")

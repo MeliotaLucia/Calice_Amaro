@@ -7,14 +7,27 @@ var npc_vicini: Array[CharacterBody2D] = []
 var objects: Array[Node2D] = []
 var sta_parlando: bool = false
 var npc_con_cui_sto_parlando: Node2D = null
+var limite_min: Vector2 = Vector2(-INF, -INF)
+var limite_max: Vector2 = Vector2(INF, INF)
 @onready var animatedSprite2D: AnimatedSprite2D = $AnimatedSprite2D
 @onready var chat_box: Area2D = $ChatBox
+@onready var camera_2d: Camera2D = $Camera2D
 
 #DA CANCELLARE ALLA FINE; SERVE SOLO PER AVERE LA POSIZIONE QUANDO CLICCO P
 func _input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and event.keycode == KEY_P:
 		print("Coordinate attuali: Vector2", global_position)
 		print("Arrotondato: Vector2", global_position.round())
+
+func imposta_limiti_camera(mappa_tile: TileMapLayer) -> void:
+	if camera_2d and mappa_tile:
+		camera_2d.imposta_limiti_con_mappa(mappa_tile)
+		
+		var rettangolo: Rect2i = mappa_tile.get_used_rect()
+		var dimensione_cella: Vector2i = mappa_tile.tile_set.tile_size
+		
+		limite_min = Vector2(rettangolo.position.x * dimensione_cella.x, rettangolo.position.y * dimensione_cella.y)
+		limite_max = Vector2(rettangolo.end.x * dimensione_cella.x, rettangolo.end.y * dimensione_cella.y)
 
 func _ready() -> void:
 	chatbox_offset = chat_box.position
@@ -34,6 +47,9 @@ func _physics_process(_delta: float) -> void:
 	process_movement()
 	process_animation()
 	move_and_slide()
+	var margine: float = 16.0 
+	position.x = clamp(position.x, limite_min.x + margine, limite_max.x - margine)
+	position.y = clamp(position.y, limite_min.y + margine, limite_max.y - margine)
 
 func process_movement() -> void:
 	var direction := Input.get_vector("sinistra", "destra", "sopra", "sotto")

@@ -9,7 +9,7 @@ func _process(delta: float) -> void:
 	sfondo.position.x = fmod(scorrimento_x, sfondo.texture.get_width())
 
 func _on_start_pressed() -> void:
-	get_tree().change_scene_to_file("res://Scenes/caricamento.tscn")
+	StatoGioco.vai_a_scena_con_caricamento("res://Scenes/main_game.tscn")
 
 func _on_exit_pressed() -> void:
 	get_tree().quit()

@@ -3,6 +3,8 @@ extends Node
 
 var player: CharacterBody2D = null
 var mappa_attuale_container: Node2D = null
+var giorno_corrente: Giorno = Giorno.LUNEDI
+var settimana_corrente: Settimana = Settimana.PRIMA
 
 var personaggi_ascoltati_oggi: Array = []
 enum Giorno {
@@ -14,14 +16,12 @@ enum Giorno {
 	SABATO,
 	DOMENICA
 }
-var giorno_corrente = Giorno.LUNEDI
 enum Settimana {
 	PRIMA,
 	SECONDA,
 	TERZA,
 	QUARTA
 }
-var settimana_corrente = Settimana.PRIMA
 
 func ottieni_momento_attuale() -> String:
 	var stringa_giorno = ""
@@ -42,13 +42,14 @@ func ottieni_momento_attuale() -> String:
 
 func avanza_giorno() -> void:
 	if giorno_corrente >= Giorno.LUNEDI and giorno_corrente < Giorno.DOMENICA:
-		giorno_corrente += 1 as Giorno
+		giorno_corrente = (giorno_corrente + 1) as Giorno
 	elif giorno_corrente == Giorno.DOMENICA:
 		giorno_corrente = Giorno.LUNEDI
 	personaggi_ascoltati_oggi.clear()
 
 func avanza_settimana() -> void:
-	settimana_corrente += 1 as Settimana
+	if settimana_corrente < Settimana.QUARTA:
+		settimana_corrente = (settimana_corrente + 1) as Settimana
 	
 func is_LUNEDI() -> bool:
 	return giorno_corrente == Giorno.LUNEDI
@@ -70,3 +71,10 @@ func carica_mappa(nuova_mappa_scena: PackedScene, posizione_giocatore: Vector2) 
 	mappa_istanziata.call_deferred("add_child", player)
 	if get_tree().paused:
 		get_tree().paused = false
+
+# Percorso della scena a cui andare dopo la barra di caricamento
+var scena_destinazione: String = ""
+func vai_a_scena_con_caricamento(percorso_scena: String) -> void:
+	scena_destinazione = percorso_scena
+	get_tree().paused = false
+	get_tree().change_scene_to_file("res://Scenes/caricamento.tscn")

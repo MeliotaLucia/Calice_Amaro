@@ -5,6 +5,7 @@ var player: CharacterBody2D = null
 var mappa_attuale_container: Node2D = null
 var giorno_corrente: Giorno = Giorno.LUNEDI
 var settimana_corrente: Settimana = Settimana.PRIMA
+var nodo_main_game: Node2D = null
 
 var personaggi_ascoltati_oggi: Array = []
 enum Giorno {
@@ -58,6 +59,8 @@ func carica_mappa(nuova_mappa_scena: PackedScene, posizione_giocatore: Vector2) 
 	if player == null or mappa_attuale_container == null:
 		print("Errore: Player o Container null!")
 		return
+	if player.has_method("resetta_interazioni"):
+		player.resetta_interazioni()
 	for figlio in mappa_attuale_container.get_children():
 		figlio.queue_free()
 	var mappa_istanziata = nuova_mappa_scena.instantiate()
@@ -69,6 +72,10 @@ func carica_mappa(nuova_mappa_scena: PackedScene, posizione_giocatore: Vector2) 
 	if player.get_parent() != null:
 		player.get_parent().remove_child(player)
 	mappa_istanziata.call_deferred("add_child", player)
+	
+	# RICALCOLO DEI LIMITI E CAMERA PER LA NUOVA STANZA
+	if nodo_main_game and nodo_main_game.has_method("aggiorna_limiti_per_mappa_corrente"):
+		nodo_main_game.call_deferred("aggiorna_limiti_per_mappa_corrente")
 	if get_tree().paused:
 		get_tree().paused = false
 

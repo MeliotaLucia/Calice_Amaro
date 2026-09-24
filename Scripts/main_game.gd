@@ -11,8 +11,8 @@ extends Node2D
 func _ready() -> void:
 	StatoGioco.player = player
 	StatoGioco.mappa_attuale_container = mappa_attuale_container
+	StatoGioco.nodo_main_game = self
 	StatoGioco.carica_mappa(scena_citta, Vector2(100, 100))
-	aggiorna_limiti_per_mappa_corrente()
 	pannello_menu.visible = false
 
 func aggiorna_limiti_per_mappa_corrente() -> void:

@@ -1,6 +1,6 @@
 [gd_scene load_steps=15 format=4 uid="uid://52t0p0qf2gje"]
 
-[ext_resource type="Script" uid="uid://b30pnk4xr4au6" path="res://Scripts/casa_fuori.gd" id="3_1qp7v"]
+[ext_resource type="Script" uid="uid://dlosubghnjsk8" path="res://Scripts/casa_interattiva.gd" id="3_5r2up"]
 [ext_resource type="Texture2D" uid="uid://cg43andix6h0c" path="res://Assets/Images/Tiles/FarmLand_Tile.png" id="4_p8j1e"]
 [ext_resource type="Texture2D" uid="uid://da6lqagct0ron" path="res://Assets/Images/Tiles/Path_Middle.png" id="6_12ua3"]
 [ext_resource type="Texture2D" uid="uid://c6af0vj5p3in" path="res://Assets/Images/Decorations/bed.png" id="7_nbmt1"]
@@ -48,7 +48,9 @@ tile_map_data = PackedByteArray("AAAAAAAAAAABAAEAAAAAAAEAAAABAAEAAAAAAAIAAAABAAE
 tile_set = SubResource("TileSet_35std")
 
 [node name="casaFuori" type="StaticBody2D" parent="."]
-script = ExtResource("3_1qp7v")
+script = ExtResource("3_5r2up")
+scena_destinazione = "uid://b150yn4bnqned"
+posizione_arrivo = Vector2(327, 126)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="casaFuori"]
 position = Vector2(102, 444.5)

@@ -99,14 +99,18 @@ func chat() -> void:
 			DialogueManager.show_dialogue_balloon(npc_con_cui_sto_parlando.risorsa_dialogo, npc_con_cui_sto_parlando.titolo_dialogo)
 
 func interagisci() -> void:
+	objects = objects.filter(func(obj): return is_instance_valid(obj))
 	if objects.is_empty():
 		return
-	if objects[0] == null or not is_instance_valid(objects[0]):
-		objects.clear()
-		return
-	if objects.size() > 0:
-		if objects[0].has_method("interagisci"):
-			objects[0].interagisci()
+	var oggetto_bersaglio = objects[0]
+	if oggetto_bersaglio.has_method("interagisci"):
+		oggetto_bersaglio.interagisci()
+
+func resetta_interazioni() -> void:
+	objects.clear()
+	npc_vicini.clear()
+	sta_parlando = false
+	npc_con_cui_sto_parlando = null
 
 func chiudi_dialogo() -> void:
 	sta_parlando = false
@@ -116,12 +120,16 @@ func chiudi_dialogo() -> void:
 			npc_corrente.finisci_parlare()
 
 func _on_chat_box_body_entered(body: Node2D) -> void:
-	if body != self:
-		var nome = smistaElementi(body.name)
-		match nome:
-			"npc": if not npc_vicini.has(body): npc_vicini.append(body)
-			"letto": if not objects.has(body): objects.append(body)
-			"casa": if not objects.has(body): objects.append(body)
+	if body == self:
+		return
+	var nome = smistaElementi(body.name)
+	match nome:
+		"npc":
+			if not npc_vicini.has(body):
+				npc_vicini.append(body)
+		"letto", "casa":
+			if not objects.has(body):
+				objects.append(body)
 
 func smistaElementi(nome: String) -> String:
 	if nome.begins_with("npc"):
@@ -136,9 +144,12 @@ func smistaElementi(nome: String) -> String:
 func _on_chat_box_body_exited(body: Node2D) -> void:
 	var nome = smistaElementi(body.name)
 	match nome:
-		"npc": if npc_vicini.has(body): npc_vicini.erase(body)
-		"letto": if objects.has(body): objects.erase(body)
-		"casa": if not objects.has(body): objects.append(body)
+		"npc":
+			if npc_vicini.has(body):
+				npc_vicini.erase(body)
+		"letto", "casa":
+			if objects.has(body):
+				objects.erase(body)
 
 func _on_dialogo_finito(_resource: DialogueResource) -> void:
 	sta_parlando = false

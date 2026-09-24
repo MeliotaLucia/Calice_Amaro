@@ -97,7 +97,14 @@ func chat() -> void:
 			if npc_con_cui_sto_parlando.has_method("inizia_parlare"):
 				npc_con_cui_sto_parlando.inizia_parlare()
 			DialogueManager.show_dialogue_balloon(npc_con_cui_sto_parlando.risorsa_dialogo, npc_con_cui_sto_parlando.titolo_dialogo)
-
+		else:
+			print("Test: parlo con ", npc_con_cui_sto_parlando.nome_personaggio, " (nessun file dialogo)")
+			sta_parlando = true
+			velocity = Vector2.ZERO
+			if npc_con_cui_sto_parlando.has_method("inizia_parlare"):
+				npc_con_cui_sto_parlando.inizia_parlare()
+			await get_tree().create_timer(2.0).timeout
+			chiudi_dialogo()
 func interagisci() -> void:
 	objects = objects.filter(func(obj): return is_instance_valid(obj))
 	if objects.is_empty():

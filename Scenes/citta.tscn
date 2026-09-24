@@ -1,4 +1,4 @@
-[gd_scene load_steps=36 format=4 uid="uid://b150yn4bnqned"]
+[gd_scene load_steps=39 format=4 uid="uid://b150yn4bnqned"]
 
 [ext_resource type="Script" uid="uid://d4j73oppaj4uw" path="res://Scripts/citta.gd" id="1_7v2wh"]
 [ext_resource type="Texture2D" uid="uid://m73bv8tu5lid" path="res://Assets/Images/Tiles/Citta/StradaTerra.png" id="2_5lgp2"]
@@ -9,9 +9,9 @@
 [ext_resource type="PackedScene" uid="uid://dojkoueujfgeo" path="res://Scenes/npc.tscn" id="8_ep7v4"]
 [ext_resource type="Texture2D" uid="uid://kggmyxtypnb2" path="res://Assets/Images/Characters/NPC/Sheep.png" id="9_jhj7x"]
 [ext_resource type="Resource" uid="uid://ij6ujwgp66jk" path="res://Assets/Dialogues/dialogo_di_prova.dialogue" id="10_5lgp2"]
+[ext_resource type="Script" uid="uid://dlosubghnjsk8" path="res://Scripts/casa_interattiva.gd" id="10_7v2wh"]
 [ext_resource type="Texture2D" uid="uid://coer25vdsj68q" path="res://Assets/Images/Characters/NPC/Skeleton.png" id="10_p17ka"]
 [ext_resource type="Texture2D" uid="uid://c0b0k2clkokje" path="res://Assets/Images/Decorations/House_1_Wood_Base_Blue.png" id="12_5lgp2"]
-[ext_resource type="Script" uid="uid://cfnjmd2rkxeg7" path="res://Scripts/casaOsamma.gd" id="13_arl07"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_hedhl"]
 texture = ExtResource("2_5lgp2")
@@ -168,7 +168,16 @@ animations = [{
 size = Vector2(16, 34)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5lgp2"]
-size = Vector2(67, 31)
+size = Vector2(63, 31)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lwa1k"]
+size = Vector2(63.75, 28)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_arl07"]
+size = Vector2(67, 26)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hedhl"]
+size = Vector2(64, 28)
 
 [node name="Citta" type="Node2D"]
 y_sort_enabled = true
@@ -201,7 +210,9 @@ titolo_dialogo = "inizio_omar"
 
 [node name="casaOsamma" type="StaticBody2D" parent="."]
 y_sort_enabled = true
-script = ExtResource("13_arl07")
+script = ExtResource("10_7v2wh")
+scena_destinazione = "uid://52t0p0qf2gje"
+posizione_arrivo = Vector2(100, 413)
 
 [node name="FadeAnimation" parent="casaOsamma" instance=ExtResource("2_arl07")]
 
@@ -217,5 +228,47 @@ shape = SubResource("RectangleShape2D_7v2wh")
 
 [node name="profondita" type="CollisionShape2D" parent="casaOsamma"]
 y_sort_enabled = true
-position = Vector2(341.5, 102.5)
+position = Vector2(340.5, 102.5)
 shape = SubResource("RectangleShape2D_5lgp2")
+
+[node name="casaZuccheraio" type="StaticBody2D" parent="."]
+script = ExtResource("10_7v2wh")
+scena_destinazione = "uid://bp5evxiv6r5p6"
+posizione_arrivo = Vector2(152, 367)
+
+[node name="Sprite2D" type="Sprite2D" parent="casaZuccheraio"]
+modulate = Color(1, 1, 1, 0.658824)
+position = Vector2(644, 66)
+texture = ExtResource("12_5lgp2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="casaZuccheraio"]
+position = Vector2(645.125, 102)
+shape = SubResource("RectangleShape2D_lwa1k")
+
+[node name="casaSpeziaia" type="StaticBody2D" parent="."]
+script = ExtResource("10_7v2wh")
+scena_destinazione = "uid://ky7ebn0eks5x"
+posizione_arrivo = Vector2(119, 297)
+
+[node name="Sprite2D" type="Sprite2D" parent="casaSpeziaia"]
+modulate = Color(0.887873, 0.000131301, 0.734615, 1)
+position = Vector2(757, 68)
+texture = ExtResource("12_5lgp2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="casaSpeziaia"]
+position = Vector2(757.5, 104)
+shape = SubResource("RectangleShape2D_arl07")
+
+[node name="casaFruttaia" type="StaticBody2D" parent="."]
+script = ExtResource("10_7v2wh")
+scena_destinazione = "uid://bw7ha1btr8oef"
+posizione_arrivo = Vector2(87, 353)
+
+[node name="Sprite2D" type="Sprite2D" parent="casaFruttaia"]
+modulate = Color(0.846726, 0.175219, 0, 1)
+position = Vector2(877, 70)
+texture = ExtResource("12_5lgp2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="casaFruttaia"]
+position = Vector2(877, 104)
+shape = SubResource("RectangleShape2D_hedhl")

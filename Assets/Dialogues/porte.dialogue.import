@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=15
+type="Resource"
+uid="uid://lyrj08jqp1i0"
+path="res://.godot/imported/porte.dialogue-916b09db7bbafb66a379b106c766bd06.tres"
+
+[deps]
+
+source_file="res://Assets/Dialogues/porte.dialogue"
+dest_files=["res://.godot/imported/porte.dialogue-916b09db7bbafb66a379b106c766bd06.tres"]
+
+[params]
+
+defaults=true

@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=15
+type="Resource"
+uid="uid://c3ogk2272m37f"
+path="res://.godot/imported/speziaia.dialogue-03e344ef67641c2fa40f3544ad01f6e3.tres"
+
+[deps]
+
+source_file="res://Assets/Dialogues/speziaia.dialogue"
+dest_files=["res://.godot/imported/speziaia.dialogue-03e344ef67641c2fa40f3544ad01f6e3.tres"]
+
+[params]
+
+defaults=true

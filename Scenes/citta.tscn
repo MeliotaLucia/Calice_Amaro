@@ -235,6 +235,8 @@ shape = SubResource("RectangleShape2D_5lgp2")
 script = ExtResource("10_7v2wh")
 scena_destinazione = "uid://bp5evxiv6r5p6"
 posizione_arrivo = Vector2(152, 367)
+giorni_apertura = Array[String](["MARTEDI_1", "GIOVEDI_1"])
+messaggio_chiuso = "La serranda è abbassata. Il cartello recita: 'Zuccheria chiusa. Aperto solo Martedì e Giovedì!'"
 
 [node name="Sprite2D" type="Sprite2D" parent="casaZuccheraio"]
 modulate = Color(1, 1, 1, 0.658824)
@@ -249,6 +251,8 @@ shape = SubResource("RectangleShape2D_lwa1k")
 script = ExtResource("10_7v2wh")
 scena_destinazione = "uid://ky7ebn0eks5x"
 posizione_arrivo = Vector2(119, 297)
+giorni_apertura = Array[String](["MERCOLEDI_1", "GIOVEDI_1"])
+messaggio_chiuso = "La porta è chiusa a chiave. Il cartello recita: 'Bottega delle Spezie chiusa. Aperto solo Mercoledì e Giovedì!'"
 
 [node name="Sprite2D" type="Sprite2D" parent="casaSpeziaia"]
 modulate = Color(0.887873, 0.000131301, 0.734615, 1)
@@ -263,6 +267,8 @@ shape = SubResource("RectangleShape2D_arl07")
 script = ExtResource("10_7v2wh")
 scena_destinazione = "uid://bw7ha1btr8oef"
 posizione_arrivo = Vector2(87, 353)
+giorni_apertura = Array[String](["LUNEDI_1", "GIOVEDI_1"])
+messaggio_chiuso = "Il cartello recita: 'Ortofrutta chiuso. Aperto solo Lunedì e Giovedì!'"
 
 [node name="Sprite2D" type="Sprite2D" parent="casaFruttaia"]
 modulate = Color(0.846726, 0.175219, 0, 1)

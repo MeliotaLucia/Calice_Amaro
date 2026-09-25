@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=15
+type="Resource"
+uid="uid://cm67cdtiuwi36"
+path="res://.godot/imported/zuccheraio.dialogue-a24cbadee4a3e19b04ab48027bc7065d.tres"
+
+[deps]
+
+source_file="res://Assets/Dialogues/zuccheraio.dialogue"
+dest_files=["res://.godot/imported/zuccheraio.dialogue-a24cbadee4a3e19b04ab48027bc7065d.tres"]
+
+[params]
+
+defaults=true

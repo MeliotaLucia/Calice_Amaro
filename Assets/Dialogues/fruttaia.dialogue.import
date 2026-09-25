@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=15
+type="Resource"
+uid="uid://ehv0p1jjhw80"
+path="res://.godot/imported/fruttaia.dialogue-d4a0b3d27d103cba1665ccc1bd8f24d2.tres"
+
+[deps]
+
+source_file="res://Assets/Dialogues/fruttaia.dialogue"
+dest_files=["res://.godot/imported/fruttaia.dialogue-d4a0b3d27d103cba1665ccc1bd8f24d2.tres"]
+
+[params]
+
+defaults=true

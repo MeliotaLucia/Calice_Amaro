@@ -41,7 +41,18 @@ func _physics_process(_delta: float) -> void:
 	if Input.is_action_just_pressed("interagisci"):
 		if sta_parlando:
 			return
-		interagisci()
+		
+		# Debug per capire cosa vede Osammà attorno a sé
+		var aree = chat_box.get_overlapping_areas()
+		var corpi = chat_box.get_overlapping_bodies()
+		for area in aree:
+			if area.has_method("interagisci"):
+				area.interagisci()
+				return
+		for corpo in corpi:
+			if corpo.has_method("interagisci"):
+				corpo.interagisci()
+				return
 	if sta_parlando:
 		velocity = Vector2.ZERO
 		move_and_slide()
@@ -108,6 +119,7 @@ func chat() -> void:
 				npc_con_cui_sto_parlando.inizia_parlare()
 			await get_tree().create_timer(2.0).timeout
 			chiudi_dialogo()
+
 func interagisci() -> void:
 	objects = objects.filter(func(obj): return is_instance_valid(obj))
 	if objects.is_empty():

@@ -164,20 +164,20 @@ animations = [{
 "speed": 10.0
 }]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_7v2wh"]
-size = Vector2(16, 34)
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5lgp2"]
-size = Vector2(63, 31)
+size = Vector2(63, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7v2wh"]
+size = Vector2(16, 29)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_lwa1k"]
-size = Vector2(63.75, 28)
+size = Vector2(63.75, 39)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_arl07"]
-size = Vector2(67, 26)
+size = Vector2(67, 38)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hedhl"]
-size = Vector2(64, 28)
+size = Vector2(64, 40)
 
 [node name="Citta" type="Node2D"]
 y_sort_enabled = true
@@ -210,9 +210,6 @@ titolo_dialogo = "inizio_omar"
 
 [node name="casaOsamma" type="StaticBody2D" parent="."]
 y_sort_enabled = true
-script = ExtResource("10_7v2wh")
-scena_destinazione = "uid://52t0p0qf2gje"
-posizione_arrivo = Vector2(100, 413)
 
 [node name="FadeAnimation" parent="casaOsamma" instance=ExtResource("2_arl07")]
 
@@ -220,61 +217,95 @@ posizione_arrivo = Vector2(100, 413)
 position = Vector2(340, 67)
 texture = ExtResource("12_5lgp2")
 
-[node name="porta" type="Area2D" parent="casaOsamma"]
-
-[node name="collisioneporta" type="CollisionShape2D" parent="casaOsamma/porta"]
-position = Vector2(332, 106)
-shape = SubResource("RectangleShape2D_7v2wh")
-
 [node name="profondita" type="CollisionShape2D" parent="casaOsamma"]
 y_sort_enabled = true
-position = Vector2(340.5, 102.5)
+position = Vector2(340.5, 98)
 shape = SubResource("RectangleShape2D_5lgp2")
 
-[node name="casaZuccheraio" type="StaticBody2D" parent="."]
+[node name="porta" type="Area2D" parent="casaOsamma"]
+position = Vector2(333, 107)
 script = ExtResource("10_7v2wh")
-scena_destinazione = "uid://bp5evxiv6r5p6"
-posizione_arrivo = Vector2(152, 367)
-giorni_apertura = Array[String](["MARTEDI_1", "GIOVEDI_1"])
-messaggio_chiuso = "La serranda è abbassata. Il cartello recita: 'Zuccheria chiusa. Aperto solo Martedì e Giovedì!'"
+scena_destinazione = "uid://52t0p0qf2gje"
+posizione_arrivo = Vector2(101, 413)
+
+[node name="collisioneporta" type="CollisionShape2D" parent="casaOsamma/porta"]
+position = Vector2(0, -1)
+shape = SubResource("RectangleShape2D_7v2wh")
+
+[node name="casaZuccheraio" type="StaticBody2D" parent="."]
+y_sort_enabled = true
+
+[node name="FadeAnimation" parent="casaZuccheraio" instance=ExtResource("2_arl07")]
 
 [node name="Sprite2D" type="Sprite2D" parent="casaZuccheraio"]
 modulate = Color(1, 1, 1, 0.658824)
 position = Vector2(644, 66)
 texture = ExtResource("12_5lgp2")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="casaZuccheraio"]
-position = Vector2(645.125, 102)
+[node name="MuroCollision" type="CollisionShape2D" parent="casaZuccheraio"]
+position = Vector2(645.125, 96.5)
 shape = SubResource("RectangleShape2D_lwa1k")
 
-[node name="casaSpeziaia" type="StaticBody2D" parent="."]
+[node name="porta" type="Area2D" parent="casaZuccheraio"]
+position = Vector2(637, 103)
 script = ExtResource("10_7v2wh")
-scena_destinazione = "uid://ky7ebn0eks5x"
-posizione_arrivo = Vector2(119, 297)
-giorni_apertura = Array[String](["MERCOLEDI_1", "GIOVEDI_1"])
-messaggio_chiuso = "La porta è chiusa a chiave. Il cartello recita: 'Bottega delle Spezie chiusa. Aperto solo Mercoledì e Giovedì!'"
+scena_destinazione = "uid://bp5evxiv6r5p6"
+posizione_arrivo = Vector2(152, 367)
+giorni_apertura = Array[String](["MARTEDI_1", "GIOVEDI_1"])
+messaggio_chiuso = "La serranda è abbassata. Il cartello dice: 'Chiuso. Riapro Martedì e Giovedì'"
+
+[node name="collisioneporta" type="CollisionShape2D" parent="casaZuccheraio/porta"]
+position = Vector2(-1, 2)
+shape = SubResource("RectangleShape2D_7v2wh")
+
+[node name="casaSpeziaia" type="StaticBody2D" parent="."]
+y_sort_enabled = true
+
+[node name="FadeAnimation" parent="casaSpeziaia" instance=ExtResource("2_arl07")]
 
 [node name="Sprite2D" type="Sprite2D" parent="casaSpeziaia"]
 modulate = Color(0.887873, 0.000131301, 0.734615, 1)
 position = Vector2(757, 68)
 texture = ExtResource("12_5lgp2")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="casaSpeziaia"]
-position = Vector2(757.5, 104)
+[node name="MuroCollision" type="CollisionShape2D" parent="casaSpeziaia"]
+position = Vector2(757.5, 98)
 shape = SubResource("RectangleShape2D_arl07")
 
-[node name="casaFruttaia" type="StaticBody2D" parent="."]
+[node name="porta" type="Area2D" parent="casaSpeziaia"]
+position = Vector2(751, 108)
 script = ExtResource("10_7v2wh")
-scena_destinazione = "uid://bw7ha1btr8oef"
-posizione_arrivo = Vector2(87, 353)
-giorni_apertura = Array[String](["LUNEDI_1", "GIOVEDI_1"])
-messaggio_chiuso = "Il cartello recita: 'Ortofrutta chiuso. Aperto solo Lunedì e Giovedì!'"
+scena_destinazione = "uid://ky7ebn0eks5x"
+posizione_arrivo = Vector2(119, 297)
+giorni_apertura = Array[String](["MERCOLEDI_1", "GIOVEDI_1"])
+messaggio_chiuso = "La porta è chiusa a chiave: 'Bottega delle Spezie: aperta Mercoledì e Giovedì'"
+
+[node name="collisioneporta" type="CollisionShape2D" parent="casaSpeziaia/porta"]
+position = Vector2(-2, -3)
+shape = SubResource("RectangleShape2D_7v2wh")
+
+[node name="casaFruttaia" type="StaticBody2D" parent="."]
+y_sort_enabled = true
+
+[node name="FadeAnimation" parent="casaFruttaia" instance=ExtResource("2_arl07")]
 
 [node name="Sprite2D" type="Sprite2D" parent="casaFruttaia"]
 modulate = Color(0.846726, 0.175219, 0, 1)
 position = Vector2(877, 70)
 texture = ExtResource("12_5lgp2")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="casaFruttaia"]
-position = Vector2(877, 104)
+[node name="MuroCollision" type="CollisionShape2D" parent="casaFruttaia"]
+position = Vector2(877, 100)
 shape = SubResource("RectangleShape2D_hedhl")
+
+[node name="porta" type="Area2D" parent="casaFruttaia"]
+position = Vector2(869, 110)
+script = ExtResource("10_7v2wh")
+scena_destinazione = "uid://bw7ha1btr8oef"
+posizione_arrivo = Vector2(87, 353)
+giorni_apertura = Array[String](["LUNEDI_1", "GIOVEDI_1"])
+messaggio_chiuso = "Il cartello recita: 'Ortofrutta chiuso. Aperto Lunedì e Giovedì!'"
+
+[node name="collisioneporta" type="CollisionShape2D" parent="casaFruttaia/porta"]
+position = Vector2(0, -3)
+shape = SubResource("RectangleShape2D_7v2wh")

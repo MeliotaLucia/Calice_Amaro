@@ -32,12 +32,15 @@ func imposta_limiti_camera(mappa_tile: TileMapLayer) -> void:
 func _ready() -> void:
 	chatbox_offset = chat_box.position
 	chat_box.monitoring = true
+	DialogueManager.dialogue_started.connect(_on_dialogo_iniziato)
 	DialogueManager.dialogue_ended.connect(_on_dialogo_finito)
 
 func _physics_process(_delta: float) -> void:
 	if Input.is_action_just_pressed("chat"):
 		chat()
 	if Input.is_action_just_pressed("interagisci"):
+		if sta_parlando:
+			return
 		interagisci()
 	if sta_parlando:
 		velocity = Vector2.ZERO
@@ -158,8 +161,36 @@ func _on_chat_box_body_exited(body: Node2D) -> void:
 			if objects.has(body):
 				objects.erase(body)
 
+func _on_dialogo_iniziato(_resource: DialogueResource) -> void:
+	# Se il player non è attivo o è fuori dall'albero, ignoriamo la chiamata
+	if not is_inside_tree():
+		return
+
+	sta_parlando = true
+	velocity = Vector2.ZERO
+	set_physics_process(false)
+	
+	if has_node("AnimatedSprite2D"):
+		var anim_corrente: String = $AnimatedSprite2D.animation
+		var anim_idle: String = anim_corrente.replace("run_", "idle_")
+		
+		if $AnimatedSprite2D.sprite_frames.has_animation(anim_idle):
+			$AnimatedSprite2D.play(anim_idle)
+		else:
+			$AnimatedSprite2D.stop()
+			$AnimatedSprite2D.frame = 0
+
 func _on_dialogo_finito(_resource: DialogueResource) -> void:
+	# Aspettiamo il ritardo per evitare che Spazio riattivi la porta
+	await get_tree().create_timer(0.15).timeout
+	
+	# Controllo di sicurezza se nel frattempo abbiamo cambiato scena
+	if not is_inside_tree():
+		return
+
 	sta_parlando = false
+	set_physics_process(true)
+	
 	if npc_con_cui_sto_parlando != null:
 		if npc_con_cui_sto_parlando.has_method("finisci_parlare"):
 			npc_con_cui_sto_parlando.finisci_parlare()

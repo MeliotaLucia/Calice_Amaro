@@ -1,0 +1,61 @@
+~ inizio
+
+if StatoGioco.personaggi_ascoltati_oggi.has("Fruttaia")
+	Fruttaia: Ti ho già dato la frutta per oggi! Ci vediamo presto.
+	=> END
+
+match StatoGioco.ottieni_momento_attuale()
+	when "LUNEDI_1":
+		=> lunedi
+	when "GIOVEDI_1":
+		=> giovedi
+	else:
+		Fruttaia: Non ho niente da dirti attualmente. Il negozio oggi è chiuso!
+		=> END
+
+~ lunedi
+Fruttaia: Benvenuto, benvenuto! Sei qui per comprare un po' di frutta e verdura? Guarda che sei piccolo ancora, devi mangiare sano per crescere bene!
+- Saluto cordiale
+	Tu: Salve, signora. Vorrei acquistare delle mele, delle arance e dei limoni se possibile.
+	Fruttaia: Oh ma certo! Ma certo! Aspetta qui che ti vado a prendere tutto. Che bravo ragazzo che sei.
+	set StatoGioco.scelta_fruttaia = "felice"
+	set StatoGioco.resilienza += 10
+	set StatoGioco.personaggi_ascoltati_oggi.append("Fruttaia")
+	=> END
+- Presa in giro
+	Tu: Mi servono arance, limoni e mele. Non che un'anziana come te possa ricordarsi dove si trovano.
+	Fruttaia: Per tua informazione ricordo ogni frutta e verdura all'interno di questo negozio. Aspetta qui che te le vado a prendere.
+	set StatoGioco.scelta_fruttaia = "triste"
+	set StatoGioco.resilienza -= 20
+	set StatoGioco.personaggi_ascoltati_oggi.append("Fruttaia")
+	=> END
+
+~ giovedi
+if StatoGioco.scelta_fruttaia == "felice"
+	Fruttaia: Oh, guarda chi si rivede! Come sta andando con la preparazione del sidro?
+	- Invitala alla bancarella
+		Tu: Benissimo! Sono passato per ringraziarla della frutta. Se le va, venerdì o sabato passi a trovarmi alla mia bancarella!
+		Fruttaia: Ma che tesoro! Verrò sicuramente a fare un assaggio.
+		set StatoGioco.resilienza += 10
+		set StatoGioco.personaggi_ascoltati_oggi.append("Fruttaia")
+		=> END
+	- Rispondi con sufficienza
+		Tu: Tutto ok, ma non ho molto tempo da perdere in chiacchiere.
+		Fruttaia: Oh... capisco. Beh, buona giornata allora.
+		set StatoGioco.resilienza -= 10
+		set StatoGioco.personaggi_ascoltati_oggi.append("Fruttaia")
+		=> END
+else
+	Fruttaia: Sei di nuovo qui? Spero che stavolta sarai più educato con una persona anziana.
+	- Chiedi scusa
+		Tu: Ha ragione, l'altra volta sono stato scortese e me ne pento. Sono passato per scusarmi sinceramente.
+		Fruttaia: Ti fa onore riconoscerlo, ragazzo mio. Scuse accettate!
+		set StatoGioco.resilienza += 15
+		set StatoGioco.personaggi_ascoltati_oggi.append("Fruttaia")
+		=> END
+	- Continua a prenderla in giro
+		Tu: Vedo che la memoria non ti manca, vecchia brontolona!
+		Fruttaia: Sei un villano! Sparisci dalla mia vista, non sei il benvenuto qui!
+		set StatoGioco.resilienza -= 25
+		set StatoGioco.personaggi_ascoltati_oggi.append("Fruttaia")
+		=> END

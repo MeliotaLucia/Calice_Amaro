@@ -1,10 +1,11 @@
-[gd_scene load_steps=16 format=4 uid="uid://bw7ha1btr8oef"]
+[gd_scene load_steps=17 format=4 uid="uid://bw7ha1btr8oef"]
 
 [ext_resource type="Texture2D" uid="uid://cg43andix6h0c" path="res://Assets/Images/Tiles/FarmLand_Tile.png" id="1_p87hp"]
 [ext_resource type="Texture2D" uid="uid://da6lqagct0ron" path="res://Assets/Images/Tiles/Path_Middle.png" id="2_njo8p"]
 [ext_resource type="Script" uid="uid://dlosubghnjsk8" path="res://Scripts/casa_interattiva.gd" id="3_h7uix"]
 [ext_resource type="Texture2D" uid="uid://bc2ub5n7nj3yi" path="res://Assets/Images/IntroMenu/esci.png" id="4_8vwco"]
 [ext_resource type="PackedScene" uid="uid://dojkoueujfgeo" path="res://Scenes/npc.tscn" id="5_64cd0"]
+[ext_resource type="Resource" uid="uid://ehv0p1jjhw80" path="res://Assets/Dialogues/fruttaia.dialogue" id="7_8vwco"]
 [ext_resource type="Texture2D" uid="uid://kggmyxtypnb2" path="res://Assets/Images/Characters/NPC/Sheep.png" id="7_h7uix"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_e34ia"]
@@ -98,3 +99,4 @@ shape = SubResource("RectangleShape2D_p87hp")
 position = Vector2(527, 91)
 nome_personaggio = "Viola Frutta"
 animazioni_personalizzate = SubResource("SpriteFrames_fm7gi")
+risorsa_dialogo = ExtResource("7_8vwco")

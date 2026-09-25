@@ -1,10 +1,11 @@
-[gd_scene load_steps=16 format=4 uid="uid://ky7ebn0eks5x"]
+[gd_scene load_steps=17 format=4 uid="uid://ky7ebn0eks5x"]
 
 [ext_resource type="Texture2D" uid="uid://cg43andix6h0c" path="res://Assets/Images/Tiles/FarmLand_Tile.png" id="1_qgxq5"]
 [ext_resource type="Texture2D" uid="uid://da6lqagct0ron" path="res://Assets/Images/Tiles/Path_Middle.png" id="2_atwfb"]
 [ext_resource type="Script" uid="uid://dlosubghnjsk8" path="res://Scripts/casa_interattiva.gd" id="3_rrxkb"]
 [ext_resource type="Texture2D" uid="uid://bc2ub5n7nj3yi" path="res://Assets/Images/IntroMenu/esci.png" id="4_ortcr"]
 [ext_resource type="PackedScene" uid="uid://dojkoueujfgeo" path="res://Scenes/npc.tscn" id="5_atwfb"]
+[ext_resource type="Resource" uid="uid://c3ogk2272m37f" path="res://Assets/Dialogues/speziaia.dialogue" id="7_k7xcr"]
 [ext_resource type="Texture2D" uid="uid://kggmyxtypnb2" path="res://Assets/Images/Characters/NPC/Sheep.png" id="7_ortcr"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_k7xcr"]
@@ -96,3 +97,4 @@ shape = SubResource("RectangleShape2D_deju7")
 position = Vector2(668, 63)
 nome_personaggio = "Gaia Spezi"
 animazioni_personalizzate = SubResource("SpriteFrames_072jy")
+risorsa_dialogo = ExtResource("7_k7xcr")

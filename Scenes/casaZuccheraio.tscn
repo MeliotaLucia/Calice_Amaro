@@ -1,10 +1,11 @@
-[gd_scene load_steps=16 format=4 uid="uid://bp5evxiv6r5p6"]
+[gd_scene load_steps=17 format=4 uid="uid://bp5evxiv6r5p6"]
 
 [ext_resource type="Texture2D" uid="uid://cg43andix6h0c" path="res://Assets/Images/Tiles/FarmLand_Tile.png" id="1_g0v70"]
 [ext_resource type="Texture2D" uid="uid://da6lqagct0ron" path="res://Assets/Images/Tiles/Path_Middle.png" id="2_yleyd"]
 [ext_resource type="Script" uid="uid://dlosubghnjsk8" path="res://Scripts/casa_interattiva.gd" id="3_c7a8u"]
 [ext_resource type="Texture2D" uid="uid://bc2ub5n7nj3yi" path="res://Assets/Images/IntroMenu/esci.png" id="5_e7gqj"]
 [ext_resource type="PackedScene" uid="uid://dojkoueujfgeo" path="res://Scenes/npc.tscn" id="6_eyqym"]
+[ext_resource type="Resource" uid="uid://cm67cdtiuwi36" path="res://Assets/Dialogues/zuccheraio.dialogue" id="7_c7a8u"]
 [ext_resource type="Texture2D" uid="uid://kggmyxtypnb2" path="res://Assets/Images/Characters/NPC/Sheep.png" id="7_yleyd"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_pqenh"]
@@ -97,3 +98,4 @@ texture = ExtResource("5_e7gqj")
 position = Vector2(630, 101)
 nome_personaggio = "Mario Zucche"
 animazioni_personalizzate = SubResource("SpriteFrames_eb35g")
+risorsa_dialogo = ExtResource("7_c7a8u")

@@ -6,6 +6,16 @@ var mappa_attuale_container: Node2D = null
 var giorno_corrente: Giorno = Giorno.LUNEDI
 var settimana_corrente: Settimana = Settimana.PRIMA
 var nodo_main_game: Node2D = null
+var messaggio_porta_chiusa: String = ""
+
+var resilienza: int = 100
+var prezzo_sidro: float = 3.0
+var clienti_giornalieri: int = 10
+
+# Tracciamento scelte del primo incontro
+var scelta_fruttaia: String = ""
+var scelta_zuccheraio: String = ""
+var scelta_speziaia: String = ""
 
 var personaggi_ascoltati_oggi: Array = []
 enum Giorno {

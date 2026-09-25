@@ -8,7 +8,6 @@ var settimana_corrente: Settimana = Settimana.PRIMA
 var nodo_main_game: Node2D = null
 var messaggio_porta_chiusa: String = ""
 
-var resilienza: int = 100
 var prezzo_sidro: float = 3.0
 var clienti_giornalieri: int = 10
 
@@ -95,3 +94,23 @@ func vai_a_scena_con_caricamento(percorso_scena: String) -> void:
 	scena_destinazione = percorso_scena
 	get_tree().paused = false
 	get_tree().change_scene_to_file("res://Scenes/caricamento.tscn")
+
+#RESILIENZA ZONE
+const RESILIENZA_MAX: int = 100
+const RESILIENZA_MIN: int = 0
+
+var in_crisi_emotiva: bool = false
+
+var resilienza: int = 100:
+	set(nuovo_valore):
+		resilienza = clampi(nuovo_valore, RESILIENZA_MIN, RESILIENZA_MAX)
+		if resilienza <= 0:
+			in_crisi_emotiva = true
+
+func ottieni_valutazione_resilienza() -> String:
+	if resilienza >= 80:
+		return "OTTIMA"
+	elif resilienza >= 40:
+		return "STABILE"
+	else:
+		return "CRITICA"

@@ -1,0 +1,55 @@
+[gd_scene load_steps=2 format=3 uid="uid://b3evqtvdjucod"]
+
+[ext_resource type="Script" uid="uid://blufb3nonr6ye" path="res://Scripts/game_over.gd" id="1_houp4"]
+
+[node name="GameOver" type="Node2D"]
+process_mode = 3
+
+[node name="GameOver" type="CanvasLayer" parent="."]
+layer = 100
+script = ExtResource("1_houp4")
+
+[node name="SfondoNero" type="ColorRect" parent="GameOver"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0)
+
+[node name="TestoCrisi" type="RichTextLabel" parent="GameOver"]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -572.5
+offset_top = 100.0
+offset_right = 572.5
+offset_bottom = 349.0
+grow_horizontal = 2
+mouse_filter = 2
+bbcode_enabled = true
+text = "[center][shake rate=20.0 level=5 connected=1]Non ce la faccio più...
+Ho bisogno di una pausa.
+Voglio andarmene da questo paese.[/shake][/center]"
+horizontal_alignment = 1
+vertical_alignment = 1
+visible_characters = 0
+visible_ratio = 0.0
+
+[node name="BtnMenu" type="Button" parent="GameOver"]
+modulate = Color(1, 1, 1, 0)
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -66.0
+offset_top = -198.0
+offset_right = 66.0
+offset_bottom = -167.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "Ritorna al Menu"
+
+[connection signal="pressed" from="GameOver/BtnMenu" to="GameOver" method="_on_btn_menu_pressed"]

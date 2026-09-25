@@ -181,11 +181,14 @@ func _on_dialogo_iniziato(_resource: DialogueResource) -> void:
 			$AnimatedSprite2D.frame = 0
 
 func _on_dialogo_finito(_resource: DialogueResource) -> void:
-	# Aspettiamo il ritardo per evitare che Spazio riattivi la porta
 	await get_tree().create_timer(0.15).timeout
 	
-	# Controllo di sicurezza se nel frattempo abbiamo cambiato scena
 	if not is_inside_tree():
+		return
+
+	# Controllo Game Over immediato
+	if StatoGioco.in_crisi_emotiva:
+		avvia_crisi_emotiva()
 		return
 
 	sta_parlando = false
@@ -195,3 +198,18 @@ func _on_dialogo_finito(_resource: DialogueResource) -> void:
 		if npc_con_cui_sto_parlando.has_method("finisci_parlare"):
 			npc_con_cui_sto_parlando.finisci_parlare()
 		npc_con_cui_sto_parlando = null
+
+const SCENA_GAME_OVER = preload("res://Scenes/gameOver.tscn") # Controlla il tuo percorso
+
+func avvia_crisi_emotiva() -> void:
+	sta_parlando = true
+	velocity = Vector2.ZERO
+	set_physics_process(false)
+	
+	if has_node("AnimatedSprite2D"):
+		$AnimatedSprite2D.stop()
+		$AnimatedSprite2D.frame = 0
+		
+	# Istanzia la schermata di Game Over direttamente a schermo intero
+	var go_instance = SCENA_GAME_OVER.instantiate()
+	get_tree().root.add_child(go_instance)

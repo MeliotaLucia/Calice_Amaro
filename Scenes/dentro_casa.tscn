@@ -1,4 +1,4 @@
-[gd_scene load_steps=16 format=4 uid="uid://52t0p0qf2gje"]
+[gd_scene load_steps=15 format=4 uid="uid://52t0p0qf2gje"]
 
 [ext_resource type="Script" uid="uid://dlosubghnjsk8" path="res://Scripts/casa_interattiva.gd" id="3_5r2up"]
 [ext_resource type="Texture2D" uid="uid://jd0up218sepj" path="res://Assets/Images/Decorations/tappetouscita.png" id="4_1qp7v"]
@@ -30,10 +30,6 @@ sources/1 = SubResource("TileSetAtlasSource_86tna")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5r2up"]
 size = Vector2(107, 53)
-
-[sub_resource type="GDScript" id="GDScript_nbmt1"]
-script/source = "extends StaticBody2D
-"
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1qp7v"]
 size = Vector2(63.75, 100.906)
@@ -68,7 +64,6 @@ texture = ExtResource("4_1qp7v")
 
 [node name="lettoCasa" type="StaticBody2D" parent="."]
 position = Vector2(508, 132)
-script = SubResource("GDScript_nbmt1")
 
 [node name="Sprite2D" type="Sprite2D" parent="lettoCasa"]
 texture = ExtResource("7_nbmt1")

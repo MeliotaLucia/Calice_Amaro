@@ -198,11 +198,9 @@ func _on_dialogo_finito(_resource: DialogueResource) -> void:
 	if not is_inside_tree():
 		return
 
-	# Controllo Game Over immediato
 	if StatoGioco.in_crisi_emotiva:
 		avvia_crisi_emotiva()
 		return
-
 	sta_parlando = false
 	set_physics_process(true)
 	

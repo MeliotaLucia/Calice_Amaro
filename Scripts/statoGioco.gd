@@ -16,6 +16,18 @@ var scelta_fruttaia: String = ""
 var scelta_zuccheraio: String = ""
 var scelta_speziaia: String = ""
 
+#GESTIONE ECONOMICA ZONE
+var monete: float = 40.0
+var incassi_settimana: float = 0.0
+var spese_settimana: float = 0.0
+var ha_mele: bool = false
+var ha_zucchero: bool = false 
+var ha_spezie: bool = false
+
+#RESILIENZA ZONE
+const RESILIENZA_MAX: int = 100
+const RESILIENZA_MIN: int = 0
+
 var personaggi_ascoltati_oggi: Array = []
 enum Giorno {
 	LUNEDI,
@@ -60,7 +72,8 @@ func avanza_giorno() -> void:
 func avanza_settimana() -> void:
 	if settimana_corrente < Settimana.QUARTA:
 		settimana_corrente = (settimana_corrente + 1) as Settimana
-	
+		reset_ingredienti_settimana()
+
 func is_LUNEDI() -> bool:
 	return giorno_corrente == Giorno.LUNEDI
 
@@ -95,9 +108,8 @@ func vai_a_scena_con_caricamento(percorso_scena: String) -> void:
 	get_tree().paused = false
 	get_tree().change_scene_to_file("res://Scenes/caricamento.tscn")
 
-#RESILIENZA ZONE
-const RESILIENZA_MAX: int = 100
-const RESILIENZA_MIN: int = 0
+func segna_ascoltato(nome_npc: String) -> void:
+	personaggi_ascoltati_oggi.append(nome_npc)
 
 var in_crisi_emotiva: bool = false
 
@@ -114,3 +126,28 @@ func ottieni_valutazione_resilienza() -> String:
 		return "STABILE"
 	else:
 		return "CRITICA"
+		
+
+func puo_pagare(costo: float) -> bool:
+	return monete >= costo
+
+func spendi(quantita: float) -> bool:
+	if puo_pagare(quantita):
+		monete -= quantita
+		spese_settimana += quantita
+		return true
+	return false
+
+func guadagna(quantita: float) -> void:
+	monete += quantita
+	incassi_settimana += quantita
+
+func reset_ingredienti_settimana() -> void:
+	ha_mele = false
+	ha_zucchero = false
+	ha_spezie = false
+	spese_settimana = 0
+	incassi_settimana = 0
+
+func ha_tutti_ingredienti() -> bool:
+	return ha_mele and ha_zucchero and ha_spezie

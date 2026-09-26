@@ -1,7 +1,7 @@
 ~ inizio
 
 if StatoGioco.personaggi_ascoltati_oggi.has("Zuccheraio")
-	Zuccheraio: Ti ho già detto quello che dovevo. Fuori dai piedi, ho da fare!
+	Mario Zucche: Ti ho già detto quello che dovevo. Fuori dai piedi, ho da fare!
 	=> END
 
 match StatoGioco.ottieni_momento_attuale()
@@ -9,57 +9,79 @@ match StatoGioco.ottieni_momento_attuale()
 		=> martedi
 	when "GIOVEDI_1":
 		=> giovedi
-	else:
-		Zuccheraio: Non ho niente da dirti attualmente. Il negozio è chiuso.
+	else
+		Mario Zucche: Non ho niente da dirti attualmente. Il negozio è chiuso.
 		=> END
 
 ~ martedi
-Zuccheraio: Oh bene bene, un altro immigrato che ci vuole rubare il lavoro eh? Cosa vuoi? Comprare il mio zucchero e rivenderlo a poco? Sempre così fate voi ladruncoli.
-- Mantieni la calma e compri lo zucchero
-	Tu: Nono, non rivenderei mai il tuo zucchero. Ho intenzione di usarlo per il mio sidro di mele che venderò al mercato.
-	Zuccheraio: Ah sì? Quindi ora rubi il lavoro a quelli che fanno sidro di mele? Mah, prendi lo zucchero, dammi i soldi e vattene.
-	set StatoGioco.scelta_zuccheraio = "calma"
-	set StatoGioco.resilienza += 10
-	set StatoGioco.prezzo_sidro = 3.0
-	set StatoGioco.personaggi_ascoltati_oggi.append("Zuccheraio")
-	=> END
-- Gli rispondi a tono e te ne vai
-	Tu: Se volessi rivendere questo zucchero, non lo potrei manco vendere a 1 centesimo per quanto sia scadente!
-	Zuccheraio: Questo è quanto? Non vedrai neanche un granello del mio zucchero! Adesso VATTENE.
-	set StatoGioco.scelta_zuccheraio = "rabbia"
-	set StatoGioco.resilienza -= 10
-	set StatoGioco.prezzo_sidro = 1.50
-	set StatoGioco.personaggi_ascoltati_oggi.append("Zuccheraio")
-	=> END
+Mario Zucche: Oh bene bene, un altro immigrato che ci vuole rubare il lavoro eh? Cosa vuoi? Comprare il mio zucchero e rivenderlo a poco? Sempre così fate voi ladruncoli.
+- Mantieni la calma e compri lo zucchero => mantieni_calma
+- Gli rispondi a tono e te ne vai => rispondi_tono
+
+~ mantieni_calma
+Tu: Nono, non rivenderei mai il tuo zucchero. Ho intenzione di usarlo per il mio sidro di mele che venderò al mercato.
+Mario Zucche: Ah sì? Quindi ora rubi il lavoro a quelli che fanno sidro di mele? Mah, prendi lo zucchero, dammi i soldi e vattene.
+set StatoGioco.scelta_zuccheraio = "calma"
+set StatoGioco.resilienza += 10
+set StatoGioco.prezzo_sidro = 3.0
+if StatoGioco.spendi(0.90)
+	Mario Zucche: Tieni ed esci dal negozio se non vuoi acquistare altro.
+	set StatoGioco.ha_zucchero = true
+else
+	Mario Zucche: Non hai abbastanza soldi.
+do StatoGioco.segna_ascoltato("Zuccheraio")
+=> END
+
+~ rispondi_tono
+Tu: Se volessi rivendere questo zucchero, non lo potrei manco vendere a 1 centesimo per quanto sia scadente!
+Mario Zucche: Questo è quanto? Non vedrai neanche un granello del mio zucchero! Adesso VATTENE.
+set StatoGioco.scelta_zuccheraio = "rabbia"
+set StatoGioco.resilienza -= 10
+set StatoGioco.prezzo_sidro = 1.50
+do StatoGioco.segna_ascoltato("Zuccheraio")
+=> END
 
 ~ giovedi
 if StatoGioco.scelta_zuccheraio == "calma"
-	Zuccheraio: Ah ma quindi non sei andato in bancarotta dal primo giorno? Significherà che qualcosa di buono la sapete fare anche voi immigrati.
-	- Saluto cordiale
-		Tu: Buongiorno signore, ti ringrazio per lo zucchero che mi hai venduto. Se avessi tempo, spero riuscirai a passare dalla mia bancarella, ti offrirò il miglior sidro del mondo!
-		Zuccheraio: Miglior sidro? Ah ah ah, non farmi ridere. Adesso va, va! Ho clienti.
-		set StatoGioco.resilienza += 10
-		set StatoGioco.personaggi_ascoltati_oggi.append("Zuccheraio")
-		=> END
-	- Saluto scontroso
-		Tu: Oi vecchietto, grazie per essere stato così stupido da vendermi lo zucchero, mo sì che lo posso rivendere come hai detto tu. Sto scherzando, certo che voi anziani proprio non cogliete nulla eh.
-		Zuccheraio: Lo sapevo, figurati se un immigrato come te può capire cosa significa fare il proprio lavoro per bene. Vattene adesso!
-		set StatoGioco.resilienza -= 10
-		set StatoGioco.personaggi_ascoltati_oggi.append("Zuccheraio")
-		=> END
+	Mario Zucche: Ah ma quindi non sei andato in bancarotta dal primo giorno? Significherà che qualcosa di buono la sapete fare anche voi immigrati.
+	- Saluto cordiale => giovedi_saluto_cordiale
+	- Saluto scontroso => giovedi_saluto_scontroso
 else
-	Zuccheraio: Con che coraggio ritorni qui chiedendomi dello zucchero? Spero per te che in questa settimana hai imparato cosa significa il rispetto, o da dove vieni tu non esiste questo termine?
-	- Scusati per il comportamento recente
-		Tu: Buongiorno signore. Sono ritornato nel negozio per porgerti le mie più sentite scuse. Mi sono sentito minacciato dal modo in cui mi hai parlato e non sono stato affatto gentile.
-		Zuccheraio: Mah, ammetto che anch'io non sono stato il più cordiale possibile, vabbè dai, prendi lo zucchero di cui hai bisogno, pagami e vattene senza pensarci più.
-		set StatoGioco.resilienza += 5
-		set StatoGioco.prezzo_sidro = 3.0
-		set StatoGioco.personaggi_ascoltati_oggi.append("Zuccheraio")
-		=> END
-	- Saluto scontroso
-		Tu: Oi vecchietto, quindi mo ti sei deciso a vendermi un po' del tuo scadente zucchero??
-		Zuccheraio: Se me l'avessi chiesto gentilmente avrei potuto pensarci, ma figurati se un immigrato come te può capire cosa significa il rispetto. Vattene adesso!
-		set StatoGioco.resilienza -= 15
-		set StatoGioco.prezzo_sidro = 1.50
-		set StatoGioco.personaggi_ascoltati_oggi.append("Zuccheraio")
-		=> END
+	Mario Zucche: Con che coraggio ritorni qui chiedendomi dello zucchero? Spero per te che in questa settimana hai imparato cosa significa il rispetto, o da dove vieni tu non esiste questo termine?
+	- Scusati per il comportamento recente => giovedi_scusati
+	- Saluto scontroso => giovedi_rabbia_scontroso
+
+~ giovedi_saluto_cordiale
+Tu: Buongiorno signore, ti ringrazio per lo zucchero che mi hai venduto. Se avessi tempo, spero riuscirai a passare dalla mia bancarella, ti offrirò il miglior sidro del mondo!
+Mario Zucche: Miglior sidro? Ah ah ah, non farmi ridere. Adesso va, va! Ho clienti.
+set StatoGioco.resilienza += 10
+do StatoGioco.segna_ascoltato("Zuccheraio")
+=> END
+
+~ giovedi_saluto_scontroso
+Tu: Oi vecchietto, grazie per essere stato così stupido da vendermi lo zucchero, mo sì che lo posso rivendere come hai detto tu. Sto scherzando, certo che voi anziani proprio non cogliete nulla eh.
+Mario Zucche: Lo sapevo, figurati se un immigrato come te può capire cosa significa fare il proprio lavoro per bene. Vattene adesso!
+set StatoGioco.resilienza -= 10
+do StatoGioco.segna_ascoltato("Zuccheraio")
+=> END
+
+~ giovedi_scusati
+Tu: Buongiorno signore. Sono ritornato nel negozio per porgerti le mie più sentite scuse. Mi sono sentito minacciato dal modo in cui mi hai parlato e non sono stato affatto gentile.
+Mario Zucche: Mah, ammetto che anch'io non sono stato il più cordiale possibile, vabbè dai, prendi lo zucchero di cui hai bisogno, pagami e vattene senza pensarci più.
+set StatoGioco.resilienza += 5
+set StatoGioco.prezzo_sidro = 3.0
+if StatoGioco.spendi(0.90)
+	Mario Zucche: Tieni ed esci dal negozio se non vuoi acquistare altro.
+	set StatoGioco.ha_zucchero = true
+else
+	Mario Zucche: Non hai abbastanza soldi.
+do StatoGioco.segna_ascoltato("Zuccheraio")
+=> END
+
+~ giovedi_rabbia_scontroso
+Tu: Oi vecchietto, quindi mo ti sei deciso a vendermi un po' del tuo scadente zucchero??
+Mario Zucche: Se me l'avessi chiesto gentilmente avrei potuto pensarci, ma figurati se un immigrato come te può capire cosa significa il rispetto. Vattene adesso!
+set StatoGioco.resilienza -= 15
+set StatoGioco.prezzo_sidro = 1.50
+do StatoGioco.segna_ascoltato("Zuccheraio")
+=> END

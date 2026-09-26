@@ -1,7 +1,7 @@
 ~ inizio
 
 if StatoGioco.personaggi_ascoltati_oggi.has("Speziaia")
-	Speziaia: Devo proprio finire di riordinare le spezie, ci vediamo nei prossimi giorni!
+	Gaia Spezi: Devo proprio finire di riordinare le spezie, ci vediamo nei prossimi giorni!
 	=> END
 
 match StatoGioco.ottieni_momento_attuale()
@@ -9,57 +9,80 @@ match StatoGioco.ottieni_momento_attuale()
 		=> mercoledi
 	when "GIOVEDI_1":
 		=> giovedi
-	else:
-		Speziaia: Non ho niente da dirti attualmente. Il negozio è chiuso.
+	else
+		Gaia Spezi: Non ho niente da dirti attualmente. Il negozio è chiuso.
 		=> END
 
 ~ mercoledi
-Speziaia: Oh! Buongiorno! Ehm... ciao. Benvenuto nella mia... umile bottega. Cerchi... spezie tipiche della tua terra? Cioè, non che tu debba per forza comprare quelle, eh! Va benissimo qualsiasi cosa! Scusami, parlo troppo velocemente? Le mie parole ti sono chiare?
-- Mantieni la calma e parla gentilmente
-	Tu: La capisco benissimo, signora. Vorrei solo della cannella, dello zenzero e chiodi di garofano, grazie.
-	Speziaia: Oh... fiuuu. Meno male. Scusami tanto, io cerco sempre di stare attenta a non offendere nessuno, ma a volte mi agito. Ecco a te le spezie. Sei un ragazzo molto educato, torna quando vuoi!
-	set StatoGioco.scelta_speziaia = "positiva"
-	set StatoGioco.clienti_giornalieri = 10
-	set StatoGioco.personaggi_ascoltati_oggi.append("Speziaia")
-	=> END
-- Offenditi
-	Tu: Certo che la capisco, non vengo da Marte. Mi dia le spezie e facciamo in fretta.
-	Speziaia: Io... io cercavo solo di essere accogliente! Non c'è bisogno di usare questo tono aggressivo con me! Prendi le tue spezie. Però, onestamente... che modi. Si cerca di fare del bene e si viene trattati così.
-	set StatoGioco.scelta_speziaia = "negativa"
-	set StatoGioco.resilienza -= 10
-	set StatoGioco.clienti_giornalieri = 7
-	set StatoGioco.personaggi_ascoltati_oggi.append("Speziaia")
-	=> END
+Gaia Spezi: Oh! Buongiorno! Ehm... ciao. Benvenuto nella mia... umile bottega. Cerchi... spezie tipiche della tua terra? Cioè, non che tu debba per forza comprare quelle, eh! Va benissimo qualsiasi cosa! Scusami, parlo troppo velocemente? Le mie parole ti sono chiare?
+- Mantieni la calma e parla gentilmente => mercoledi_calma
+- Offenditi => mercoledi_offeso
+
+~ mercoledi_calma
+Tu: La capisco benissimo, signora. Vorrei solo della cannella, dello zenzero e chiodi di garofano, grazie.
+Gaia Spezi: Oh... fiuuu. Meno male. Scusami tanto, io cerco sempre di stare attenta a non offendere nessuno, ma a volte mi agito. Ecco a te le spezie. Sei un ragazzo molto educato, torna quando vuoi!
+set StatoGioco.scelta_speziaia = "positiva"
+set StatoGioco.clienti_giornalieri = 10
+if StatoGioco.spendi(10.39)
+	Gaia Spezi: Grazie per l'acquisto!
+	set StatoGioco.ha_spezie = true
+else
+	Gaia Spezi: Non hai abbastanza soldi.
+do StatoGioco.segna_ascoltato("Speziaia")
+=> END
+
+~ mercoledi_offeso
+Tu: Certo che la capisco, non vengo da Marte. Mi dia le spezie e facciamo in fretta.
+Gaia Spezi: Io... io cercavo solo di essere accogliente! Non c'è bisogno di usare questo tono aggressivo con me! Prendi le tue spezie. Però, onestamente... che modi. Si cerca di fare del bene e si viene trattati così.
+set StatoGioco.scelta_speziaia = "negativa"
+set StatoGioco.resilienza -= 10
+set StatoGioco.clienti_giornalieri = 7
+if StatoGioco.spendi(10.39)
+	Gaia Spezi: Grazie per l'acquisto...
+	set StatoGioco.ha_spezie = true
+else
+	Gaia Spezi: Non hai abbastanza soldi.
+
+do StatoGioco.segna_ascoltato("Speziaia")
+=> END
 
 ~ giovedi
 if StatoGioco.scelta_speziaia == "positiva"
-	Speziaia: Oh, buongiorno di nuovo! Serve qualcos'altro per le tue preparazioni?
-	- Saluto cordiale
-		Tu: Buongiorno signorina, sono passato per ringraziarti delle spezie. Dal venerdì al sabato, se vorrai, mi trovi alla bancarella di sidro di mele.
-		Speziaia: Oh, io? Oh certo! Proverò a farti visita!
-		set StatoGioco.resilienza += 10
-		set StatoGioco.clienti_giornalieri = 10
-		set StatoGioco.personaggi_ascoltati_oggi.append("Speziaia")
-		=> END
-	- Saluto scortese
-		Tu: Oi, sono venuto da Marte apposta per parlarti.
-		Speziaia: Oh... Non pensavo l'avessi presa così male... Ti chiedo scusa, ero nervosa e... e... guarda che ora, devo assolutamente sistemare il magazzino ah ah ah!
-		set StatoGioco.resilienza -= 10
-		set StatoGioco.personaggi_ascoltati_oggi.append("Speziaia")
-		=> END
+	Gaia Spezi: Oh, buongiorno di nuovo! Serve qualcos'altro per le tue preparazioni?
+	- Saluto cordiale => giovedi_saluto_cordiale
+	- Saluto scortese => giovedi_saluto_scortese
 else
-	Speziaia: Ah... sei tornato. C'è qualche problema con le spezie?
-	- Scuse per il comportamento
-		Tu: Buongiorno signorina, sono ritornato al negozio per scusarmi. L'altra volta potevo evitare di essere così scontroso.
-		Speziaia: Oh... Ah, no no, non ti preoccupare; anch'io ero molto nervosa se devo essere sincera. Mi fa piacere che sei venuto apposta per dirmelo.
-		set StatoGioco.resilienza += 10
-		set StatoGioco.clienti_giornalieri = 10
-		set StatoGioco.personaggi_ascoltati_oggi.append("Speziaia")
-		=> END
-	- Battuta sprezzante
-		Tu: Oi, sono venuto da Marte apposta per parlarti.
-		Speziaia: Ah ah ah... Se non hai altri impegni, preferirei che te ne andassi... sai, ho molta clientela oggi.
-		set StatoGioco.resilienza -= 15
-		set StatoGioco.clienti_giornalieri = 7
-		set StatoGioco.personaggi_ascoltati_oggi.append("Speziaia")
-		=> END
+	Gaia Spezi: Ah... sei tornato. C'è qualche problema con le spezie?
+	- Scuse per il comportamento => giovedi_scuse
+	- Battuta sprezzante => giovedi_battuta_sprezzante
+
+~ giovedi_saluto_cordiale
+Tu: Buongiorno signorina, sono passato per ringraziarti delle spezie. Dal venerdì al sabato, se vorrai, mi trovi alla bancarella di sidro di mele.
+Gaia Spezi: Oh, io? Oh certo! Proverò a farti visita!
+set StatoGioco.resilienza += 10
+set StatoGioco.clienti_giornalieri = 10
+do StatoGioco.segna_ascoltato("Speziaia")
+=> END
+
+~ giovedi_saluto_scortese
+Tu: Oi, sono venuto da Marte apposta per parlarti.
+Gaia Spezi: Oh... Non pensavo l'avessi presa così male... Ti chiedo scusa, ero nervosa e... e... guarda che ora, devo assolutamente sistemare il magazzino ah ah ah!
+set StatoGioco.resilienza -= 10
+do StatoGioco.segna_ascoltato("Speziaia")
+=> END
+
+~ giovedi_scuse
+Tu: Buongiorno signorina, sono ritornato al negozio per scusarmi. L'altra volta potevo evitare di essere così scontroso.
+Gaia Spezi: Oh... Ah, no no, non ti preoccupare; anch'io ero molto nervosa se devo essere sincera. Mi fa piacere che sei venuto apposta per dirmelo.
+set StatoGioco.resilienza += 10
+set StatoGioco.clienti_giornalieri = 10
+do StatoGioco.segna_ascoltato("Speziaia")
+=> END
+
+~ giovedi_battuta_sprezzante
+Tu: Oi, sono venuto da Marte apposta per parlarti.
+Gaia Spezi: Ah ah ah... Se non hai altri impegni, preferirei che te ne andassi... sai, ho molta clientela oggi.
+set StatoGioco.resilienza -= 15
+set StatoGioco.clienti_giornalieri = 7
+do StatoGioco.segna_ascoltato("Speziaia")
+=> END

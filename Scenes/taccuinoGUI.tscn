@@ -1,0 +1,203 @@
+[gd_scene load_steps=8 format=3 uid="uid://0emh546d4j87"]
+
+[ext_resource type="Texture2D" uid="uid://dl4ey36t410h6" path="res://Assets/Images/Decorations/taccuino.png" id="1_ac5yg"]
+[ext_resource type="Script" uid="uid://cy4fyq80nj4d4" path="res://Scripts/taccuino_gui.gd" id="1_v6hav"]
+[ext_resource type="FontFile" uid="uid://bxaa57fjs80cn" path="res://Assets/Fonts/Stylish-Regular.ttf" id="2_v6hav"]
+[ext_resource type="Texture2D" uid="uid://qpukf1c8cigw" path="res://Assets/Images/Decorations/moneta.png" id="3_8n4rf"]
+[ext_resource type="Texture2D" uid="uid://b0g53msm1slu5" path="res://Assets/Images/Decorations/frutta.png" id="4_6i7mn"]
+[ext_resource type="Texture2D" uid="uid://cpi5126kq1hj5" path="res://Assets/Images/Decorations/zucchero.png" id="5_yb3vx"]
+[ext_resource type="Texture2D" uid="uid://gwelmmn1rm33" path="res://Assets/Images/Decorations/spezie.png" id="6_wucbh"]
+
+[node name="TaccuinoGui" type="CanvasLayer"]
+process_mode = 3
+script = ExtResource("1_v6hav")
+
+[node name="SfondoOverlay" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 1, 1, 0.32549)
+
+[node name="Sfondo" type="TextureRect" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -208.5
+offset_top = -245.5
+offset_right = 208.5
+offset_bottom = 245.5
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_ac5yg")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -125.0
+offset_top = -169.0
+offset_right = 128.0
+offset_bottom = 212.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="ContenitorePrincipale" type="VBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+
+[node name="Intestazione" type="HBoxContainer" parent="MarginContainer/ContenitorePrincipale"]
+layout_mode = 2
+
+[node name="Control" type="Control" parent="MarginContainer/ContenitorePrincipale/Intestazione"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="GiornoLabel" type="Label" parent="MarginContainer/ContenitorePrincipale/Intestazione"]
+modulate = Color(0, 0, 0, 1)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_v6hav")
+theme_override_font_sizes/font_size = 18
+text = "Lunedì"
+
+[node name="TitoloLabel" type="Label" parent="MarginContainer/ContenitorePrincipale"]
+modulate = Color(0, 0, 0, 1)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_v6hav")
+theme_override_font_sizes/font_size = 30
+text = "Taccuino"
+
+[node name="HSeparator" type="HSeparator" parent="MarginContainer/ContenitorePrincipale"]
+modulate = Color(0, 0, 0, 1)
+custom_minimum_size = Vector2(10, 0)
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Soldi" type="HBoxContainer" parent="MarginContainer/ContenitorePrincipale"]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/ContenitorePrincipale/Soldi"]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+texture = ExtResource("3_8n4rf")
+expand_mode = 1
+
+[node name="Control" type="Control" parent="MarginContainer/ContenitorePrincipale/Soldi"]
+custom_minimum_size = Vector2(20, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_stretch_ratio = 1.65
+
+[node name="SoldiLabel" type="Label" parent="MarginContainer/ContenitorePrincipale/Soldi"]
+modulate = Color(0, 0, 0, 1)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_v6hav")
+theme_override_font_sizes/font_size = 30
+text = "40.00€"
+
+[node name="HSeparator2" type="HSeparator" parent="MarginContainer/ContenitorePrincipale"]
+modulate = Color(0, 0, 0, 1)
+custom_minimum_size = Vector2(10, 0)
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Frutta" type="HBoxContainer" parent="MarginContainer/ContenitorePrincipale"]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/ContenitorePrincipale/Frutta"]
+custom_minimum_size = Vector2(50, 40)
+layout_mode = 2
+texture = ExtResource("4_6i7mn")
+expand_mode = 1
+
+[node name="Control" type="Control" parent="MarginContainer/ContenitorePrincipale/Frutta"]
+custom_minimum_size = Vector2(10, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_stretch_ratio = 1.65
+
+[node name="Frutta" type="Label" parent="MarginContainer/ContenitorePrincipale/Frutta"]
+modulate = Color(0, 0, 0, 1)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_v6hav")
+theme_override_font_sizes/font_size = 30
+text = "Frutta"
+
+[node name="Control2" type="Control" parent="MarginContainer/ContenitorePrincipale/Frutta"]
+custom_minimum_size = Vector2(10, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_stretch_ratio = 1.65
+
+[node name="Presente" type="Label" parent="MarginContainer/ContenitorePrincipale/Frutta"]
+modulate = Color(0, 0, 0, 1)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_v6hav")
+theme_override_font_sizes/font_size = 30
+text = "❌"
+
+[node name="ZuccheroOrdina" type="HBoxContainer" parent="MarginContainer/ContenitorePrincipale"]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/ContenitorePrincipale/ZuccheroOrdina"]
+custom_minimum_size = Vector2(50, 40)
+layout_mode = 2
+texture = ExtResource("5_yb3vx")
+expand_mode = 1
+
+[node name="Zucchero" type="Label" parent="MarginContainer/ContenitorePrincipale/ZuccheroOrdina"]
+modulate = Color(0, 0, 0, 1)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_v6hav")
+theme_override_font_sizes/font_size = 30
+text = "Zucchero"
+
+[node name="Presente" type="Label" parent="MarginContainer/ContenitorePrincipale/ZuccheroOrdina"]
+modulate = Color(0, 0, 0, 1)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_v6hav")
+theme_override_font_sizes/font_size = 30
+text = "❌"
+
+[node name="SpezieOrdina" type="HBoxContainer" parent="MarginContainer/ContenitorePrincipale"]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/ContenitorePrincipale/SpezieOrdina"]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+texture = ExtResource("6_wucbh")
+expand_mode = 1
+
+[node name="Control" type="Control" parent="MarginContainer/ContenitorePrincipale/SpezieOrdina"]
+custom_minimum_size = Vector2(10, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_stretch_ratio = 1.65
+
+[node name="Spezie" type="Label" parent="MarginContainer/ContenitorePrincipale/SpezieOrdina"]
+modulate = Color(0, 0, 0, 1)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_v6hav")
+theme_override_font_sizes/font_size = 30
+text = "Spezie"
+
+[node name="Control2" type="Control" parent="MarginContainer/ContenitorePrincipale/SpezieOrdina"]
+custom_minimum_size = Vector2(10, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_stretch_ratio = 1.65
+
+[node name="Presente" type="Label" parent="MarginContainer/ContenitorePrincipale/SpezieOrdina"]
+modulate = Color(0, 0, 0, 1)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_v6hav")
+theme_override_font_sizes/font_size = 30
+text = "❌"

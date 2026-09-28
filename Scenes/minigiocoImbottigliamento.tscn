@@ -1,0 +1,90 @@
+[gd_scene load_steps=8 format=3 uid="uid://wdgef77k7dku"]
+
+[ext_resource type="Script" uid="uid://cy2qe4uxqghkx" path="res://Scripts/minigioco_imbottigliamento.gd" id="1_8pusp"]
+[ext_resource type="Texture2D" uid="uid://c3gybpd5agbft" path="res://Assets/Images/Decorations/calicevuoto.png" id="2_xct1x"]
+[ext_resource type="Texture2D" uid="uid://dxofn3ot306l2" path="res://Assets/Images/MinigameSfondi/minigameVuoto.png" id="2_xdcgm"]
+[ext_resource type="Texture2D" uid="uid://bxoq6180pltm2" path="res://Assets/Images/Decorations/calicepieno.png" id="3_0gb1b"]
+[ext_resource type="FontFile" uid="uid://bxaa57fjs80cn" path="res://Assets/Fonts/Stylish-Regular.ttf" id="3_xct1x"]
+[ext_resource type="Texture2D" uid="uid://dx13x3cg48prs" path="res://Assets/Images/Decorations/pentolone.png" id="4_0gb1b"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_q2pr0"]
+size = Vector2(167, 190)
+
+[node name="MinigiocoImbottigliamento" type="Node2D"]
+script = ExtResource("1_8pusp")
+tex_bicchiere_vuoto = ExtResource("2_xct1x")
+tex_bicchiere_pieno = ExtResource("3_0gb1b")
+
+[node name="Sfondo" type="CanvasLayer" parent="."]
+layer = -1
+
+[node name="TextureRect" type="TextureRect" parent="Sfondo"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_xdcgm")
+
+[node name="TimerBonus" type="Timer" parent="."]
+one_shot = true
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="MarginContainer" type="MarginContainer" parent="UI"]
+custom_minimum_size = Vector2(300, 0)
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -320.0
+offset_bottom = 23.0
+grow_horizontal = 0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="UI/MarginContainer"]
+layout_mode = 2
+
+[node name="BicchieriLabel" type="Label" parent="UI/MarginContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 1
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_xct1x")
+theme_override_font_sizes/font_size = 26
+text = "Bicchieri rimanenti: 12"
+
+[node name="VSeparator" type="VSeparator" parent="UI/MarginContainer/HBoxContainer"]
+modulate = Color(0, 0, 0, 1)
+self_modulate = Color(0, 0, 0, 1)
+layout_mode = 2
+theme_override_constants/separation = 1
+
+[node name="TempoLabel" type="Label" parent="UI/MarginContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 1
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_xct1x")
+theme_override_font_sizes/font_size = 26
+text = "Timer Bonus: 45"
+
+[node name="NastroBicchieri" type="Node2D" parent="."]
+position = Vector2(471, 448)
+
+[node name="Pentolino" type="Area2D" parent="."]
+position = Vector2(242, 158)
+
+[node name="Sprite2D" type="Sprite2D" parent="Pentolino"]
+scale = Vector2(2, 2)
+texture = ExtResource("4_0gb1b")
+flip_h = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Pentolino"]
+position = Vector2(73.5, 8)
+shape = SubResource("RectangleShape2D_q2pr0")
+
+[node name="FlussoSidro" type="ColorRect" parent="."]
+offset_left = 463.0
+offset_top = 253.0
+offset_right = 475.0
+offset_bottom = 403.0
+color = Color(0.798282, 0.522687, 0.255949, 1)

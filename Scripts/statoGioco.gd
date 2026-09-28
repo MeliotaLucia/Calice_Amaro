@@ -23,6 +23,7 @@ var spese_settimana: float = 0.0
 var ha_mele: bool = false
 var ha_zucchero: bool = false 
 var ha_spezie: bool = false
+var vendita_completata_oggi: bool = false
 
 #RESILIENZA ZONE
 const RESILIENZA_MAX: int = 100
@@ -151,3 +152,19 @@ func reset_ingredienti_settimana() -> void:
 
 func ha_tutti_ingredienti() -> bool:
 	return ha_mele and ha_zucchero and ha_spezie
+
+# Variabili per tracciare se i bonus dei minigiochi sono ancora attivi
+var bonus_taglio_valido: bool = true
+var bonus_cottura_valido: bool = true
+var bonus_imbottigliamento_valido: bool = true
+
+func reset_bonus_vendita() -> void:
+	bonus_taglio_valido = true
+	bonus_cottura_valido = true
+	bonus_imbottigliamento_valido = true
+
+func ottieni_moltiplicatore_giornaliero() -> float:
+	if bonus_taglio_valido and bonus_cottura_valido and bonus_imbottigliamento_valido:
+		return 1.2
+	else:
+		return 1.0

@@ -51,6 +51,7 @@ tile_set = SubResource("TileSet_35std")
 [node name="tappetoUscita" type="Area2D" parent="."]
 script = ExtResource("3_5r2up")
 scena_destinazione = "uid://b150yn4bnqned"
+posizione_arrivo = Vector2(339, 122)
 uscita_automatica = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="tappetoUscita"]

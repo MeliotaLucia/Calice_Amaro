@@ -25,29 +25,27 @@ func _ready() -> void:
 
 func interagisci() -> void:
 	var momento = StatoGioco.ottieni_momento_attuale()
-	
-	match momento:
-		"LUNEDI_1":
-			if not StatoGioco.personaggi_ascoltati_oggi.has("Fruttaia"):
-				mostra_blocco("Non puoi ancora dormire. Devi prima parlare con Viola, la Fruttaia.")
-				return
-		"MARTEDI_1":
-			if not StatoGioco.personaggi_ascoltati_oggi.has("Zuccheraio"):
-				mostra_blocco("Non puoi ancora dormire. Devi prima parlare con Mario lo Zuccheraio.")
-				return
-		"MERCOLEDI_1":
-			if not StatoGioco.personaggi_ascoltati_oggi.has("Speziaia"):
-				mostra_blocco("Non puoi ancora dormire. Devi prima parlare con Gaia la Speziaia.")
-				return
-		"GIOVEDI_1":
-			if StatoGioco.personaggi_ascoltati_oggi.size() == 0:
-				get_tree().paused = true # Blocca Osammà
-				popup_scelta.popup_centered()
-				return
-		"VENERDI_1", "SABATO_1", "DOMENICA_1":
-			if false:
-				mostra_blocco("Non puoi ancora dormire. Devi ancora vendere il sidro!")
-	
+	if momento.begins_with("LUNEDI"):
+		if not StatoGioco.personaggi_ascoltati_oggi.has("Fruttaia"):
+			mostra_blocco("Non puoi ancora dormire. Devi prima parlare con Viola, la Fruttaia.")
+			return
+	elif momento.begins_with("MARTEDI"):
+		if not StatoGioco.personaggi_ascoltati_oggi.has("Zuccheraio"):
+			mostra_blocco("Non puoi ancora dormire. Devi prima parlare con Mario lo Zuccheraio.")
+			return
+	elif momento.begins_with("MERCOLEDI"):
+		if not StatoGioco.personaggi_ascoltati_oggi.has("Speziaia"):
+			mostra_blocco("Non puoi ancora dormire. Devi prima parlare con Gaia la Speziaia.")
+			return
+	elif momento.begins_with("GIOVEDI"):
+		if StatoGioco.personaggi_ascoltati_oggi.size() == 0:
+			get_tree().paused = true
+			popup_scelta.popup_centered()
+			return
+	elif momento.begins_with("VENERDI") or momento.begins_with("SABATO") or momento.begins_with("DOMENICA"):
+		if not StatoGioco.vendita_completata_oggi:
+			mostra_blocco("La giornata non è finita! Devi prima andare alla bancarella a vendere il sidro.")
+			return
 	esegui_sonno()
 
 func mostra_blocco(testo: String) -> void:

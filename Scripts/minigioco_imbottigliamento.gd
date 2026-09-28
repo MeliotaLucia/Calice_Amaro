@@ -1,0 +1,123 @@
+extends Node2D
+
+@onready var timer_bonus: Timer = $TimerBonus
+@onready var label_tempo: Label = $UI/MarginContainer/HBoxContainer/TempoLabel
+@onready var label_bicchieri: Label = $UI/MarginContainer/HBoxContainer/BicchieriLabel
+
+@onready var pentolino_area: Area2D = $Pentolino
+@onready var pentolino_sprite: Sprite2D = $Pentolino/Sprite2D
+@onready var flusso_sidro: CanvasItem = $FlussoSidro 
+@onready var nastro: Node2D = $NastroBicchieri
+
+@export var tex_bicchiere_vuoto: Texture2D
+@export var tex_bicchiere_pieno: Texture2D
+
+var bicchieri_totali: int = 10
+var bicchieri_riempiti: int = 0
+var distanza_bicchieri: float = 200.0 # Spazio tra un bicchiere e l'altro
+
+var sta_versando: bool = false
+var riempimento_attuale: float = 0.0 # Va da 0.0 a 1.0 (pieno)
+var velocita_riempimento: float = 1.2 # Più è alto, più riempie in fretta
+var tween_rotazione: Tween
+
+func _ready() -> void:
+	# 1. Setup Timer Ereditato
+	if not StatoGioco.bonus_cottura_valido:
+		label_tempo.text = "Tempo Bonus: SCADUTO"
+		label_tempo.modulate = Color.RED
+		StatoGioco.bonus_imbottigliamento_valido = false
+	else:
+		timer_bonus.start(20.0)
+		timer_bonus.timeout.connect(_on_timer_scaduto)
+		StatoGioco.bonus_imbottigliamento_valido = true
+		
+	flusso_sidro.visible = false
+	aggiorna_ui_bicchieri()
+	
+	for i in range(bicchieri_totali):
+		var nuovo_bicchiere = Sprite2D.new()
+		nuovo_bicchiere.texture = tex_bicchiere_vuoto
+		nuovo_bicchiere.position = Vector2(i * distanza_bicchieri, 0)
+		nuovo_bicchiere.name = "Bicchiere_%d" % i
+		nastro.add_child(nuovo_bicchiere)
+		
+	pentolino_area.input_event.connect(_on_pentolino_input)
+
+func _process(delta: float) -> void:
+	if StatoGioco.bonus_imbottigliamento_valido and not timer_bonus.is_stopped():
+		label_tempo.text = "Tempo: %d s" % int(timer_bonus.time_left)
+		
+	if sta_versando:
+		riempimento_attuale += delta * velocita_riempimento
+		if riempimento_attuale >= 1.0:
+			concludi_riempimento_bicchiere()
+
+# Rileva l'inizio del click (PRESS)
+func _on_pentolino_input(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
+		if event.pressed and bicchieri_riempiti < bicchieri_totali:
+			inizia_a_versare()
+
+# Rileva il rilascio del click OVUNQUE sullo schermo (RELEASE)
+func _input(event: InputEvent) -> void:
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
+		if not event.pressed and sta_versando:
+			smetti_di_versare()
+
+func inizia_a_versare() -> void:
+	sta_versando = true
+	if tween_rotazione:
+		tween_rotazione.kill()
+	tween_rotazione = create_tween()
+	tween_rotazione.tween_property(pentolino_sprite, "rotation_degrees", 45.0, 0.2)
+	await get_tree().create_timer(0.2).timeout 
+	if sta_versando:
+		flusso_sidro.visible = true
+
+func smetti_di_versare() -> void:
+	sta_versando = false
+	flusso_sidro.visible = false
+	# Raddrizza la pentola
+	if tween_rotazione:
+		tween_rotazione.kill()
+		
+	tween_rotazione = create_tween()
+	tween_rotazione.tween_property(pentolino_sprite, "rotation_degrees", 0.0, 0.2)
+
+func concludi_riempimento_bicchiere() -> void:
+	smetti_di_versare() 
+	var bicchiere_attuale = nastro.get_node("Bicchiere_%d" % bicchieri_riempiti)
+	if bicchiere_attuale:
+		bicchiere_attuale.texture = tex_bicchiere_pieno
+		
+	bicchieri_riempiti += 1
+	riempimento_attuale = 0.0
+	aggiorna_ui_bicchieri()
+	
+	if bicchieri_riempiti < bicchieri_totali:
+		# Muove tutto il nastro a sinistra per portare il prossimo bicchiere sotto il pentolino
+		var tween_slide = create_tween()
+		var nuova_pos_x = nastro.position.x - distanza_bicchieri
+		tween_slide.tween_property(nastro, "position:x", nuova_pos_x, 0.4).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	else:
+		concludi_minigioco()
+
+func aggiorna_ui_bicchieri() -> void:
+	label_bicchieri.text = "Bicchieri: %d / %d" % [bicchieri_riempiti, bicchieri_totali]
+
+func _on_timer_scaduto() -> void:
+	StatoGioco.bonus_imbottigliamento_valido = false
+	label_tempo.text = "Tempo Bonus: SCADUTO"
+	label_tempo.modulate = Color.RED
+
+func concludi_minigioco() -> void:
+	label_bicchieri.text = "Tutti i bicchieri sono riempiti!"
+	if not timer_bonus.is_stopped():
+		timer_bonus.stop()
+	if StatoGioco.ottieni_moltiplicatore_giornaliero() == 1.2:
+		print("Ottimo lavoro! Bonus per te oggi!")
+	else:
+		print("Niente bonus per te! Vendite normali oggi")
+
+	# TODO: get_tree().change_scene_to_file("res://Scenes/SchermataFineSettimana.tscn")

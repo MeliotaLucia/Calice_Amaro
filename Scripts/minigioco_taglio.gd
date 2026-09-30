@@ -22,7 +22,6 @@ const VELOCITA_TAGLIO_MINIMA: float = 400.0
 func _ready() -> void:
 	StatoGioco.bonus_taglio_valido = true
 	timer_bonus.timeout.connect(_on_timer_bonus_scaduto)
-	
 	for i in range(10):
 		coda_frutta.append("mela")
 	coda_frutta.append("arancia")
@@ -96,6 +95,6 @@ func concludi_minigioco() -> void:
 		StatoGioco.bonus_taglio_valido = true
 	else:
 		StatoGioco.bonus_taglio_valido = false
-		
 	await get_tree().create_timer(0.7).timeout 
-	get_tree().change_scene_to_file("res://Scenes/minigiocoCottura.tscn")
+	var scena_cottura = load("res://Scenes/minigiocoCottura.tscn")
+	StatoGioco.avvia_minigioco(scena_cottura)

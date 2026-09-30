@@ -80,20 +80,30 @@ func is_LUNEDI() -> bool:
 
 func carica_mappa(nuova_mappa_scena: PackedScene, posizione_giocatore: Vector2) -> void:
 	if player == null or mappa_attuale_container == null:
-		print("Errore: Player o Container null!")
+		print("Errore: Player o Container null in carica_mappa!")
 		return
+		
 	if player.has_method("resetta_interazioni"):
 		player.resetta_interazioni()
+		
+	# 1. SALVIAMO OSAMMA PRIMA DI TUTTO!
+	if player.get_parent() != null:
+		player.get_parent().remove_child(player)
+		
+	# 2. Ora possiamo spazzare via la vecchia mappa in sicurezza (Osammà non c'è più)
 	for figlio in mappa_attuale_container.get_children():
 		figlio.queue_free()
+		
+	# 3. Carichiamo e istanziamo la nuova mappa
 	var mappa_istanziata = nuova_mappa_scena.instantiate()
 	if mappa_istanziata == null:
 		print("ATTENZIONE: Impossibile istanziare la mappa")
 		return
+		
 	mappa_attuale_container.add_child(mappa_istanziata)
+	
+	# 4. Spostiamo Osammà alle coordinate della città e lo riaggiungiamo
 	player.global_position = posizione_giocatore
-	if player.get_parent() != null:
-		player.get_parent().remove_child(player)
 	mappa_istanziata.call_deferred("add_child", player)
 	
 	# RICALCOLO DEI LIMITI E CAMERA PER LA NUOVA STANZA
@@ -102,6 +112,33 @@ func carica_mappa(nuova_mappa_scena: PackedScene, posizione_giocatore: Vector2) 
 	if get_tree().paused:
 		get_tree().paused = false
 
+func avvia_minigioco(nuova_mappa_scena: PackedScene) -> void:
+	if player == null or mappa_attuale_container == null:
+		print("Errore: Player o Container null!")
+		return
+	if player.has_method("resetta_interazioni"):
+		player.resetta_interazioni()
+	if player.get_parent() != null:
+		player.get_parent().remove_child(player)
+	for figlio in mappa_attuale_container.get_children():
+		figlio.queue_free()
+	var mappa_istanziata = nuova_mappa_scena.instantiate()
+	mappa_attuale_container.add_child(mappa_istanziata)
+	# 4. Parcheggiamo Osammà di fianco alla scena, ma "spento"
+	mappa_attuale_container.call_deferred("add_child", player)
+	player.visible = false
+	player.set_physics_process(false)
+	if player.has_node("Camera2D"):
+		player.get_node("Camera2D").enabled = false
+	get_tree().paused = false
+
+func risveglia_giocatore_e_torna_in_citta(scena_citta: PackedScene, posizione_arrivo: Vector2) -> void:
+	carica_mappa(scena_citta, posizione_arrivo)
+	player.visible = true
+	player.set_physics_process(true)
+	
+	if player.has_node("Camera2D"):
+		player.get_node("Camera2D").enabled = true
 # Percorso della scena a cui andare dopo la barra di caricamento
 var scena_destinazione: String = ""
 func vai_a_scena_con_caricamento(percorso_scena: String) -> void:

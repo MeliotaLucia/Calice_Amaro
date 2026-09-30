@@ -34,6 +34,7 @@ func _ready() -> void:
 	chat_box.monitoring = true
 	DialogueManager.dialogue_started.connect(_on_dialogo_iniziato)
 	DialogueManager.dialogue_ended.connect(_on_dialogo_finito)
+	StatoGioco.player = self
 
 func _physics_process(_delta: float) -> void:
 	if Input.is_action_just_pressed("chat"):

@@ -135,7 +135,8 @@ func gestisci_azione(nome: String, nodo: Area2D) -> void:
 				fiamme.visible = false
 				
 				await get_tree().create_timer(0.7).timeout 
-				get_tree().change_scene_to_file("res://Scenes/minigiocoImbottigliamento.tscn")
+				var scena_imbottigliamento = load("res://Scenes/minigiocoImbottigliamento.tscn")
+				StatoGioco.avvia_minigioco(scena_imbottigliamento)
 
 func anima_volo(nodo: Area2D, destinazione: Vector2) -> void:
 	nodo.get_node("CollisionShape2D").disabled = true 

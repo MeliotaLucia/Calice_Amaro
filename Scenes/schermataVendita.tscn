@@ -1,0 +1,155 @@
+[gd_scene load_steps=13 format=3 uid="uid://gsu5qwdl7c81"]
+
+[ext_resource type="Texture2D" uid="uid://crpb553lnlqaa" path="res://Assets/Images/MinigameSfondi/vendita.png" id="1_5d51p"]
+[ext_resource type="Script" uid="uid://ct5sw1070qcnp" path="res://Scripts/schermata_vendita.gd" id="1_it1nm"]
+[ext_resource type="Texture2D" uid="uid://ducw6x31xwg4q" path="res://Assets/Images/Decorations/bancarella.png" id="2_huk4p"]
+[ext_resource type="Texture2D" uid="uid://mp28rq6dfh7e" path="res://Assets/Images/Characters/Osammà/Player.png" id="2_it1nm"]
+[ext_resource type="FontFile" uid="uid://bxaa57fjs80cn" path="res://Assets/Fonts/Stylish-Regular.ttf" id="3_it1nm"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ala5r"]
+atlas = ExtResource("2_it1nm")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xn37u"]
+atlas = ExtResource("2_it1nm")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rx0pn"]
+atlas = ExtResource("2_it1nm")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jsnt6"]
+atlas = ExtResource("2_it1nm")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5e88n"]
+atlas = ExtResource("2_it1nm")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_70e47"]
+atlas = ExtResource("2_it1nm")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_wmo53"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ala5r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xn37u")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rx0pn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jsnt6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5e88n")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_70e47")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[node name="SchermataVendita" type="Node2D"]
+script = ExtResource("1_it1nm")
+
+[node name="Sfondo" type="CanvasLayer" parent="."]
+layer = -1
+
+[node name="TextureRect" type="TextureRect" parent="Sfondo"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_5d51p")
+
+[node name="AnimatedOsamma" type="AnimatedSprite2D" parent="."]
+position = Vector2(557, 154)
+scale = Vector2(7.20362, 7.61154)
+sprite_frames = SubResource("SpriteFrames_wmo53")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="Bancarella" type="Sprite2D" parent="."]
+position = Vector2(551, 158)
+texture = ExtResource("2_huk4p")
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="MarginContainer" type="MarginContainer" parent="UI"]
+custom_minimum_size = Vector2(250, 0)
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -250.0
+offset_bottom = 27.0
+grow_horizontal = 0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="UI/MarginContainer"]
+layout_mode = 2
+
+[node name="LabelMonete" type="Label" parent="UI/MarginContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 1
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_it1nm")
+theme_override_font_sizes/font_size = 26
+text = "Cassa: 0 euro"
+
+[node name="VSeparator" type="VSeparator" parent="UI/MarginContainer/HBoxContainer"]
+modulate = Color(0, 0, 0, 1)
+self_modulate = Color(0, 0, 0, 1)
+layout_mode = 2
+theme_override_constants/separation = 1
+
+[node name="LabelClienti" type="Label" parent="UI/MarginContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 8
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_it1nm")
+theme_override_font_sizes/font_size = 26
+text = "Clienti: 10"
+
+[node name="PannelloTransizione" type="ColorRect" parent="UI"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 1, 1, 0.588235)
+
+[node name="LabelTitolo" type="Label" parent="UI/PannelloTransizione"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -277.0
+offset_top = -35.5
+offset_right = 277.0
+offset_bottom = 35.5
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(277, 35.5)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_it1nm")
+theme_override_font_sizes/font_size = 70
+text = "Momento di Vendita"
+
+[node name="PuntoSpawn" type="Marker2D" parent="."]
+position = Vector2(1181, 477)
+
+[node name="PuntoVendita" type="Marker2D" parent="."]
+position = Vector2(559, 347)
+
+[node name="PuntoUscita" type="Marker2D" parent="."]
+position = Vector2(-41, 501)

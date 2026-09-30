@@ -9,7 +9,7 @@ extends Node2D
 @onready var popup_conferma_ritorno: ConfirmationDialog = $InterfacciaUI/PulsanteMenu/PopupRitorno
 
 func _ready() -> void:
-	StatoGioco.player = player
+	#StatoGioco.player = player
 	StatoGioco.mappa_attuale_container = mappa_attuale_container
 	StatoGioco.nodo_main_game = self
 	StatoGioco.carica_mappa(scena_citta, Vector2(100, 100))
@@ -19,7 +19,10 @@ func aggiorna_limiti_per_mappa_corrente() -> void:
 	var tilemap: TileMapLayer = trova_tilemap(mappa_attuale_container)
 	
 	if tilemap:
-		player.imposta_limiti_camera(tilemap)
+		if StatoGioco.player != null:
+			StatoGioco.player.imposta_limiti_camera(tilemap)
+		else:
+			print("Attenzione: StatoGioco.player è null al ritorno in città!")
 	else:
 		print("Attenzione: nessun TileMapLayer trovato dentro MappaAttuale!")
 

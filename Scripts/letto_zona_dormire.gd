@@ -66,6 +66,7 @@ func esegui_sonno() -> void:
 	await get_tree().create_timer(0.5, true).timeout
 	
 	StatoGioco.personaggi_ascoltati_oggi.clear()
+	StatoGioco.vendita_completata_oggi = false
 	
 	StatoGioco.avanza_giorno()
 	if StatoGioco.is_LUNEDI():

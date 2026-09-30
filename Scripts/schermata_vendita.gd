@@ -105,7 +105,6 @@ func mostra_popup_monete() -> void:
 func concludi_giornata_lavorativa() -> void:
 	StatoGioco.reset_bonus_vendita()
 	
-	print("Giornata conclusa! Incasso totale in cassa: ", StatoGioco.monete)
 	var scena_citta = load("res://Scenes/citta.tscn")
 	StatoGioco.vendita_completata_oggi = true
 	var posizione_ritorno = Vector2(983, 446)

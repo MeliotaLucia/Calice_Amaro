@@ -23,7 +23,7 @@ func interagisci() -> void:
 	# 1. Controllo giorni di apertura
 	if giorni_apertura.size() > 0:
 		var momento_attuale = StatoGioco.ottieni_momento_attuale()
-		if not giorni_apertura.has(momento_attuale):
+		if not giorni_apertura.has(momento_attuale) or (get_parent().name == "Bancarella" and StatoGioco.vendita_completata_oggi):
 			mostra_avviso_chiuso()
 			return
 
@@ -46,7 +46,8 @@ func interagisci() -> void:
 		await get_tree().create_timer(0.2, true).timeout
 	
 	if get_parent().name == "Bancarella":
-		StatoGioco.avvia_minigioco(scena_caricata)
+		if !StatoGioco.vendita_completata_oggi:
+			StatoGioco.avvia_minigioco(scena_caricata)
 	else:
 		StatoGioco.carica_mappa(scena_caricata, posizione_arrivo)
 	

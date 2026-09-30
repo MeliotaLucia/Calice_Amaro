@@ -258,7 +258,7 @@ position = Vector2(637, 103)
 script = ExtResource("10_7v2wh")
 scena_destinazione = "uid://bp5evxiv6r5p6"
 posizione_arrivo = Vector2(152, 367)
-giorni_apertura = Array[String](["MARTEDI_1", "GIOVEDI_1"])
+giorni_apertura = Array[String](["MARTEDI_1", "GIOVEDI_1", "MARTEDI_2", "MARTEDI_3", "MARTEDI_4", "GIOVEDI_2", "GIOVEDI_3", "GIOVEDI_4"])
 messaggio_chiuso = "La serranda è abbassata. Il cartello dice: 'Chiuso. Riapro Martedì e Giovedì'"
 
 [node name="collisioneporta" type="CollisionShape2D" parent="casaZuccheraio/porta"]
@@ -284,7 +284,7 @@ position = Vector2(751, 108)
 script = ExtResource("10_7v2wh")
 scena_destinazione = "uid://ky7ebn0eks5x"
 posizione_arrivo = Vector2(119, 297)
-giorni_apertura = Array[String](["MERCOLEDI_1", "GIOVEDI_1"])
+giorni_apertura = Array[String](["MERCOLEDI_1", "GIOVEDI_1", "MERCOLEDI_2", "MERCOLEDI_3", "MERCOLEDI_4", "GIOVEDI_2", "GIOVEDI_3", "GIOVEDI_4"])
 messaggio_chiuso = "La porta è chiusa a chiave: 'Bottega delle Spezie: aperta Mercoledì e Giovedì'"
 
 [node name="collisioneporta" type="CollisionShape2D" parent="casaSpeziaia/porta"]
@@ -310,7 +310,7 @@ position = Vector2(869, 110)
 script = ExtResource("10_7v2wh")
 scena_destinazione = "uid://bw7ha1btr8oef"
 posizione_arrivo = Vector2(87, 353)
-giorni_apertura = Array[String](["LUNEDI_1", "GIOVEDI_1"])
+giorni_apertura = Array[String](["LUNEDI_1", "GIOVEDI_1", "LUNEDI_2", "LUNEDI_3", "LUNEDI_4", "GIOVEDI_2", "GIOVEDI_3", "GIOVEDI_4"])
 messaggio_chiuso = "Il cartello recita: 'Ortofrutta chiuso. Aperto Lunedì e Giovedì!'"
 
 [node name="collisioneporta" type="CollisionShape2D" parent="casaFruttaia/porta"]
@@ -335,8 +335,8 @@ shape = SubResource("RectangleShape2D_1rboj")
 position = Vector2(979, 459)
 script = ExtResource("10_7v2wh")
 scena_destinazione = "uid://4obbh6kdtr85"
-giorni_apertura = Array[String](["VENERDI_1", "SABATO_1", "DOMENICA_1"])
-messaggio_chiuso = "Non è periodo di vendita. Riprova Venerdì, Sabato o Domenica"
+giorni_apertura = Array[String](["VENERDI_1", "SABATO_1", "DOMENICA_1", "VENERDI_2", "VENERDI_3", "VENERDI_4", "SABATO_2", "SABATO_3", "SABATO_4", "DOMENICA_2", "DOMENICA_3", "DOMENICA_4"])
+messaggio_chiuso = "La bancarella è chiusa. Forse non è il giorno giusto, o forse per oggi non c'è più nulla da fare qui. I giorni di apertura sono venerdì, sabato e domenica."
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Bancarella/entrata"]
 position = Vector2(1, 7)

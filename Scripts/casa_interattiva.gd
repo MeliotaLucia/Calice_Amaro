@@ -45,7 +45,10 @@ func interagisci() -> void:
 	else:
 		await get_tree().create_timer(0.2, true).timeout
 	
-	StatoGioco.carica_mappa(scena_caricata, posizione_arrivo)
+	if get_parent().name == "Bancarella":
+		StatoGioco.avvia_minigioco(scena_caricata)
+	else:
+		StatoGioco.carica_mappa(scena_caricata, posizione_arrivo)
 	
 	await get_tree().create_timer(0.5, true).timeout
 	get_tree().paused = false

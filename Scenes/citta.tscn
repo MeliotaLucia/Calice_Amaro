@@ -1,4 +1,4 @@
-[gd_scene load_steps=39 format=4 uid="uid://b150yn4bnqned"]
+[gd_scene load_steps=42 format=4 uid="uid://b150yn4bnqned"]
 
 [ext_resource type="Script" uid="uid://d4j73oppaj4uw" path="res://Scripts/citta.gd" id="1_7v2wh"]
 [ext_resource type="Texture2D" uid="uid://m73bv8tu5lid" path="res://Assets/Images/Tiles/Citta/StradaTerra.png" id="2_5lgp2"]
@@ -12,6 +12,7 @@
 [ext_resource type="Script" uid="uid://dlosubghnjsk8" path="res://Scripts/casa_interattiva.gd" id="10_7v2wh"]
 [ext_resource type="Texture2D" uid="uid://coer25vdsj68q" path="res://Assets/Images/Characters/NPC/Skeleton.png" id="10_p17ka"]
 [ext_resource type="Texture2D" uid="uid://c0b0k2clkokje" path="res://Assets/Images/Decorations/House_1_Wood_Base_Blue.png" id="12_5lgp2"]
+[ext_resource type="Texture2D" uid="uid://ducw6x31xwg4q" path="res://Assets/Images/Decorations/bancarella.png" id="13_7v2wh"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_hedhl"]
 texture = ExtResource("2_5lgp2")
@@ -179,6 +180,12 @@ size = Vector2(67, 38)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hedhl"]
 size = Vector2(64, 40)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1rboj"]
+size = Vector2(59, 28.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1aa0t"]
+size = Vector2(20, 29)
+
 [node name="Citta" type="Node2D"]
 y_sort_enabled = true
 script = ExtResource("1_7v2wh")
@@ -309,3 +316,28 @@ messaggio_chiuso = "Il cartello recita: 'Ortofrutta chiuso. Aperto Lunedì e Gio
 [node name="collisioneporta" type="CollisionShape2D" parent="casaFruttaia/porta"]
 position = Vector2(0, -3)
 shape = SubResource("RectangleShape2D_7v2wh")
+
+[node name="Bancarella" type="StaticBody2D" parent="."]
+y_sort_enabled = true
+
+[node name="FadeAnimation" parent="Bancarella" instance=ExtResource("2_arl07")]
+
+[node name="Sprite2D" type="Sprite2D" parent="Bancarella"]
+position = Vector2(980, 443)
+scale = Vector2(0.224382, 0.261745)
+texture = ExtResource("13_7v2wh")
+
+[node name="MuroCollision" type="CollisionShape2D" parent="Bancarella"]
+position = Vector2(980.5, 465.75)
+shape = SubResource("RectangleShape2D_1rboj")
+
+[node name="entrata" type="Area2D" parent="Bancarella"]
+position = Vector2(979, 459)
+script = ExtResource("10_7v2wh")
+scena_destinazione = "uid://4obbh6kdtr85"
+giorni_apertura = Array[String](["VENERDI_1", "SABATO_1", "DOMENICA_1"])
+messaggio_chiuso = "Non è periodo di vendita. Riprova Venerdì, Sabato o Domenica"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bancarella/entrata"]
+position = Vector2(1, 7)
+shape = SubResource("RectangleShape2D_1aa0t")

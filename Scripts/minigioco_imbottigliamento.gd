@@ -119,5 +119,6 @@ func concludi_minigioco() -> void:
 		print("Ottimo lavoro! Bonus per te oggi!")
 	else:
 		print("Niente bonus per te! Vendite normali oggi")
-
-	# TODO: get_tree().change_scene_to_file("res://Scenes/SchermataFineSettimana.tscn")
+	await get_tree().create_timer(0.7).timeout 
+	var scena_vendita = load("res://Scenes/schermataVendita.tscn")
+	StatoGioco.avvia_minigioco(scena_vendita)

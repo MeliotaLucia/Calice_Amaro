@@ -4,7 +4,7 @@
 [ext_resource type="FontFile" uid="uid://bxaa57fjs80cn" path="res://Assets/Fonts/Stylish-Regular.ttf" id="1_pxo6c"]
 [ext_resource type="Texture2D" uid="uid://dxofn3ot306l2" path="res://Assets/Images/MinigameSfondi/minigameVuoto.png" id="2_ghi81"]
 [ext_resource type="Texture2D" uid="uid://brcj7yqkcgs2v" path="res://Assets/Images/Decorations/melatagliata.png" id="3_nphhx"]
-[ext_resource type="Texture2D" uid="uid://d22ta73dk108j" path="res://Assets/images/Decorations/frullatore.png" id="4_axvul"]
+[ext_resource type="Texture2D" uid="uid://d22ta73dk108j" path="res://Assets/Images/Decorations/frullatore.png" id="4_axvul"]
 [ext_resource type="Texture2D" uid="uid://cdshw4rmqh48q" path="res://Assets/Images/Decorations/ciotola.png" id="5_coj2i"]
 [ext_resource type="Texture2D" uid="uid://d15ikpd0sabsq" path="res://Assets/Images/Decorations/fornello.png" id="6_coj2i"]
 [ext_resource type="Texture2D" uid="uid://cnae2wpb81pit" path="res://Assets/Images/Decorations/fuocofornello.png" id="7_aaro3"]
@@ -12,7 +12,7 @@
 [ext_resource type="Texture2D" uid="uid://ddsq4t7d2fr" path="res://Assets/Images/Decorations/acqua.png" id="9_kvjkp"]
 [ext_resource type="Texture2D" uid="uid://brs8wcuxo47sb" path="res://Assets/Images/Decorations/limonetagliata.png" id="10_aj7kw"]
 [ext_resource type="Texture2D" uid="uid://dekjk4n1ti80j" path="res://Assets/Images/Decorations/aranciatagliata.png" id="11_ho5ik"]
-[ext_resource type="Texture2D" uid="uid://gwelmmn1rm33" path="res://Assets/images/Decorations/spezie.png" id="12_f2y3d"]
+[ext_resource type="Texture2D" uid="uid://gwelmmn1rm33" path="res://Assets/Images/Decorations/spezie.png" id="12_f2y3d"]
 [ext_resource type="Texture2D" uid="uid://cpi5126kq1hj5" path="res://Assets/Images/Decorations/zucchero.png" id="13_78wj3"]
 [ext_resource type="Texture2D" uid="uid://b8csh8wymkaja" path="res://Assets/Images/Decorations/frecciaAvanti.png" id="15_ho5ik"]
 
@@ -25,7 +25,7 @@ size = Vector2(200.75, 122.25)
 radius = 12.8861
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_6xnji"]
-radius = 98.2497
+radius = 113.004
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_b4kba"]
 radius = 26.0768
@@ -195,15 +195,15 @@ shape = SubResource("CircleShape2D_juq1g")
 [node name="CiotolaSucco" type="Area2D" parent="FaseFrullatore"]
 visible = false
 z_index = 10
-position = Vector2(978, 474)
+position = Vector2(572, 406)
 
 [node name="ciotola" type="Sprite2D" parent="FaseFrullatore/CiotolaSucco"]
-position = Vector2(4, 28)
-scale = Vector2(1.77869, 1.74561)
+position = Vector2(-2, -1.00001)
+scale = Vector2(2.3668, 2.41009)
 texture = ExtResource("5_coj2i")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="FaseFrullatore/CiotolaSucco"]
-position = Vector2(1, 4)
+position = Vector2(-10, -15)
 shape = SubResource("CircleShape2D_6xnji")
 disabled = true
 

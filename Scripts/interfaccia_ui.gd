@@ -6,7 +6,7 @@ extends CanvasLayer
 @onready var popup_conferma_ritorno: ConfirmationDialog = $PulsanteMenu/PopupRitorno
 
 func _input(event: InputEvent) -> void:
-	if event.is_action_pressed("ui_cancel"):
+	if event.is_action_pressed("ui_cancel") and !TaccuinoGui.taccuino_aperto:
 		if popup_conferma_esci.visible:
 			popup_conferma_esci.hide()
 			get_viewport().set_input_as_handled()

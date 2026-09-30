@@ -6,6 +6,7 @@ extends CanvasLayer
 @onready var mele_label: Label = $MarginContainer/ContenitorePrincipale/Frutta/Presente
 @onready var zucchero_label: Label = $MarginContainer/ContenitorePrincipale/ZuccheroOrdina/Presente
 @onready var spezie_label: Label = $MarginContainer/ContenitorePrincipale/SpezieOrdina/Presente
+var taccuino_aperto: bool = false
 
 func _ready() -> void:
 	# Assicuriamoci che il taccuino sia invisibile all'avvio
@@ -15,14 +16,18 @@ func _ready() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("apri_taccuino"):
 		alterna_taccuino()
+	if event.is_action_pressed("ui_cancel"):
+		alterna_taccuino()
 
 func alterna_taccuino() -> void:
 	visible = !visible
 	
 	if visible:
+		taccuino_aperto = true
 		get_tree().paused = true
 		aggiorna_dati()
 	else:
+		taccuino_aperto = false
 		get_tree().paused = false
 
 func aggiorna_dati() -> void:

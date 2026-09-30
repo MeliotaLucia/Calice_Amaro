@@ -68,6 +68,7 @@ do StatoGioco.segna_ascoltato("Speziaia")
 Tu: Oi, sono venuto da Marte apposta per parlarti.
 Gaia Spezi: Oh... Non pensavo l'avessi presa così male... Ti chiedo scusa, ero nervosa e... e... guarda che ora, devo assolutamente sistemare il magazzino ah ah ah!
 set StatoGioco.resilienza -= 10
+set StatoGioco.clienti_giornalieri = 7
 do StatoGioco.segna_ascoltato("Speziaia")
 => END
 

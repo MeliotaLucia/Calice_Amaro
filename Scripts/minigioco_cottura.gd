@@ -101,6 +101,7 @@ func gestisci_azione(nome: String, nodo: Area2D) -> void:
 				
 				fase_attuale = "VERSA_SUCCO"
 				label_istruzioni.text = "Succo pronto! Vai ai fornelli"
+				await get_tree().create_timer(0.4).timeout
 				freccia.visible = true
 
 		"VERSA_SUCCO":

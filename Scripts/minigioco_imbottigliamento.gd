@@ -115,10 +115,6 @@ func concludi_minigioco() -> void:
 	label_bicchieri.text = "Tutti i bicchieri sono riempiti!"
 	if not timer_bonus.is_stopped():
 		timer_bonus.stop()
-	if StatoGioco.ottieni_moltiplicatore_giornaliero() == 1.2:
-		print("Ottimo lavoro! Bonus per te oggi!")
-	else:
-		print("Niente bonus per te! Vendite normali oggi")
 	await get_tree().create_timer(0.7).timeout 
 	var scena_vendita = load("res://Scenes/schermataVendita.tscn")
 	StatoGioco.avvia_minigioco(scena_vendita)

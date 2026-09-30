@@ -195,7 +195,7 @@ shape = SubResource("CircleShape2D_juq1g")
 [node name="CiotolaSucco" type="Area2D" parent="FaseFrullatore"]
 visible = false
 z_index = 10
-position = Vector2(572, 406)
+position = Vector2(590, 406)
 
 [node name="ciotola" type="Sprite2D" parent="FaseFrullatore/CiotolaSucco"]
 position = Vector2(-2, -1.00001)
@@ -326,16 +326,16 @@ theme_override_font_sizes/font_size = 26
 text = "Timer Bonus: 45"
 
 [node name="FrecciaAvanti" type="TextureButton" parent="UI"]
+visible = false
 custom_minimum_size = Vector2(50, 50)
-anchors_preset = 3
-anchor_left = 1.0
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -40.0
-offset_top = -40.0
-grow_horizontal = 0
-grow_vertical = 0
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -61.0
+offset_top = 215.0
+offset_right = 61.0
+offset_bottom = 288.0
+grow_horizontal = 2
 texture_normal = ExtResource("15_ho5ik")
 
 [node name="Telecamera" type="Camera2D" parent="."]

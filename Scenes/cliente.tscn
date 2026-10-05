@@ -1,4 +1,4 @@
-[gd_scene load_steps=16 format=3 uid="uid://dtn3x4okggpyo"]
+[gd_scene load_steps=17 format=3 uid="uid://dtn3x4okggpyo"]
 
 [ext_resource type="Script" uid="uid://bsg575p24gy5j" path="res://Scripts/cliente.gd" id="1_cux84"]
 [ext_resource type="Texture2D" uid="uid://mp28rq6dfh7e" path="res://Assets/Images/Characters/Osammà/Player.png" id="1_hg0yi"]
@@ -100,10 +100,17 @@ animations = [{
 "speed": 5.0
 }]
 
-[node name="Cliente" type="Node2D"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cux84"]
+size = Vector2(35, 20)
+
+[node name="Cliente" type="CharacterBody2D"]
 script = ExtResource("1_cux84")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 scale = Vector2(3.89063, 3.59375)
 sprite_frames = SubResource("SpriteFrames_frh0q")
 animation = &"walk"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(1.5, 17)
+shape = SubResource("RectangleShape2D_cux84")

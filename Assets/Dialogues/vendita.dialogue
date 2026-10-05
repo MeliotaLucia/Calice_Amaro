@@ -1,0 +1,93 @@
+~ npc_1
+NPC: Ciao! Volevo farti i complimenti: per essere un ragazzo delle tue parti, sei davvero pulito e ordinato. Bel banchetto!
+- Sorridi, incassi e ignori la frecciatina (Pazienza)
+	Tu: Grazie mille. Il sidro viene {{prezzo_attuale}} euro.
+	NPC: Tieni, tieni pure il resto per il disturbo. Siete dei gran lavoratori, voi.
+	do StatoGioco.applica_esito_cliente(prezzo_attuale + 1.0, 0)
+- Fai notare il razzismo della frase (Rabbia)
+	Tu: Ma che razza di complimento è? Pensi che di solito siamo sporchi?
+	NPC: Mamma mia, che permaloso! Volevo solo essere gentile. Non si può più dire niente al giorno d'oggi!
+	NPC: Me ne vado, tenetelo il tuo sidro.
+	do StatoGioco.applica_esito_cliente(0, -10)
+=> END
+
+~ npc_2
+NPC: [Guarda la bancarella con sospetto, stringendo la borsa a sé] 
+NPC: Senti... ma tu hai tutte le certificazioni di igiene per vendere questa roba? Chi mi dice che l'hai preparata con le mani pulite?
+- Mantieni la calma e mostri professionalità (Formale)
+	Tu: Assolutamente sì, signora. Tutto è preparato e imbottigliato seguendo rigorosamente le norme sanitarie.
+	Tu: Un bicchiere costa {{prezzo_attuale}} euro.
+	NPC: Uhm... d'accordo. Ecco i soldi. Ma farò molta attenzione...
+	do StatoGioco.applica_esito_cliente(prezzo_attuale, 0)
+- Perdi la pazienza davanti al pregiudizio (Rabbia)
+	Tu: Se pensa che io voglia avvelenarla o derubarla, può anche fare la spesa da un'altra parte! Non la obbligo a comprare!
+	NPC: Lo sapevo! Siete tutti dei truffatori arroganti. Chiamerò i vigili!
+	do StatoGioco.applica_esito_cliente(0, -15)
+=> END
+
+~ npc_3
+NPC: Ciao! Che bel progetto che hai messo su. So quanto è difficile avviare un'attività da zero, specialmente dovendo superare mille pregiudizi. 
+NPC: Hai tutto il mio supporto. Vorrei un bicchiere, per favore.
+- Ringrazi con sincerità (Positivo)
+	Tu: Grazie, le tue parole significano davvero molto per me, specialmente oggi. Un bicchiere viene {{prezzo_attuale}} euro.
+	NPC: Tieni! E non voglio il resto. Continua così, stai facendo un ottimo lavoro!
+	do StatoGioco.applica_esito_cliente(prezzo_attuale + 4.0, 10)
+- Sei sulla difensiva e non ti fidi (Sgarbato)
+	Tu: Sì, vabbè, solite belle parole. Compri o non compri? Non ho tempo da perdere in chiacchiere oggi.
+	NPC: ...Scusa. Volevo solo essere d'aiuto e farti sentire benvenuto.
+	NPC: Forse ho sbagliato bancarella. Arrivederci.
+	do StatoGioco.banna_cliente_per_settimana(3)
+	do StatoGioco.applica_esito_cliente(0, -15)
+=> END
+
+~ npc_4
+NPC: Senti, il tuo sidro ha una bella faccia, ma facciamo che te lo pago la metà. 
+NPC: Dai, fammi lo sconto. Tanto a voi queste cose costano poco e niente, ci fate la cresta sopra, no?
+- Abbassi la testa per non perdere la vendita (Accetti)
+	Tu: ...Va bene. Per questa volta glielo lascio a {{prezzo_attuale * 0.5}} euro.
+	NPC: Visto? Sapevo che alla fine ci saremmo messi d'accordo.
+	do StatoGioco.applica_esito_cliente(prezzo_attuale * 0.5, -10)
+- Difendi il valore del tuo lavoro (Rifiuti)
+	Tu: Il prezzo è esposto sul cartello. Sono {{prezzo_attuale}} euro, niente sconti. È il frutto del mio duro lavoro.
+	NPC: Che tirchio! Tienitelo pure, me lo vado a comprare al supermercato che mi costa meno.
+	do StatoGioco.applica_esito_cliente(0, 0)
+- Lo insulti per la tirchieria (Arrabbiato)
+	Tu: Ma non si vergogna a svalutare il lavoro altrui in questo modo? Vada a fare il pitocco da un'altra parte, spilorcio!
+	NPC: Ma come ti permetti di parlarmi così?! Non mi vedrai mai più qui!
+	do StatoGioco.banna_cliente_per_settimana(4)
+	do StatoGioco.applica_esito_cliente(0, -5)
+=> END
+
+~ npc_5_prima_volta
+NPC: Ehi, ciao! Sei nuovo da queste parti, vero? 
+NPC: Capisco perfettamente quanto sia tosta doversi fare spazio in mezzo a questa gente, i miei genitori ci sono passati anni fa. Come sta andando?
+- Apri il tuo cuore e ti confidi (Empatia)
+	Tu: A dire il vero è dura. Certe volte, qualsiasi cosa io faccia, sembra non andare bene. Affronto sguardi strani tutto il giorno.
+	NPC: Ti capisco al cento per cento, fratello. Ci sono passata anch'io. Tieni duro, non sei solo, il tuo lavoro vale.
+	NPC: Dammi un bel bicchiere, pago il prezzo pieno: {{prezzo_attuale}} euro!
+	do StatoGioco.applica_esito_cliente(prezzo_attuale, 20)
+- Resti sul professionale, mantenendo le distanze (Distaccato)
+	Tu: Tutto bene, grazie. Si cerca di lavorare. Il sidro costa {{prezzo_attuale}} euro.
+	NPC: Ah, ok. Certo, ti capisco, sei concentrato.
+	NPC: Ecco a te i soldi. In bocca al lupo per l'attività!
+	do StatoGioco.applica_esito_cliente(prezzo_attuale, 0)
+=> END
+
+~ npc_5_conosciuto
+NPC: Ehi, ciao di nuovo! Come va la lotta quotidiana oggi?
+- Ti confidi (Empatia)
+	Tu: Oggi è un po' pesante, ma si va avanti. Fa davvero piacere vedere una faccia amica in mezzo alla folla, grazie.
+	NPC: Sempre dalla tua parte! Un bicchiere del solito, tieni i tuoi {{prezzo_attuale}} euro. Non mollare!
+	do StatoGioco.applica_esito_cliente(prezzo_attuale, 20)
+- Resti professionale (Distaccato)
+	Tu: Si lavora, si va avanti. Il solito bicchiere per {{prezzo_attuale}} euro?
+	NPC: Esatto, grazie mille. Alla prossima!
+	do StatoGioco.applica_esito_cliente(prezzo_attuale, 0)
+=> END
+
+~ npc_6
+NPC: Salve, vorrei un bicchiere di sidro. Quant'è?
+Tu: Sono {{prezzo_attuale}} euro, grazie.
+NPC: Perfetto, ecco a lei. Buon lavoro!
+do StatoGioco.applica_esito_cliente(prezzo_attuale, 0)
+=> END

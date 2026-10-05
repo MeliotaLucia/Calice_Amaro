@@ -1,6 +1,8 @@
 @warning_ignore("int_as_enum_without_cast")
 extends Node
 
+signal vendita_effettuata(guadagno_reale: float)
+
 var player: CharacterBody2D = null
 var mappa_attuale_container: Node2D = null
 var giorno_corrente: Giorno = Giorno.LUNEDI
@@ -28,6 +30,12 @@ var vendita_completata_oggi: bool = false
 #RESILIENZA ZONE
 const RESILIENZA_MAX: int = 100
 const RESILIENZA_MIN: int = 0
+
+#CLIENTI VENDITA ZONE
+var npc3_bannato_settimana: bool = false
+var npc4_bannato_settimana: bool = false
+var npc5_incontrato: bool = false     # Ricorda per sempre se lo hai già conosciuto
+var npc5_apparso_oggi: bool = false   # Limite di 1 al giorno
 
 var personaggi_ascoltati_oggi: Array = []
 enum Giorno {
@@ -64,10 +72,14 @@ func ottieni_momento_attuale() -> String:
 		return stringa_giorno + "_N"
 
 func avanza_giorno() -> void:
+	npc5_apparso_oggi = false
 	if giorno_corrente >= Giorno.LUNEDI and giorno_corrente < Giorno.DOMENICA:
 		giorno_corrente = (giorno_corrente + 1) as Giorno
 	elif giorno_corrente == Giorno.DOMENICA:
 		giorno_corrente = Giorno.LUNEDI
+		npc3_bannato_settimana = false
+		npc4_bannato_settimana = false
+		
 	personaggi_ascoltati_oggi.clear()
 
 func avanza_settimana() -> void:
@@ -205,3 +217,18 @@ func ottieni_moltiplicatore_giornaliero() -> float:
 		return 1.2
 	else:
 		return 1.0
+
+# Funzione chiamata dai dialoghi per applicare l'esito economico ed emotivo
+func applica_esito_cliente(guadagno: float, cambio_resilienza: int) -> void:
+	if guadagno > 0:
+		guadagna(guadagno)
+		vendita_effettuata.emit(guadagno) # <-- Avvisa la bancarella di far volare il numerino!
+	
+	resilienza += cambio_resilienza
+
+# Funzione per attivare i ban dai dialoghi
+func banna_cliente_per_settimana(tipo_npc: int) -> void:
+	if tipo_npc == 3:
+		npc3_bannato_settimana = true
+	elif tipo_npc == 4:
+		npc4_bannato_settimana = true

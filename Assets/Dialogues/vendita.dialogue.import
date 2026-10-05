@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=15
+type="Resource"
+uid="uid://cs32w2bb2x8e8"
+path="res://.godot/imported/vendita.dialogue-3b3fdc54a40c1464b198b97418549a70.tres"
+
+[deps]
+
+source_file="res://Assets/Dialogues/vendita.dialogue"
+dest_files=["res://.godot/imported/vendita.dialogue-3b3fdc54a40c1464b198b97418549a70.tres"]
+
+[params]
+
+defaults=true

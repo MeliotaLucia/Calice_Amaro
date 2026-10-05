@@ -209,7 +209,7 @@ risorsa_dialogo = ExtResource("10_5lgp2")
 titolo_dialogo = "inizio_pecora"
 
 [node name="npcScheletro" parent="." instance=ExtResource("8_ep7v4")]
-position = Vector2(117, 297)
+position = Vector2(122, 298)
 nome_personaggio = "Scheletro"
 animazioni_personalizzate = SubResource("SpriteFrames_ucyjx")
 risorsa_dialogo = ExtResource("10_5lgp2")
@@ -217,20 +217,21 @@ titolo_dialogo = "inizio_omar"
 
 [node name="casaOsamma" type="StaticBody2D" parent="."]
 y_sort_enabled = true
+position = Vector2(289, 38)
 
 [node name="FadeAnimation" parent="casaOsamma" instance=ExtResource("2_arl07")]
 
 [node name="Sprite2D" type="Sprite2D" parent="casaOsamma"]
-position = Vector2(340, 67)
+position = Vector2(1, -31)
 texture = ExtResource("12_5lgp2")
 
 [node name="profondita" type="CollisionShape2D" parent="casaOsamma"]
 y_sort_enabled = true
-position = Vector2(340.5, 98)
+position = Vector2(1.5, 0)
 shape = SubResource("RectangleShape2D_5lgp2")
 
 [node name="porta" type="Area2D" parent="casaOsamma"]
-position = Vector2(333, 107)
+position = Vector2(-6, 9)
 script = ExtResource("10_7v2wh")
 scena_destinazione = "uid://52t0p0qf2gje"
 posizione_arrivo = Vector2(101, 413)
@@ -241,20 +242,21 @@ shape = SubResource("RectangleShape2D_7v2wh")
 
 [node name="casaZuccheraio" type="StaticBody2D" parent="."]
 y_sort_enabled = true
+position = Vector2(613, 93)
 
 [node name="FadeAnimation" parent="casaZuccheraio" instance=ExtResource("2_arl07")]
 
 [node name="Sprite2D" type="Sprite2D" parent="casaZuccheraio"]
 modulate = Color(1, 1, 1, 0.658824)
-position = Vector2(644, 66)
+position = Vector2(-1, -31)
 texture = ExtResource("12_5lgp2")
 
 [node name="MuroCollision" type="CollisionShape2D" parent="casaZuccheraio"]
-position = Vector2(645.125, 96.5)
+position = Vector2(0.125, -0.5)
 shape = SubResource("RectangleShape2D_lwa1k")
 
 [node name="porta" type="Area2D" parent="casaZuccheraio"]
-position = Vector2(637, 103)
+position = Vector2(-8, 6)
 script = ExtResource("10_7v2wh")
 scena_destinazione = "uid://bp5evxiv6r5p6"
 posizione_arrivo = Vector2(152, 367)
@@ -267,20 +269,21 @@ shape = SubResource("RectangleShape2D_7v2wh")
 
 [node name="casaSpeziaia" type="StaticBody2D" parent="."]
 y_sort_enabled = true
+position = Vector2(742, 97)
 
 [node name="FadeAnimation" parent="casaSpeziaia" instance=ExtResource("2_arl07")]
 
 [node name="Sprite2D" type="Sprite2D" parent="casaSpeziaia"]
 modulate = Color(0.887873, 0.000131301, 0.734615, 1)
-position = Vector2(757, 68)
+position = Vector2(4, -31)
 texture = ExtResource("12_5lgp2")
 
 [node name="MuroCollision" type="CollisionShape2D" parent="casaSpeziaia"]
-position = Vector2(757.5, 98)
+position = Vector2(4.5, -1)
 shape = SubResource("RectangleShape2D_arl07")
 
 [node name="porta" type="Area2D" parent="casaSpeziaia"]
-position = Vector2(751, 108)
+position = Vector2(-2, 9)
 script = ExtResource("10_7v2wh")
 scena_destinazione = "uid://ky7ebn0eks5x"
 posizione_arrivo = Vector2(119, 297)
@@ -293,20 +296,21 @@ shape = SubResource("RectangleShape2D_7v2wh")
 
 [node name="casaFruttaia" type="StaticBody2D" parent="."]
 y_sort_enabled = true
+position = Vector2(859, 96)
 
 [node name="FadeAnimation" parent="casaFruttaia" instance=ExtResource("2_arl07")]
 
 [node name="Sprite2D" type="Sprite2D" parent="casaFruttaia"]
 modulate = Color(0.846726, 0.175219, 0, 1)
-position = Vector2(877, 70)
+position = Vector2(5, -30)
 texture = ExtResource("12_5lgp2")
 
 [node name="MuroCollision" type="CollisionShape2D" parent="casaFruttaia"]
-position = Vector2(877, 100)
+position = Vector2(5, 0)
 shape = SubResource("RectangleShape2D_hedhl")
 
 [node name="porta" type="Area2D" parent="casaFruttaia"]
-position = Vector2(869, 110)
+position = Vector2(-3, 10)
 script = ExtResource("10_7v2wh")
 scena_destinazione = "uid://bw7ha1btr8oef"
 posizione_arrivo = Vector2(87, 353)
@@ -319,24 +323,25 @@ shape = SubResource("RectangleShape2D_7v2wh")
 
 [node name="Bancarella" type="StaticBody2D" parent="."]
 y_sort_enabled = true
+position = Vector2(889, 413)
 
 [node name="FadeAnimation" parent="Bancarella" instance=ExtResource("2_arl07")]
 
 [node name="Sprite2D" type="Sprite2D" parent="Bancarella"]
-position = Vector2(980, 443)
+position = Vector2(0.750061, -16)
 scale = Vector2(0.224382, 0.261745)
 texture = ExtResource("13_7v2wh")
 
 [node name="MuroCollision" type="CollisionShape2D" parent="Bancarella"]
-position = Vector2(980.5, 465.75)
+position = Vector2(1.25006, 6.74997)
 shape = SubResource("RectangleShape2D_1rboj")
 
 [node name="entrata" type="Area2D" parent="Bancarella"]
-position = Vector2(979, 459)
+position = Vector2(-0.249939, -3.05176e-05)
 script = ExtResource("10_7v2wh")
 scena_destinazione = "uid://4obbh6kdtr85"
 giorni_apertura = Array[String](["VENERDI_1", "SABATO_1", "DOMENICA_1", "VENERDI_2", "VENERDI_3", "VENERDI_4", "SABATO_2", "SABATO_3", "SABATO_4", "DOMENICA_2", "DOMENICA_3", "DOMENICA_4"])
-messaggio_chiuso = "La bancarella è chiusa. Forse non è il giorno giusto, o forse per oggi non c'è più nulla da fare qui. I giorni di apertura sono venerdì, sabato e domenica."
+messaggio_chiuso = "La bancarella è chiusa. Evidentemente non è il momento giusto per entrare. I giorni di apertura sono venerdì, sabato e domenica."
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Bancarella/entrata"]
 position = Vector2(1, 7)

@@ -12,6 +12,7 @@ var limite_max: Vector2 = Vector2(INF, INF)
 @onready var animatedSprite2D: AnimatedSprite2D = $AnimatedSprite2D
 @onready var chat_box: Area2D = $ChatBox
 @onready var camera_2d: Camera2D = $Camera2D
+@onready var indicatore_tasto: Label = $IndicatoreTasto
 
 #DA CANCELLARE ALLA FINE; SERVE SOLO PER AVERE LA POSIZIONE QUANDO CLICCO P
 func _input(event: InputEvent) -> void:
@@ -64,6 +65,7 @@ func _physics_process(_delta: float) -> void:
 	var margine: float = 16.0 
 	position.x = clamp(position.x, limite_min.x + margine, limite_max.x - margine)
 	position.y = clamp(position.y, limite_min.y + margine, limite_max.y - margine)
+	gestisci_indicatore()
 
 func process_movement() -> void:
 	var direction := Input.get_vector("sinistra", "destra", "sopra", "sotto")
@@ -149,27 +151,32 @@ func _on_chat_box_body_entered(body: Node2D) -> void:
 		"npc":
 			if not npc_vicini.has(body):
 				npc_vicini.append(body)
-		"letto", "casa":
+		"letto", "casa", "bancarella":
 			if not objects.has(body):
 				objects.append(body)
 
 func smistaElementi(nome: String) -> String:
-	if nome.begins_with("npc"):
+	var nome_min = nome.to_lower()
+	if nome_min.begins_with("npc"):
 		return "npc"
-	elif nome.begins_with("casa"):
+	elif nome_min.begins_with("casa"):
 		return "casa"
-	elif nome.begins_with("letto"):
+	elif nome_min.begins_with("letto"):
 		return "letto"
+	elif nome_min.begins_with("bancarella"):
+		return "bancarella"
 	else:
 		return ""
 
 func _on_chat_box_body_exited(body: Node2D) -> void:
+	if body == self:
+		return
 	var nome = smistaElementi(body.name)
 	match nome:
 		"npc":
 			if npc_vicini.has(body):
 				npc_vicini.erase(body)
-		"letto", "casa":
+		"letto", "casa", "bancarella":
 			if objects.has(body):
 				objects.erase(body)
 
@@ -223,3 +230,40 @@ func avvia_crisi_emotiva() -> void:
 	# Istanzia la schermata di Game Over direttamente a schermo intero
 	var go_instance = SCENA_GAME_OVER.instantiate()
 	get_tree().root.add_child(go_instance)
+
+func gestisci_indicatore() -> void:
+	# Se stiamo parlando, nascondiamo l'indicatore per non disturbare il dialogo
+	if sta_parlando:
+		indicatore_tasto.hide()
+		return
+
+	# Puliamo gli array da eventuali oggetti cancellati nel frattempo (es. bancarelle distrutte)
+	npc_vicini = npc_vicini.filter(func(npc): return is_instance_valid(npc))
+	objects = objects.filter(func(obj): return is_instance_valid(obj))
+
+	var target: Node2D = null
+	var testo_tasto: String = ""
+	
+	# Priorità 1: Gli NPC (Dialogo -> Tasto F)
+	if npc_vicini.size() > 0:
+		target = npc_vicini[0]
+		testo_tasto = "[F]"
+	# Priorità 2: Gli oggetti (Interazione -> Tasto SPAZIO)
+	elif objects.size() > 0:
+		target = objects[0]
+		testo_tasto = "[SPAZIO]"
+		
+	# Se abbiamo un bersaglio valido nel raggio d'azione
+	if target != null:
+		indicatore_tasto.text = testo_tasto
+		indicatore_tasto.show()
+		
+		# Effetto di galleggiamento (fluttua su e giù morbidamente)
+		# Il moltiplicatore 0.005 cambia la velocità, il 5.0 cambia l'altezza
+		var offset_y = -70 + sin(Time.get_ticks_msec() * 0.005) * 5.0
+		
+		# Posizioniamo l'indicatore centrato sopra la testa del bersaglio
+		# Nota: potresti dover modificare il valore -20 (X) e -60 (Y) in base alle dimensioni dei tuoi sprite!
+		indicatore_tasto.global_position = target.global_position + Vector2(-30, offset_y)
+	else:
+		indicatore_tasto.hide()

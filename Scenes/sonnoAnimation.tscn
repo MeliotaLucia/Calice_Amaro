@@ -1,0 +1,79 @@
+[gd_scene load_steps=5 format=3 uid="uid://bj6y6ytaafa6d"]
+
+[ext_resource type="Script" uid="uid://cfoybvq2ciqm" path="res://Scripts/sonno_animation.gd" id="1_7p6e0"]
+[ext_resource type="Texture2D" uid="uid://ceyss03wxngmc" path="res://Assets/Images/MinigameSfondi/sonno.png" id="2_hd3mq"]
+[ext_resource type="FontFile" uid="uid://bxaa57fjs80cn" path="res://Assets/Fonts/Stylish-Regular.ttf" id="3_jq7vi"]
+[ext_resource type="PackedScene" uid="uid://d3m5u4vcnx3lu" path="res://Scenes/fadeAnimation.tscn" id="4_hd3mq"]
+
+[node name="SonnoAnimation" type="CanvasLayer"]
+process_mode = 3
+script = ExtResource("1_7p6e0")
+
+[node name="Sfondo_nero" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Sfondo" type="TextureRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_hd3mq")
+
+[node name="Z1" type="Label" parent="."]
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 230.0
+offset_top = -124.0
+offset_right = 379.0
+offset_bottom = 62.0
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_jq7vi")
+theme_override_font_sizes/font_size = 150
+text = "Z..."
+vertical_alignment = 1
+
+[node name="Z2" type="Label" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -74.5
+offset_top = -124.0
+offset_right = 74.5
+offset_bottom = 62.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_jq7vi")
+theme_override_font_sizes/font_size = 150
+text = "Z..."
+vertical_alignment = 1
+
+[node name="Z3" type="Label" parent="."]
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -410.0
+offset_top = -124.0
+offset_right = -230.0
+offset_bottom = 62.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_jq7vi")
+theme_override_font_sizes/font_size = 150
+text = "Z..."
+vertical_alignment = 1
+
+[node name="FadeAnimation" parent="." instance=ExtResource("4_hd3mq")]

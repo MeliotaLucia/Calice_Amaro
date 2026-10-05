@@ -16,9 +16,6 @@ class_name MioDialogueBalloon extends Control
 ## The action to use for advancing the dialogue
 @export var next_action: StringName = &"ui_accept"
 
-## The action to use to skip typing the dialogue
-@export var skip_action: StringName = &"ui_cancel"
-
 ## A sound player for voice lines (if they exist).
 @onready var audio_stream_player: AudioStreamPlayer = %AudioStreamPlayer
 
@@ -57,6 +54,8 @@ var mutation_cooldown: Timer = Timer.new()
 ## The base balloon anchor
 @onready var balloon: Control = %Balloon
 
+@onready var label_space: Label = %LabelSpace
+
 ## The label showing the name of the currently speaking character
 @onready var character_label: RichTextLabel = %CharacterLabel
 
@@ -86,14 +85,28 @@ func _ready() -> void:
 			assert(false, DMConstants.get_error_message(DMConstants.ERR_MISSING_RESOURCE_FOR_AUTOSTART))
 		start()
 
+func _input(event: InputEvent) -> void:
+	# Ora SOLO Spazio/Invio (next_action) salta il testo!
+	if is_instance_valid(dialogue_label) and dialogue_label.is_typing:
+		if event.is_action_pressed(next_action):
+			get_viewport().set_input_as_handled()
+			dialogue_label.skip_typing()
 
 func _process(_delta: float) -> void:
 	if is_instance_valid(dialogue_line):
-		progress.visible = not dialogue_label.is_typing and dialogue_line.responses.size() == 0 and not dialogue_line.has_tag("voice")
+		# Controlla se il testo ha finito di scorrere
+		var puo_avanzare = not dialogue_label.is_typing and dialogue_line.responses.size() == 0 and not dialogue_line.has_tag("voice")
 
+		progress.visible = puo_avanzare
+		if label_space:
+			label_space.visible = puo_avanzare
 
-func _unhandled_input(_event: InputEvent) -> void:
-	# Only the balloon is allowed to handle input while it's showing
+func _unhandled_input(event: InputEvent) -> void:
+	# ECCEZIONE: Lasciamo passare il tasto ESC ("ui_cancel") per far aprire il menu!
+	if event.is_action_pressed("ui_cancel"):
+		return 
+
+	# Blocchiamo tutto il resto (es. i tasti di movimento)
 	if will_block_other_input:
 		get_viewport().set_input_as_handled()
 
@@ -164,6 +177,9 @@ func apply_dialogue_line() -> void:
 		is_waiting_for_input = true
 		balloon.focus_mode = Control.FOCUS_ALL
 		balloon.grab_focus()
+		
+	if label_space:
+		label_space.hide()
 
 
 ## Go to the next line
@@ -188,10 +204,12 @@ func _on_mutated(mutation: Dictionary) -> void:
 
 
 func _on_balloon_gui_input(event: InputEvent) -> void:
-	# See if we need to skip typing of the dialogue
+	# 1. Controlla se dobbiamo saltare l'animazione di digitazione
 	if dialogue_label.is_typing:
 		var mouse_was_clicked: bool = event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.is_pressed()
-		var skip_button_was_pressed: bool = event.is_action_pressed(skip_action)
+		
+		var skip_button_was_pressed: bool = event.is_action_pressed(next_action)
+		
 		if mouse_was_clicked or skip_button_was_pressed:
 			get_viewport().set_input_as_handled()
 			dialogue_label.skip_typing()
@@ -200,9 +218,10 @@ func _on_balloon_gui_input(event: InputEvent) -> void:
 	if not is_waiting_for_input: return
 	if dialogue_line.responses.size() > 0: return
 
-	# When there are no response options the balloon itself is the clickable thing
+	# Quando non ci sono opzioni di risposta, il balloon stesso è cliccabile
 	get_viewport().set_input_as_handled()
 
+	# 2. Quando ha finito di scrivere, usa il mouse o lo Spazio per andare avanti
 	if event is InputEventMouseButton and event.is_pressed() and event.button_index == MOUSE_BUTTON_LEFT:
 		next(dialogue_line.next_id)
 	elif event.is_action_pressed(next_action) and get_viewport().gui_get_focus_owner() == balloon:

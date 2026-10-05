@@ -1,8 +1,9 @@
-[gd_scene load_steps=43 format=3 uid="uid://bxebqsj0ueqvs"]
+[gd_scene load_steps=44 format=3 uid="uid://bxebqsj0ueqvs"]
 
 [ext_resource type="Texture2D" uid="uid://mp28rq6dfh7e" path="res://Assets/Images/Characters/Osammà/Player.png" id="1_bj0uh"]
 [ext_resource type="Script" uid="uid://bgfqgaxqn1d88" path="res://Scripts/osammà.gd" id="1_seisy"]
 [ext_resource type="Script" uid="uid://8mehsjonptn" path="res://Scripts/camera_2d.gd" id="4_1gx8l"]
+[ext_resource type="FontFile" uid="uid://bxaa57fjs80cn" path="res://Assets/Fonts/Stylish-Regular.ttf" id="4_sl4rp"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_seisy"]
 atlas = ExtResource("1_bj0uh")
@@ -319,6 +320,19 @@ shape = SubResource("RectangleShape2D_seisy")
 [node name="Camera2D" type="Camera2D" parent="."]
 position = Vector2(0.5, -6.5)
 script = ExtResource("4_1gx8l")
+
+[node name="IndicatoreTasto" type="Label" parent="."]
+top_level = true
+offset_left = -5.0
+offset_top = -47.0
+offset_right = 6.0
+offset_bottom = -19.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("4_sl4rp")
+theme_override_font_sizes/font_size = 20
+text = "F"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [connection signal="body_entered" from="ChatBox" to="." method="_on_chat_box_body_entered"]
 [connection signal="body_exited" from="ChatBox" to="." method="_on_chat_box_body_exited"]

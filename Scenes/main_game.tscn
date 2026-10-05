@@ -15,7 +15,7 @@ scale = Vector2(2, 2)
 
 [node name="InterfacciaUI" type="CanvasLayer" parent="."]
 process_mode = 3
-layer = 100
+layer = 101
 script = ExtResource("3_0e3vx")
 
 [node name="Menu" type="Button" parent="InterfacciaUI"]

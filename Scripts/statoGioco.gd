@@ -151,7 +151,7 @@ func segna_ascoltato(nome_npc: String) -> void:
 
 var in_crisi_emotiva: bool = false
 
-var resilienza: int = 100:
+var resilienza: int = 20:
 	set(nuovo_valore):
 		resilienza = clampi(nuovo_valore, RESILIENZA_MIN, RESILIENZA_MAX)
 		if resilienza <= 0:

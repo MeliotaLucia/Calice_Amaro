@@ -61,16 +61,25 @@ func _on_conferma_sonno() -> void:
 	esegui_sonno()
 
 func esegui_sonno() -> void:
-	get_tree().paused = true
-	$FadeAnimation.fade()
-	await get_tree().create_timer(0.5, true).timeout
+	get_tree().paused = true # Blocchiamo tutto
 	
+	# Facciamo partire l'animazione e ASPETTIAMO che finisca la prima parte
+	$SonnoAnimation.start()
+	await $SonnoAnimation.meta_sonno_raggiunta
+	
+	# --- ORA LO SCHERMO È NERO. POSSIAMO FARE LE MAGIE ---
 	StatoGioco.personaggi_ascoltati_oggi.clear()
 	StatoGioco.vendita_completata_oggi = false
 	
 	StatoGioco.avanza_giorno()
 	if StatoGioco.is_LUNEDI():
 		StatoGioco.avanza_settimana()
-		
-	await get_tree().create_timer(0.5, true).timeout
+	
+	# Se vuoi riposizionare il personaggio nel letto o cambiare musica, fallo qui!
+	
+	# --- FINE MAGIE. RISVEGLIAMO OSAMMÀ ---
+	$SonnoAnimation.svegliati() # Fa sfumare il nero per mostrare il nuovo giorno
+	await $SonnoAnimation.risveglio_completato
+	
+	# Tolgo la pausa: benvenuto nel nuovo giorno!
 	get_tree().paused = false

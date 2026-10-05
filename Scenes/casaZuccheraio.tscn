@@ -88,18 +88,19 @@ animazioni_personalizzate = SubResource("SpriteFrames_eb35g")
 risorsa_dialogo = ExtResource("7_c7a8u")
 
 [node name="tappetoUscita" type="Area2D" parent="."]
+position = Vector2(93, 455)
 script = ExtResource("3_c7a8u")
 scena_destinazione = "uid://b150yn4bnqned"
 posizione_arrivo = Vector2(635, 120)
 uscita_automatica = true
 
 [node name="Sprite2D" type="Sprite2D" parent="tappetoUscita"]
-position = Vector2(112, 442)
+position = Vector2(6.78387, -16.1522)
 scale = Vector2(0.173714, 0.218692)
 texture = ExtResource("7_csjxo")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="tappetoUscita"]
-position = Vector2(110, 441)
+position = Vector2(4.78387, -17.1522)
 shape = SubResource("RectangleShape2D_pqenh")
 
 [node name="FadeAnimation" parent="." instance=ExtResource("5_c7a8u")]

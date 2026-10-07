@@ -5,7 +5,7 @@ signal vendita_effettuata(guadagno_reale: float)
 
 var player: CharacterBody2D = null
 var mappa_attuale_container: Node2D = null
-var giorno_corrente: Giorno = Giorno.LUNEDI
+var giorno_corrente: Giorno = Giorno.VENERDI
 var settimana_corrente: Settimana = Settimana.PRIMA
 var nodo_main_game: Node2D = null
 var messaggio_porta_chiusa: String = ""
@@ -163,7 +163,7 @@ func segna_ascoltato(nome_npc: String) -> void:
 
 var in_crisi_emotiva: bool = false
 
-var resilienza: int = 20:
+var resilienza: int = 100:
 	set(nuovo_valore):
 		resilienza = clampi(nuovo_valore, RESILIENZA_MIN, RESILIENZA_MAX)
 		if resilienza <= 0:
@@ -196,11 +196,16 @@ func reset_ingredienti_settimana() -> void:
 	ha_mele = false
 	ha_zucchero = false
 	ha_spezie = false
+	prezzo_sidro = 3.0
+	clienti_giornalieri = 10
 	spese_settimana = 0
 	incassi_settimana = 0
 
 func ha_tutti_ingredienti() -> bool:
 	return ha_mele and ha_zucchero and ha_spezie
+
+func ha_ingredienti_bancarotta() -> bool:
+	return ha_mele and ha_spezie
 
 # Variabili per tracciare se i bonus dei minigiochi sono ancora attivi
 var bonus_taglio_valido: bool = true
@@ -232,3 +237,10 @@ func banna_cliente_per_settimana(tipo_npc: int) -> void:
 		npc3_bannato_settimana = true
 	elif tipo_npc == 4:
 		npc4_bannato_settimana = true
+
+const SCENA_BANCAROTTA = preload("res://Scenes/bancarottaGameOver.tscn")
+func avvia_bancarotta() -> void:
+	get_tree().paused = true
+	
+	var bancarotta_istanza = SCENA_BANCAROTTA.instantiate()
+	get_tree().root.add_child(bancarotta_istanza)

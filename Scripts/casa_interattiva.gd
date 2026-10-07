@@ -20,14 +20,17 @@ func _on_body_entered(body: Node2D) -> void:
 		interagisci()
 
 func interagisci() -> void:
-	# 1. Controllo giorni di apertura
+	var momento = StatoGioco.ottieni_momento_attuale()
 	if giorni_apertura.size() > 0:
-		var momento_attuale = StatoGioco.ottieni_momento_attuale()
-		if not giorni_apertura.has(momento_attuale) or (get_parent().name == "Bancarella" and StatoGioco.vendita_completata_oggi):
+		if not giorni_apertura.has(momento) or (get_parent().name == "Bancarella" and StatoGioco.vendita_completata_oggi):
 			mostra_avviso_chiuso()
 			return
 
-	# 2. Controllo scena destinazione
+	if get_parent().name == "Bancarella":
+		if momento.begins_with("VENERDI") and not StatoGioco.ha_ingredienti_bancarotta():
+			StatoGioco.avvia_bancarotta()
+			return 
+
 	if scena_destinazione == "":
 		printerr("Attenzione: nessuna scena assegnata a ", name)
 		return

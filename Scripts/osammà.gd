@@ -216,7 +216,7 @@ func _on_dialogo_finito(_resource: DialogueResource) -> void:
 			npc_con_cui_sto_parlando.finisci_parlare()
 		npc_con_cui_sto_parlando = null
 
-const SCENA_GAME_OVER = preload("res://Scenes/gameOver.tscn") # Controlla il tuo percorso
+const SCENA_GAME_OVER = preload("res://Scenes/gameOver.tscn")
 
 func avvia_crisi_emotiva() -> void:
 	sta_parlando = true

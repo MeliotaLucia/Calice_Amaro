@@ -14,10 +14,15 @@ func _ready() -> void:
 
 # Gestisce l'apertura e la chiusura con un tasto (es. T o TAB)
 func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("ui_cancel") and taccuino_aperto:
+		alterna_taccuino()
+		get_viewport().set_input_as_handled() # Consuma l'input per evitare che si apra contemporaneamente il Menu Pausa
+		return
+		
 	if event.is_action_pressed("apri_taccuino"):
-		alterna_taccuino()
-	if event.is_action_pressed("ui_cancel"):
-		alterna_taccuino()
+		if StatoGioco.player != null and StatoGioco.player.is_inside_tree():
+			if not get_tree().paused or taccuino_aperto:
+				alterna_taccuino()
 
 func alterna_taccuino() -> void:
 	visible = !visible

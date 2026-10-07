@@ -11,8 +11,8 @@
 [ext_resource type="Resource" uid="uid://ij6ujwgp66jk" path="res://Assets/Dialogues/dialogo_di_prova.dialogue" id="10_5lgp2"]
 [ext_resource type="Script" uid="uid://dlosubghnjsk8" path="res://Scripts/casa_interattiva.gd" id="10_7v2wh"]
 [ext_resource type="Texture2D" uid="uid://coer25vdsj68q" path="res://Assets/Images/Characters/NPC/Skeleton.png" id="10_p17ka"]
-[ext_resource type="Texture2D" uid="uid://c0b0k2clkokje" path="res://Assets/Images/Decorations/House_1_Wood_Base_Blue.png" id="12_5lgp2"]
-[ext_resource type="Texture2D" uid="uid://ducw6x31xwg4q" path="res://Assets/Images/Decorations/bancarella.png" id="13_7v2wh"]
+[ext_resource type="Texture2D" uid="uid://c0b0k2clkokje" path="res://Assets/Images/Decorations/ElementiCitta/House_1_Wood_Base_Blue.png" id="12_5lgp2"]
+[ext_resource type="Texture2D" uid="uid://ducw6x31xwg4q" path="res://Assets/Images/Decorations/ElementiCitta/bancarella.png" id="13_7v2wh"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_hedhl"]
 texture = ExtResource("2_5lgp2")

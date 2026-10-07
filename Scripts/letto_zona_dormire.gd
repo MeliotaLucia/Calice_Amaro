@@ -63,16 +63,28 @@ func _on_conferma_sonno() -> void:
 func esegui_sonno() -> void:
 	get_tree().paused = true # Blocchiamo tutto
 	
-	# Facciamo partire l'animazione e ASPETTIAMO che finisca la prima parte
+	# Memorizziamo SE è domenica PRIMA di far partire l'animazione o avanzare i giorni
+	var era_domenica = StatoGioco.ottieni_momento_attuale().begins_with("DOMENICA")
+	
+	# Facciamo partire l'animazione e ASPETTIAMO che lo schermo sia completamente nero
 	$SonnoAnimation.start()
 	await $SonnoAnimation.meta_sonno_raggiunta
+	
+	# BIVIO: Domenica vs Giorni Normali
+	if era_domenica:
+		# È la fine della settimana! Lo schermo è nero, passiamo al Riepilogo.
+		get_tree().paused = false
+		get_tree().change_scene_to_file("res://Scenes/RiepilogoSettimana.tscn")
+		return # <-- IMPORTANTISSIMO: Ferma questa funzione. Il risveglio e il salvataggio li farà il riepilogo.
+		
+	# --- COMPORTAMENTO GIORNO NORMALE (Lunedì - Sabato) ---
 	
 	StatoGioco.personaggi_ascoltati_oggi.clear()
 	StatoGioco.vendita_completata_oggi = false
 	
 	StatoGioco.avanza_giorno()
-	if StatoGioco.is_LUNEDI():
-		StatoGioco.avanza_settimana()
+	# (Non controlliamo più avanza_settimana qui, ci penserà la schermata Social)
+	
 	StatoGioco.salva_partita(StatoGioco.slot_corrente)
 	
 	# Se vuoi riposizionare il personaggio nel letto o cambiare musica, fallo qui!

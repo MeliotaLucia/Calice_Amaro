@@ -1,0 +1,160 @@
+[gd_scene load_steps=7 format=3 uid="uid://bbgmvipsvm2sj"]
+
+[ext_resource type="Script" uid="uid://becit64pok2qf" path="res://Scripts/riepilogo_settimana.gd" id="1_pw345"]
+[ext_resource type="Texture2D" uid="uid://csefhj4dlktxq" path="res://Assets/Images/Decorations/RiepilogoSettimana/post.png" id="2_o1sme"]
+[ext_resource type="Texture2D" uid="uid://cwdusce3l7h76" path="res://Assets/Images/Decorations/RiepilogoSettimana/icon1.png" id="4_fnj2r"]
+[ext_resource type="Texture2D" uid="uid://b8csh8wymkaja" path="res://Assets/Images/Decorations/IconTaccuino/frecciaAvanti.png" id="5_2qyoy"]
+
+[sub_resource type="FontVariation" id="FontVariation_jcflv"]
+spacing_glyph = 2
+spacing_space = 3
+spacing_top = 1
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_a4jgr"]
+color = Color(1, 1, 1, 1)
+thickness = 3
+
+[node name="RiepilogoSettimana" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_pw345")
+
+[node name="Sfondo" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.287913, 0.484758, 0.659959, 1)
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 40
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+
+[node name="Post" type="TextureRect" parent="MarginContainer/HBoxContainer"]
+custom_minimum_size = Vector2(450, 400)
+layout_mode = 2
+texture = ExtResource("2_o1sme")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Spazio" type="Control" parent="MarginContainer/HBoxContainer"]
+custom_minimum_size = Vector2(35, 0)
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="DescrizionePost" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 45)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = SubResource("FontVariation_jcflv")
+theme_override_font_sizes/font_size = 20
+text = "Descrizione del post"
+autowrap_mode = 3
+
+[node name="HSeparator" type="HSeparator" parent="MarginContainer/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 20
+theme_override_styles/separator = SubResource("StyleBoxLine_a4jgr")
+
+[node name="Spazio" type="Control" parent="MarginContainer/HBoxContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+
+[node name="SezioneCommenti" type="VBoxContainer" parent="MarginContainer/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="Commento1" type="HBoxContainer" parent="MarginContainer/HBoxContainer/VBoxContainer/SezioneCommenti"]
+layout_mode = 2
+
+[node name="Icon" type="TextureRect" parent="MarginContainer/HBoxContainer/VBoxContainer/SezioneCommenti/Commento1"]
+custom_minimum_size = Vector2(60, 60)
+layout_mode = 2
+texture = ExtResource("4_fnj2r")
+expand_mode = 1
+
+[node name="Spazietto" type="Control" parent="MarginContainer/HBoxContainer/VBoxContainer/SezioneCommenti/Commento1"]
+custom_minimum_size = Vector2(10, 0)
+layout_mode = 2
+
+[node name="Testo" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer/SezioneCommenti/Commento1"]
+custom_minimum_size = Vector2(10, 10)
+layout_mode = 2
+size_flags_horizontal = 3
+autowrap_mode = 2
+
+[node name="Spazio2" type="Control" parent="MarginContainer/HBoxContainer/VBoxContainer/SezioneCommenti"]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+
+[node name="Commento2" type="HBoxContainer" parent="MarginContainer/HBoxContainer/VBoxContainer/SezioneCommenti"]
+layout_mode = 2
+
+[node name="Icon" type="TextureRect" parent="MarginContainer/HBoxContainer/VBoxContainer/SezioneCommenti/Commento2"]
+custom_minimum_size = Vector2(60, 60)
+layout_mode = 2
+texture = ExtResource("4_fnj2r")
+expand_mode = 1
+
+[node name="Spazietto" type="Control" parent="MarginContainer/HBoxContainer/VBoxContainer/SezioneCommenti/Commento2"]
+custom_minimum_size = Vector2(10, 0)
+layout_mode = 2
+
+[node name="Testo" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer/SezioneCommenti/Commento2"]
+custom_minimum_size = Vector2(10, 10)
+layout_mode = 2
+size_flags_horizontal = 3
+autowrap_mode = 2
+
+[node name="Spazio3" type="Control" parent="MarginContainer/HBoxContainer/VBoxContainer/SezioneCommenti"]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+
+[node name="Commento3" type="HBoxContainer" parent="MarginContainer/HBoxContainer/VBoxContainer/SezioneCommenti"]
+layout_mode = 2
+
+[node name="Icon" type="TextureRect" parent="MarginContainer/HBoxContainer/VBoxContainer/SezioneCommenti/Commento3"]
+custom_minimum_size = Vector2(60, 60)
+layout_mode = 2
+texture = ExtResource("4_fnj2r")
+expand_mode = 1
+
+[node name="Spazietto" type="Control" parent="MarginContainer/HBoxContainer/VBoxContainer/SezioneCommenti/Commento3"]
+custom_minimum_size = Vector2(10, 0)
+layout_mode = 2
+
+[node name="Testo" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer/SezioneCommenti/Commento3"]
+custom_minimum_size = Vector2(10, 10)
+layout_mode = 2
+size_flags_horizontal = 3
+autowrap_mode = 2
+
+[node name="Spazio2" type="Control" parent="MarginContainer/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Continua" type="TextureButton" parent="MarginContainer/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 8
+texture_normal = ExtResource("5_2qyoy")
+
+[connection signal="pressed" from="MarginContainer/HBoxContainer/VBoxContainer/Continua" to="." method="_on_continua_pressed"]

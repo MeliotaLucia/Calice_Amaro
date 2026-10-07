@@ -67,17 +67,16 @@ func esegui_sonno() -> void:
 	$SonnoAnimation.start()
 	await $SonnoAnimation.meta_sonno_raggiunta
 	
-	# --- ORA LO SCHERMO È NERO. POSSIAMO FARE LE MAGIE ---
 	StatoGioco.personaggi_ascoltati_oggi.clear()
 	StatoGioco.vendita_completata_oggi = false
 	
 	StatoGioco.avanza_giorno()
 	if StatoGioco.is_LUNEDI():
 		StatoGioco.avanza_settimana()
+	StatoGioco.salva_partita(StatoGioco.slot_corrente)
 	
 	# Se vuoi riposizionare il personaggio nel letto o cambiare musica, fallo qui!
 	
-	# --- FINE MAGIE. RISVEGLIAMO OSAMMÀ ---
 	$SonnoAnimation.svegliati() # Fa sfumare il nero per mostrare il nuovo giorno
 	await $SonnoAnimation.risveglio_completato
 	

@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3 uid="uid://bl4xe670ty6yx"]
+[gd_scene load_steps=11 format=3 uid="uid://bl4xe670ty6yx"]
 
 [ext_resource type="Texture2D" uid="uid://dy6a5rpgpya10" path="res://Assets/Images/IntroMenu/menu.png" id="1_1rerr"]
 [ext_resource type="Script" uid="uid://bi1i8h110tbdt" path="res://Scripts/menu.gd" id="1_xhh6f"]
@@ -8,6 +8,8 @@
 [ext_resource type="Texture2D" uid="uid://rlesbqn6xumr" path="res://Assets/Images/IntroMenu/impostazioni.png" id="6_rfqti"]
 [ext_resource type="Texture2D" uid="uid://x884cvlawt4m" path="res://Assets/Images/IntroMenu/crediti.png" id="7_g8i7c"]
 [ext_resource type="Texture2D" uid="uid://bc2ub5n7nj3yi" path="res://Assets/Images/IntroMenu/esci.png" id="8_23t3j"]
+[ext_resource type="FontFile" uid="uid://bxaa57fjs80cn" path="res://Assets/Fonts/Stylish-Regular.ttf" id="9_7qvly"]
+[ext_resource type="Texture2D" uid="uid://b8csh8wymkaja" path="res://Assets/Images/Decorations/frecciaAvanti.png" id="11_23t3j"]
 
 [node name="Menu" type="Control"]
 layout_mode = 3
@@ -31,64 +33,142 @@ stretch_mode = 6
 
 [node name="NameGioco" type="TextureRect" parent="MenuEffettivo"]
 offset_left = 207.0
-offset_top = 15.0
+offset_top = 5.0
 offset_right = 930.0
-offset_bottom = 191.0
+offset_bottom = 181.0
 texture = ExtResource("3_q3rjx")
 expand_mode = 1
 
-[node name="start" type="TextureButton" parent="MenuEffettivo"]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
+[node name="MenuBottoni" type="VBoxContainer" parent="MenuEffettivo"]
 offset_left = 413.0
-offset_top = 200.0
-offset_right = -468.0
-offset_bottom = -373.0
+offset_top = 170.0
+offset_right = 703.0
+offset_bottom = 645.0
+
+[node name="start" type="TextureButton" parent="MenuEffettivo/MenuBottoni"]
+custom_minimum_size = Vector2(0, 70)
+layout_mode = 2
 texture_normal = ExtResource("4_6swd7")
 ignore_texture_size = true
 stretch_mode = 0
 
-[node name="continua" type="TextureButton" parent="MenuEffettivo"]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 416.0
-offset_top = 278.0
-offset_right = -468.0
-offset_bottom = -293.0
-grow_horizontal = 2
-grow_vertical = 2
+[node name="Spazio" type="Control" parent="MenuEffettivo/MenuBottoni"]
+custom_minimum_size = Vector2(0, 3)
+layout_mode = 2
+
+[node name="continua" type="TextureButton" parent="MenuEffettivo/MenuBottoni"]
+custom_minimum_size = Vector2(0, 70)
+layout_mode = 2
 texture_normal = ExtResource("5_7qvly")
 ignore_texture_size = true
 stretch_mode = 0
 
-[node name="settings" type="TextureButton" parent="MenuEffettivo"]
-offset_left = 420.0
-offset_top = 360.0
-offset_right = 690.0
-offset_bottom = 431.0
+[node name="Spazio2" type="Control" parent="MenuEffettivo/MenuBottoni"]
+custom_minimum_size = Vector2(0, 3)
+layout_mode = 2
+
+[node name="settings" type="TextureButton" parent="MenuEffettivo/MenuBottoni"]
+custom_minimum_size = Vector2(0, 70)
+layout_mode = 2
 texture_normal = ExtResource("6_rfqti")
 ignore_texture_size = true
 stretch_mode = 0
 
-[node name="crediti" type="TextureButton" parent="MenuEffettivo"]
-offset_left = 422.0
-offset_top = 438.0
-offset_right = 691.0
-offset_bottom = 512.0
+[node name="Spazio3" type="Control" parent="MenuEffettivo/MenuBottoni"]
+custom_minimum_size = Vector2(0, 3)
+layout_mode = 2
+
+[node name="crediti" type="TextureButton" parent="MenuEffettivo/MenuBottoni"]
+custom_minimum_size = Vector2(0, 70)
+layout_mode = 2
 texture_normal = ExtResource("7_g8i7c")
 ignore_texture_size = true
 stretch_mode = 0
 
-[node name="exit" type="TextureButton" parent="MenuEffettivo"]
-offset_left = 427.0
-offset_top = 518.0
-offset_right = 698.0
-offset_bottom = 589.0
+[node name="Spazio5" type="Control" parent="MenuEffettivo/MenuBottoni"]
+custom_minimum_size = Vector2(0, 3)
+layout_mode = 2
+
+[node name="reset" type="TextureButton" parent="MenuEffettivo/MenuBottoni"]
+custom_minimum_size = Vector2(0, 70)
+layout_mode = 2
+texture_normal = ExtResource("7_g8i7c")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Spazio4" type="Control" parent="MenuEffettivo/MenuBottoni"]
+custom_minimum_size = Vector2(0, 3)
+layout_mode = 2
+
+[node name="exit" type="TextureButton" parent="MenuEffettivo/MenuBottoni"]
+custom_minimum_size = Vector2(0, 70)
+layout_mode = 2
 texture_normal = ExtResource("8_23t3j")
 ignore_texture_size = true
 stretch_mode = 0
 
-[connection signal="pressed" from="MenuEffettivo/start" to="." method="_on_start_pressed"]
-[connection signal="pressed" from="MenuEffettivo/exit" to="." method="_on_exit_pressed"]
+[node name="PannelloSlot" type="PanelContainer" parent="MenuEffettivo"]
+visible = false
+custom_minimum_size = Vector2(300, 500)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MenuEffettivo/PannelloSlot"]
+layout_mode = 2
+alignment = 1
+
+[node name="BtnSlot1" type="Button" parent="MenuEffettivo/PannelloSlot/VBoxContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("9_7qvly")
+theme_override_font_sizes/font_size = 30
+text = "Slot 1"
+
+[node name="Spazio" type="Control" parent="MenuEffettivo/PannelloSlot/VBoxContainer"]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+
+[node name="BtnSlot2" type="Button" parent="MenuEffettivo/PannelloSlot/VBoxContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("9_7qvly")
+theme_override_font_sizes/font_size = 30
+text = "Slot 2"
+
+[node name="Spazio2" type="Control" parent="MenuEffettivo/PannelloSlot/VBoxContainer"]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+
+[node name="BtnIndietro" type="TextureButton" parent="MenuEffettivo/PannelloSlot/VBoxContainer"]
+custom_minimum_size = Vector2(200, 70)
+layout_mode = 2
+texture_normal = ExtResource("11_23t3j")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="PopupSovrascrivi" type="ConfirmationDialog" parent="MenuEffettivo"]
+title = "Attenzione"
+ok_button_text = "Si"
+cancel_button_text = "No"
+
+[node name="PopupReset" type="ConfirmationDialog" parent="MenuEffettivo"]
+auto_translate_mode = 1
+title = "Attenzione"
+ok_button_text = "Si"
+cancel_button_text = "No"
+
+[connection signal="pressed" from="MenuEffettivo/MenuBottoni/start" to="." method="_on_start_pressed"]
+[connection signal="pressed" from="MenuEffettivo/MenuBottoni/continua" to="." method="_on_continua_pressed"]
+[connection signal="pressed" from="MenuEffettivo/MenuBottoni/reset" to="." method="_on_reset_pressed"]
+[connection signal="pressed" from="MenuEffettivo/MenuBottoni/exit" to="." method="_on_exit_pressed"]
+[connection signal="pressed" from="MenuEffettivo/PannelloSlot/VBoxContainer/BtnSlot1" to="." method="_on_btn_slot_1_pressed"]
+[connection signal="pressed" from="MenuEffettivo/PannelloSlot/VBoxContainer/BtnSlot2" to="." method="_on_btn_slot_2_pressed"]
+[connection signal="pressed" from="MenuEffettivo/PannelloSlot/VBoxContainer/BtnIndietro" to="." method="_on_btn_indietro_pressed"]
+[connection signal="confirmed" from="MenuEffettivo/PopupReset" to="." method="_on_popup_reset_confirmed"]

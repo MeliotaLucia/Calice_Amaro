@@ -5,7 +5,7 @@ signal vendita_effettuata(guadagno_reale: float)
 
 var player: CharacterBody2D = null
 var mappa_attuale_container: Node2D = null
-var giorno_corrente: Giorno = Giorno.VENERDI
+var giorno_corrente: Giorno = Giorno.LUNEDI
 var settimana_corrente: Settimana = Settimana.PRIMA
 var nodo_main_game: Node2D = null
 var messaggio_porta_chiusa: String = ""
@@ -244,3 +244,170 @@ func avvia_bancarotta() -> void:
 	
 	var bancarotta_istanza = SCENA_BANCAROTTA.instantiate()
 	get_tree().root.add_child(bancarotta_istanza)
+	
+# ==========================================
+# PARTE PER IL SALVATAGGIO
+# ==========================================
+var timestamp_ultimo_salvataggio: int = 0
+var slot_corrente: int = 1
+
+func ottieni_dizionario_salvataggio() -> Dictionary:
+	var dati = {
+		# Tempo
+		"giorno_corrente": giorno_corrente,
+		"settimana_corrente": settimana_corrente,
+		
+		# Economia e Ingredienti
+		"monete": monete,
+		"incassi_settimana": incassi_settimana,
+		"spese_settimana": spese_settimana,
+		"ha_mele": ha_mele,
+		"ha_zucchero": ha_zucchero,
+		"ha_spezie": ha_spezie,
+		"vendita_completata_oggi": vendita_completata_oggi,
+		"prezzo_sidro": prezzo_sidro,
+		"clienti_giornalieri": clienti_giornalieri,
+		
+		# Status Giocatore
+		"resilienza": resilienza,
+		
+		# Storia e NPC
+		"scelta_fruttaia": scelta_fruttaia,
+		"scelta_zuccheraio": scelta_zuccheraio,
+		"scelta_speziaia": scelta_speziaia,
+		"personaggi_ascoltati_oggi": personaggi_ascoltati_oggi,
+		
+		# Mercato
+		"npc3_bannato_settimana": npc3_bannato_settimana,
+		"npc4_bannato_settimana": npc4_bannato_settimana,
+		"npc5_incontrato": npc5_incontrato,
+		"npc5_apparso_oggi": npc5_apparso_oggi
+	}
+	return dati
+
+func applica_dati_salvataggio(dati: Dictionary) -> void:
+	giorno_corrente = dati.get("giorno_corrente", Giorno.LUNEDI)
+	settimana_corrente = dati.get("settimana_corrente", Settimana.PRIMA)
+	
+	monete = dati.get("monete", 40.0)
+	incassi_settimana = dati.get("incassi_settimana", 0.0)
+	spese_settimana = dati.get("spese_settimana", 0.0)
+	ha_mele = dati.get("ha_mele", false)
+	ha_zucchero = dati.get("ha_zucchero", false)
+	ha_spezie = dati.get("ha_spezie", false)
+	vendita_completata_oggi = dati.get("vendita_completata_oggi", false)
+	prezzo_sidro = dati.get("prezzo_sidro", 3.0)
+	clienti_giornalieri = dati.get("clienti_giornalieri", 10)
+	
+	resilienza = dati.get("resilienza", 100)
+	
+	scelta_fruttaia = dati.get("scelta_fruttaia", "")
+	scelta_zuccheraio = dati.get("scelta_zuccheraio", "")
+	scelta_speziaia = dati.get("scelta_speziaia", "")
+	personaggi_ascoltati_oggi = dati.get("personaggi_ascoltati_oggi", [])
+	
+	npc3_bannato_settimana = dati.get("npc3_bannato_settimana", false)
+	npc4_bannato_settimana = dati.get("npc4_bannato_settimana", false)
+	npc5_incontrato = dati.get("npc5_incontrato", false)
+	npc5_apparso_oggi = dati.get("npc5_apparso_oggi", false)
+
+func salva_partita(slot: int) -> void:
+	var dati = ottieni_dizionario_salvataggio()
+	var json_string = JSON.stringify(dati)
+	var percorso_salvataggio = "user://salvataggio_slot_" + str(slot) + ".json"
+	
+	var file = FileAccess.open(percorso_salvataggio, FileAccess.WRITE)
+	if file:
+		file.store_line(json_string)
+		file.close()
+	timestamp_ultimo_salvataggio = int(Time.get_unix_time_from_system())
+
+func carica_partita(slot: int) -> bool:
+	var percorso_salvataggio = "user://salvataggio_slot_" + str(slot) + ".json"
+	
+	if not FileAccess.file_exists(percorso_salvataggio):
+		return false
+		
+	var file = FileAccess.open(percorso_salvataggio, FileAccess.READ)
+	if file:
+		var json_string = file.get_line()
+		file.close()
+		
+		var json = JSON.new()
+		var parse_result = json.parse(json_string)
+		if parse_result == OK:
+			applica_dati_salvataggio(json.get_data())
+			slot_corrente = slot
+			timestamp_ultimo_salvataggio = int(Time.get_unix_time_from_system())
+			return true
+	return false
+
+func salvataggio_esiste(slot: int) -> bool:
+	return FileAccess.file_exists("user://salvataggio_slot_" + str(slot) + ".json")
+
+# Legge il file di salvataggio per dirci a che punto era arrivato il giocatore
+func ottieni_riassunto_salvataggio(slot: int) -> String:
+	var percorso = "user://salvataggio_slot_" + str(slot) + ".json"
+	
+	if not FileAccess.file_exists(percorso):
+		return ""
+		
+	var file = FileAccess.open(percorso, FileAccess.READ)
+	if file:
+		var json_string = file.get_line()
+		file.close()
+		
+		var json = JSON.new()
+		var parse_result = json.parse(json_string)
+		if parse_result == OK:
+			var dati = json.get_data()
+			
+			# Leggiamo i numeri salvati
+			var giorno_int = int(dati.get("giorno_corrente", 0))
+			var settimana_int = int(dati.get("settimana_corrente", 0))
+			
+			# Traduciamo il numero del giorno in una parola
+			var nome_giorno = ""
+			match giorno_int:
+				0: nome_giorno = "Lunedì"
+				1: nome_giorno = "Martedì"
+				2: nome_giorno = "Mercoledì"
+				3: nome_giorno = "Giovedì"
+				4: nome_giorno = "Venerdì"
+				5: nome_giorno = "Sabato"
+				6: nome_giorno = "Domenica"
+				
+			# La settimana è 0 per la PRIMA, 1 per la SECONDA, ecc. Quindi aggiungiamo 1
+			var numero_settimana = settimana_int + 1
+			
+			return "%s - Settimana %d" % [nome_giorno, numero_settimana]
+			
+	return "Dati illeggibili"
+
+# Pulisce i dati quando si inizia una Nuova Partita
+func reset_totale_nuova_partita() -> void:
+	giorno_corrente = Giorno.LUNEDI
+	settimana_corrente = Settimana.PRIMA
+	monete = 40.0
+	resilienza = 100
+	
+	reset_ingredienti_settimana()
+	reset_bonus_vendita()
+	
+	scelta_fruttaia = ""
+	scelta_zuccheraio = ""
+	scelta_speziaia = ""
+	personaggi_ascoltati_oggi.clear()
+	
+	npc3_bannato_settimana = false
+	npc4_bannato_settimana = false
+	npc5_incontrato = false
+	npc5_apparso_oggi = false
+	timestamp_ultimo_salvataggio = int(Time.get_unix_time_from_system())
+
+# Elimina definitivamente tutti i file di salvataggio
+func elimina_tutti_i_salvataggi() -> void:
+	for i in range(1, 3): # Controlla slot 1 e 2
+		var percorso = "user://salvataggio_slot_" + str(i) + ".json"
+		if FileAccess.file_exists(percorso):
+			DirAccess.remove_absolute(percorso)

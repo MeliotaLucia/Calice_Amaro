@@ -73,7 +73,7 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_p87hp"]
-size = Vector2(107, 63.5)
+size = Vector2(107, 66.8964)
 
 [node name="CasaFruttaia" type="Node2D"]
 y_sort_enabled = true
@@ -97,11 +97,11 @@ scena_destinazione = "uid://b150yn4bnqned"
 posizione_arrivo = Vector2(867, 122)
 uscita_automatica = true
 
+[node name="CollisionShape2D" type="CollisionShape2D" parent="tappetoUscita"]
+position = Vector2(11, 11)
+shape = SubResource("RectangleShape2D_p87hp")
+
 [node name="Sprite2D" type="Sprite2D" parent="tappetoUscita"]
-position = Vector2(14.56, 7.39642)
+position = Vector2(12, 11)
 scale = Vector2(0.152288, 0.196491)
 texture = ExtResource("8_8vwco")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="tappetoUscita"]
-position = Vector2(13.56, 7.14642)
-shape = SubResource("RectangleShape2D_p87hp")

@@ -235,7 +235,7 @@ shape = SubResource("RectangleShape2D_5lgp2")
 position = Vector2(-6, 9)
 script = ExtResource("10_7v2wh")
 scena_destinazione = "uid://52t0p0qf2gje"
-posizione_arrivo = Vector2(101, 413)
+posizione_arrivo = Vector2(99, 409)
 
 [node name="collisioneporta" type="CollisionShape2D" parent="casaOsamma/porta"]
 position = Vector2(0, -1)

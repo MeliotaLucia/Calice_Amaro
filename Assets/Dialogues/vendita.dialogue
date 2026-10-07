@@ -35,9 +35,8 @@ NPC: Hai tutto il mio supporto. Vorrei un bicchiere, per favore.
 - Sei sulla difensiva e non ti fidi (Sgarbato)
 	Tu: Sì, vabbè, solite belle parole. Compri o non compri? Non ho tempo da perdere in chiacchiere oggi.
 	NPC: ...Scusa. Volevo solo essere d'aiuto e farti sentire benvenuto.
-	NPC: Forse ho sbagliato bancarella. Arrivederci.
 	do StatoGioco.banna_cliente_per_settimana(3)
-	do StatoGioco.applica_esito_cliente(0, -15)
+	do StatoGioco.applica_esito_cliente(prezzo_attuale, -15)
 => END
 
 ~ npc_4

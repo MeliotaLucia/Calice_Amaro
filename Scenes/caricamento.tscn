@@ -1,22 +1,94 @@
-[gd_scene load_steps=4 format=3 uid="uid://crj206l8kqeq6"]
+[gd_scene load_steps=12 format=3 uid="uid://crj206l8kqeq6"]
 
-[ext_resource type="Script" uid="uid://cjomckw25gm3d" path="res://Scripts/progress_bar.gd" id="1_06wsh"]
+[ext_resource type="Texture2D" uid="uid://dy6a5rpgpya10" path="res://Assets/Images/IntroMenu/menu.png" id="1_nftxg"]
+[ext_resource type="Script" uid="uid://bkve615od1mnh" path="res://Scripts/caricamento.gd" id="1_wj6ci"]
+[ext_resource type="Texture2D" uid="uid://coer25vdsj68q" path="res://Assets/Images/Characters/NPC/Skeleton.png" id="3_wj6ci"]
+[ext_resource type="FontFile" uid="uid://bxaa57fjs80cn" path="res://Assets/Fonts/Stylish-Regular.ttf" id="4_y7onu"]
 
-[sub_resource type="Gradient" id="Gradient_78tap"]
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_y7onu"]
 
-[sub_resource type="GradientTexture1D" id="GradientTexture1D_06wsh"]
-gradient = SubResource("Gradient_78tap")
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_fqy55"]
 
-[node name="caricamento" type="Node2D"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_y7onu"]
+atlas = ExtResource("3_wj6ci")
+region = Rect2(0, 224, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fqy55"]
+atlas = ExtResource("3_wj6ci")
+region = Rect2(32, 224, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yxs0y"]
+atlas = ExtResource("3_wj6ci")
+region = Rect2(64, 224, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g457h"]
+atlas = ExtResource("3_wj6ci")
+region = Rect2(96, 224, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_sv6p6"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y7onu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fqy55")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yxs0y")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g457h")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="caricamento" type="CanvasLayer"]
+script = ExtResource("1_wj6ci")
 
 [node name="Background" type="TextureRect" parent="."]
-custom_minimum_size = Vector2(1200, 648)
-texture = SubResource("GradientTexture1D_06wsh")
+texture_repeat = 2
+offset_right = 2318.0
+offset_bottom = 651.0
+texture = ExtResource("1_nftxg")
 expand_mode = 1
+stretch_mode = 6
 
 [node name="ProgressBar" type="ProgressBar" parent="."]
-offset_left = 246.0
-offset_top = 297.0
-offset_right = 930.0
-offset_bottom = 324.0
-script = ExtResource("1_06wsh")
+offset_left = 1035.0
+offset_top = 495.0
+offset_right = 1159.0
+offset_bottom = 537.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("4_y7onu")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/background = SubResource("StyleBoxEmpty_y7onu")
+theme_override_styles/fill = SubResource("StyleBoxEmpty_fqy55")
+
+[node name="AnimatedOsamma" type="AnimatedSprite2D" parent="."]
+position = Vector2(1088, 594)
+scale = Vector2(5.35938, 5.35938)
+sprite_frames = SubResource("SpriteFrames_sv6p6")
+autoplay = "default"
+
+[node name="Curiosità" type="Label" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -226.5
+offset_top = -11.5
+offset_right = 226.5
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("4_y7onu")
+theme_override_font_sizes/font_size = 30
+text = "Curiosità"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3

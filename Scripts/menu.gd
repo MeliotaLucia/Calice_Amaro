@@ -1,8 +1,7 @@
 extends Control
 
-@onready var sfondo: TextureRect = $TextureRect
 @export var velocita_sfondo: float = 40.0
-var scorrimento_x: float = 0.0
+@onready var sfondo: TextureRect = $TextureRect
 @onready var titolo:  TextureRect = $MenuEffettivo/NameGioco
 @onready var menu_bottoni: VBoxContainer = $MenuEffettivo/MenuBottoni
 @onready var pannello_slot: PanelContainer = $MenuEffettivo/PannelloSlot
@@ -10,12 +9,11 @@ var scorrimento_x: float = 0.0
 @onready var btn_slot_2: Button = $MenuEffettivo/PannelloSlot/VBoxContainer/BtnSlot2
 @onready var popup_sovrascrivi: ConfirmationDialog = $MenuEffettivo/PopupSovrascrivi
 @onready var popup_reset: ConfirmationDialog = $MenuEffettivo/PopupReset
-# Variabile per ricordare se vogliamo caricare o iniziare da capo
+var scorrimento_x: float = 0.0
 var stiamo_creando_nuova_partita: bool = false
 var slot_in_attesa_di_conferma: int = 0
 
 func _ready() -> void:
-	# All'avvio, mostriamo il menu principale e nascondiamo gli slot
 	menu_bottoni.visible = true
 	if pannello_slot:
 		pannello_slot.visible = false
@@ -23,10 +21,6 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	scorrimento_x -= velocita_sfondo * delta
 	sfondo.position.x = fmod(scorrimento_x, sfondo.texture.get_width())
-
-# ==========================================
-# BOTTONI DEL MENU PRINCIPALE
-# ==========================================
 
 func _on_start_pressed() -> void:
 	stiamo_creando_nuova_partita = true
@@ -38,10 +32,6 @@ func _on_continua_pressed() -> void:
 
 func _on_exit_pressed() -> void:
 	get_tree().quit()
-
-# ==========================================
-# GESTIONE SLOT SALVATAGGIO
-# ==========================================
 
 func mostra_pannello_slot() -> void:
 	titolo.visible = false
@@ -93,7 +83,6 @@ func _on_popup_sovrascrivi_confirmed() -> void:
 
 func avvia_gioco_nello_slot(slot_selezionato: int) -> void:
 	StatoGioco.slot_corrente = slot_selezionato
-	
 	if stiamo_creando_nuova_partita:
 		StatoGioco.reset_totale_nuova_partita()
 		StatoGioco.salva_partita(slot_selezionato)

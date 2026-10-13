@@ -4,17 +4,13 @@ extends CanvasLayer
 @export var velocita_sfondo: float = 40.0
 @onready var progress_bar: ProgressBar = $ProgressBar
 @onready var label_curiosita: Label = $"Curiosità"
-
 var scorrimento_x: float = 0.0
-
 var curiosita: Array[String] = [
 	"Lo sapevi? Il sidro di mele è una delle bevande più antiche del mondo, apprezzata fin dai tempi dell'antica Grecia e di Roma.",
 	"Il segreto di un buon sidro non sono solo le mele dolci. Serve un equilibrio perfetto tra mele dolci, aspre e amare.",
 	"In passato, il sidro era considerato più sicuro dell'acqua grazie al suo processo di fermentazione che eliminava i batteri.",
 	"Riflessione: Il 'micro-razzismo' si nasconde spesso dietro finti complimenti basati su vecchi stereotipi.",
 	"Riflessione: Chiedere insistentemente 'Di dove sei veramente?' fa sentire l'altro un eterno ospite, mai a casa propria.",
-	"Lo sapevi? L'integrazione non significa cancellare la propria cultura, ma aggiungere un nuovo sapore alla comunità in cui si vive.",
-	"La resilienza è come la fermentazione: richiede tempo, pressione e cura per dare i suoi frutti migliori."
 ]
 
 func _ready() -> void:
@@ -28,7 +24,6 @@ func _process(delta: float) -> void:
 func imposta_testo_animato() -> void:
 	label_curiosita.text = curiosita.pick_random()
 	label_curiosita.visible_ratio = 0.0
-	# Creiamo un tween dedicato al testo per fare l'effetto "macchina da scrivere"
 	var tween_testo = create_tween()
 	tween_testo.tween_property(label_curiosita, "visible_ratio", 1.0, 2.0)
 

@@ -9,16 +9,13 @@ extends CanvasLayer
 var taccuino_aperto: bool = false
 
 func _ready() -> void:
-	# Assicuriamoci che il taccuino sia invisibile all'avvio
 	visible = false
 
-# Gestisce l'apertura e la chiusura con un tasto (es. T o TAB)
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel") and taccuino_aperto:
 		alterna_taccuino()
-		get_viewport().set_input_as_handled() # Consuma l'input per evitare che si apra contemporaneamente il Menu Pausa
+		get_viewport().set_input_as_handled()
 		return
-		
 	if event.is_action_pressed("apri_taccuino"):
 		if StatoGioco.player != null and StatoGioco.player.is_inside_tree():
 			if not get_tree().paused or taccuino_aperto:
@@ -26,7 +23,6 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func alterna_taccuino() -> void:
 	visible = !visible
-	
 	if visible:
 		taccuino_aperto = true
 		get_tree().paused = true
@@ -49,15 +45,11 @@ func aggiorna_dati() -> void:
 	else:
 		spezie_label.text = "❌"
 	
-	# 2. Aggiorniamo i soldi (usando la formattazione a 2 decimali per i float)
 	soldi_label.text = "€ %.2f" % StatoGioco.monete
-	
-	# 3. Aggiorniamo il giorno ricavandolo dal momento attuale
 	var momento_grezzo = StatoGioco.ottieni_momento_attuale()
 	giorno_label.text = formatta_nome_giorno(momento_grezzo)
 
 func formatta_nome_giorno(grezzo: String) -> String:
-	# Controlla l'inizio della stringa per tradurla in modo pulito
 	if grezzo.begins_with("LUNEDI"): return "Lunedì"
 	elif grezzo.begins_with("MARTEDI"): return "Martedì"
 	elif grezzo.begins_with("MERCOLEDI"): return "Mercoledì"

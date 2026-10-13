@@ -2,21 +2,16 @@ extends Area2D
 
 @export_file("*.tscn") var scena_destinazione: String
 @export var posizione_arrivo: Vector2 = Vector2.ZERO
-
 @export var giorni_apertura: Array[String] = []
 @export var messaggio_chiuso: String = "È chiuso a quest'ora."
-
 @export var uscita_automatica: bool = false
-
-const DIALOGO_PORTE = preload("res://Assets/Dialogues/porte.dialogue") # Controlla che il percorso coincida con dove hai salvato porte.dialogue
+const DIALOGO_PORTE = preload("res://Assets/Dialogues/porte.dialogue")
 
 func _ready() -> void:
 	body_entered.connect(_on_body_entered)
 
 func _on_body_entered(body: Node2D) -> void:
-	# Controlliamo se chi è entrato è il player Osammà e se la porta è automatica
 	if uscita_automatica and body.is_in_group("player"): 
-		# In alternativa a is_in_group: if uscita_automatica and body.name == "Osammà":
 		interagisci()
 
 func interagisci() -> void:

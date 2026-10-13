@@ -1,17 +1,16 @@
 extends Node2D
 
-@onready var area_taglio: Area2D = $AreaTaglio
-@onready var sprite_frutta: Sprite2D = $SpriteFrutta
-@onready var timer_bonus: Timer = $TimerBonus
-@onready var label_tempo: Label = $UI/MarginContainer/HBoxContainer/TempoLabel
-@onready var label_frutta: Label = $UI/MarginContainer/HBoxContainer/FruttaLabel
-
 @export var tex_mela: Texture2D
 @export var tex_mela_tagliata: Texture2D
 @export var tex_arancia: Texture2D
 @export var tex_arancia_tagliata: Texture2D
 @export var tex_limone: Texture2D
 @export var tex_limone_tagliata: Texture2D
+@onready var area_taglio: Area2D = $AreaTaglio
+@onready var sprite_frutta: Sprite2D = $SpriteFrutta
+@onready var timer_bonus: Timer = $TimerBonus
+@onready var label_tempo: Label = $UI/MarginContainer/HBoxContainer/TempoLabel
+@onready var label_frutta: Label = $UI/MarginContainer/HBoxContainer/FruttaLabel
 
 var coda_frutta: Array[String] = []
 var frutta_tagliata: bool = false
@@ -43,7 +42,7 @@ func _on_timer_bonus_scaduto() -> void:
 func _on_mouse_sopra_frutta() -> void:
 	if frutta_tagliata or coda_frutta.is_empty():
 		return
-		
+	
 	if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
 		var velocita = Input.get_last_mouse_velocity()
 		if velocita.length() >= VELOCITA_TAGLIO_MINIMA:

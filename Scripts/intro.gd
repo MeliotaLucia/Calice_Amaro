@@ -1,4 +1,5 @@
 extends Node2D
+
 @onready var animation_intro = $AnimationPlayer
 var intro_saltata: bool = false
 
@@ -7,7 +8,7 @@ func _ready() -> void:
 	get_tree().create_timer(3.0).timeout.connect(_on_tempo_scaduto)
 
 func _unhandled_input(event: InputEvent) -> void:
-	# "ui_accept" sono la barra spaziatrice e l'invio
+	# ui_accept sono la barra spaziatrice e l'invio
 	if event.is_action_pressed("ui_accept") and not intro_saltata:
 		salta_intro()
 

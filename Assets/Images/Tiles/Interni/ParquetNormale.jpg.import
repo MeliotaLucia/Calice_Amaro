@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c0b0k2clkokje"
-path="res://.godot/imported/House_1_Wood_Base_Blue.png-f5b1f00daf0ee410fc03f01073935bdf.ctex"
+uid="uid://s0ydwd7ouynl"
+path="res://.godot/imported/ParquetNormale.jpg-c2d2193366be847c1b634ed5bdcab683.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Images/Decorations/ElementiCitta/House_1_Wood_Base_Blue.png"
-dest_files=["res://.godot/imported/House_1_Wood_Base_Blue.png-f5b1f00daf0ee410fc03f01073935bdf.ctex"]
+source_file="res://Assets/Images/Tiles/Interni/ParquetNormale.jpg"
+dest_files=["res://.godot/imported/ParquetNormale.jpg-c2d2193366be847c1b634ed5bdcab683.ctex"]
 
 [params]
 

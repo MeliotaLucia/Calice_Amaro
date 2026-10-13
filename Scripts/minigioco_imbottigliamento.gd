@@ -1,28 +1,24 @@
 extends Node2D
 
+@export var tex_bicchiere_vuoto: Texture2D
+@export var tex_bicchiere_pieno: Texture2D
 @onready var timer_bonus: Timer = $TimerBonus
 @onready var label_tempo: Label = $UI/MarginContainer/HBoxContainer/TempoLabel
 @onready var label_bicchieri: Label = $UI/MarginContainer/HBoxContainer/BicchieriLabel
-
 @onready var pentolino_area: Area2D = $Pentolino
 @onready var pentolino_sprite: Sprite2D = $Pentolino/Sprite2D
 @onready var flusso_sidro: CanvasItem = $FlussoSidro 
 @onready var nastro: Node2D = $NastroBicchieri
 
-@export var tex_bicchiere_vuoto: Texture2D
-@export var tex_bicchiere_pieno: Texture2D
-
 var bicchieri_totali: int = 10
 var bicchieri_riempiti: int = 0
 var distanza_bicchieri: float = 200.0 # Spazio tra un bicchiere e l'altro
-
 var sta_versando: bool = false
 var riempimento_attuale: float = 0.0 # Va da 0.0 a 1.0 (pieno)
 var velocita_riempimento: float = 1.2 # Più è alto, più riempie in fretta
 var tween_rotazione: Tween
 
 func _ready() -> void:
-	# 1. Setup Timer Ereditato
 	if not StatoGioco.bonus_cottura_valido:
 		label_tempo.text = "Tempo Bonus: SCADUTO"
 		label_tempo.modulate = Color.RED
@@ -53,13 +49,13 @@ func _process(delta: float) -> void:
 		if riempimento_attuale >= 1.0:
 			concludi_riempimento_bicchiere()
 
-# Rileva l'inizio del click (PRESS)
+# Rileva l'inizio del click
 func _on_pentolino_input(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
 		if event.pressed and bicchieri_riempiti < bicchieri_totali:
 			inizia_a_versare()
 
-# Rileva il rilascio del click OVUNQUE sullo schermo (RELEASE)
+# Rileva il rilascio del click sullo schermo
 func _input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
 		if not event.pressed and sta_versando:
@@ -78,10 +74,8 @@ func inizia_a_versare() -> void:
 func smetti_di_versare() -> void:
 	sta_versando = false
 	flusso_sidro.visible = false
-	# Raddrizza la pentola
 	if tween_rotazione:
 		tween_rotazione.kill()
-		
 	tween_rotazione = create_tween()
 	tween_rotazione.tween_property(pentolino_sprite, "rotation_degrees", 0.0, 0.2)
 
@@ -90,13 +84,11 @@ func concludi_riempimento_bicchiere() -> void:
 	var bicchiere_attuale = nastro.get_node("Bicchiere_%d" % bicchieri_riempiti)
 	if bicchiere_attuale:
 		bicchiere_attuale.texture = tex_bicchiere_pieno
-		
 	bicchieri_riempiti += 1
 	riempimento_attuale = 0.0
 	aggiorna_ui_bicchieri()
 	
 	if bicchieri_riempiti < bicchieri_totali:
-		# Muove tutto il nastro a sinistra per portare il prossimo bicchiere sotto il pentolino
 		var tween_slide = create_tween()
 		var nuova_pos_x = nastro.position.x - distanza_bicchieri
 		tween_slide.tween_property(nastro, "position:x", nuova_pos_x, 0.4).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)

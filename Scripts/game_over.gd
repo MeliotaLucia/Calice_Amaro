@@ -5,7 +5,6 @@ extends CanvasLayer
 @onready var btn_menu: Button = $BtnMenu
 
 func _ready() -> void:
-	# Garantisce che questo nodo funzioni sempre anche con il gioco in pausa
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	
 	sfondo_nero.color.a = 0.0

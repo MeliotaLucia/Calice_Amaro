@@ -1,6 +1,12 @@
 extends CharacterBody2D
 
-const SPEED = 500.0
+@onready var animatedSprite2D: AnimatedSprite2D = $AnimatedSprite2D
+@onready var chat_box: Area2D = $ChatBox
+@onready var camera_2d: Camera2D = $Camera2D
+@onready var indicatore_tasto: Label = $IndicatoreTasto
+
+const SCENA_GAME_OVER = preload("res://Scenes/gameOver.tscn")
+const SPEED = 1000.0
 var last_direction: Vector2 = Vector2.RIGHT
 var chatbox_offset: Vector2
 var npc_vicini: Array[CharacterBody2D] = []
@@ -9,10 +15,6 @@ var sta_parlando: bool = false
 var npc_con_cui_sto_parlando: Node2D = null
 var limite_min: Vector2 = Vector2(-INF, -INF)
 var limite_max: Vector2 = Vector2(INF, INF)
-@onready var animatedSprite2D: AnimatedSprite2D = $AnimatedSprite2D
-@onready var chat_box: Area2D = $ChatBox
-@onready var camera_2d: Camera2D = $Camera2D
-@onready var indicatore_tasto: Label = $IndicatoreTasto
 
 #DA CANCELLARE ALLA FINE; SERVE SOLO PER AVERE LA POSIZIONE QUANDO CLICCO P
 func _input(event: InputEvent) -> void:
@@ -23,12 +25,11 @@ func _input(event: InputEvent) -> void:
 func imposta_limiti_camera(mappa_tile: TileMapLayer) -> void:
 	if camera_2d and mappa_tile:
 		camera_2d.imposta_limiti_con_mappa(mappa_tile)
-		
 		var rettangolo: Rect2i = mappa_tile.get_used_rect()
 		var dimensione_cella: Vector2i = mappa_tile.tile_set.tile_size
-		
-		limite_min = Vector2(rettangolo.position.x * dimensione_cella.x, rettangolo.position.y * dimensione_cella.y)
-		limite_max = Vector2(rettangolo.end.x * dimensione_cella.x, rettangolo.end.y * dimensione_cella.y)
+		var offset_mappa: Vector2 = mappa_tile.global_position
+		limite_min = offset_mappa + Vector2(rettangolo.position.x * dimensione_cella.x, rettangolo.position.y * dimensione_cella.y)
+		limite_max = offset_mappa + Vector2(rettangolo.end.x * dimensione_cella.x, rettangolo.end.y * dimensione_cella.y)
 
 func _ready() -> void:
 	chatbox_offset = chat_box.position
@@ -43,7 +44,6 @@ func _physics_process(_delta: float) -> void:
 	if Input.is_action_just_pressed("interagisci"):
 		if sta_parlando:
 			return
-		# Debug per capire cosa vede Osammà attorno a sé
 		var aree = chat_box.get_overlapping_areas()
 		var corpi = chat_box.get_overlapping_bodies()
 		for area in aree:
@@ -62,9 +62,12 @@ func _physics_process(_delta: float) -> void:
 	process_movement()
 	process_animation()
 	move_and_slide()
-	var margine: float = 16.0 
-	position.x = clamp(position.x, limite_min.x + margine, limite_max.x - margine)
-	position.y = clamp(position.y, limite_min.y + margine, limite_max.y - margine)
+	var margine_sinistro: float = 55.0
+	var margine_destro: float = 55.0
+	var margine_alto: float = 240.0 # Valore basso o negativo per far salire di più la testa
+	var margine_basso: float = 10.0
+	position.x = clamp(position.x, limite_min.x + margine_sinistro, limite_max.x - margine_destro)
+	position.y = clamp(position.y, limite_min.y + margine_alto, limite_max.y - margine_basso)
 	gestisci_indicatore()
 
 func process_movement() -> void:
@@ -73,12 +76,11 @@ func process_movement() -> void:
 		velocity = direction.normalized() * SPEED
 		last_direction = direction
 		update_chat_box_offset()
-		
 	else:
 		velocity = Vector2.ZERO
 
 func process_animation() -> void:
-	if velocity != Vector2.ZERO: #non è fermo 
+	if velocity != Vector2.ZERO: # non è fermo 
 		play_animation("run", last_direction)
 	else:
 		play_animation("idle", last_direction)
@@ -93,14 +95,14 @@ func play_animation(prefix: String, direction: Vector2) -> void:
 		animatedSprite2D.play(prefix+"_down")
 
 func update_chat_box_offset() -> void:
-	var x := chatbox_offset.x
-	var y := chatbox_offset.y
+	#var x: float = 88
+	#var y: float = -30
 	
 	match last_direction:
-		Vector2.RIGHT: chat_box.position = Vector2(x,y)
-		Vector2.LEFT: chat_box.position = Vector2(-x,y)
-		Vector2.UP: chat_box.position = Vector2(y,-x)
-		Vector2.DOWN: chat_box.position = Vector2(-y,x)
+		Vector2.RIGHT: chat_box.position = Vector2(44, -15)#Vector2(x,y)
+		Vector2.LEFT: chat_box.position = Vector2(-44, -15)#Vector2(-x,y)
+		Vector2.UP: chat_box.position = Vector2(0, -60)#Vector2(y,-x)
+		Vector2.DOWN: chat_box.position = Vector2(0, 30)#Vector2(-y,x)
 
 func chat() -> void:
 	if sta_parlando:
@@ -114,7 +116,6 @@ func chat() -> void:
 				npc_con_cui_sto_parlando.inizia_parlare()
 			DialogueManager.show_dialogue_balloon(npc_con_cui_sto_parlando.risorsa_dialogo, npc_con_cui_sto_parlando.titolo_dialogo)
 		else:
-			print("Test: parlo con ", npc_con_cui_sto_parlando.nome_personaggio, " (nessun file dialogo)")
 			sta_parlando = true
 			velocity = Vector2.ZERO
 			if npc_con_cui_sto_parlando.has_method("inizia_parlare"):
@@ -181,7 +182,6 @@ func _on_chat_box_body_exited(body: Node2D) -> void:
 				objects.erase(body)
 
 func _on_dialogo_iniziato(_resource: DialogueResource) -> void:
-	# Se il player non è attivo o è fuori dall'albero, ignoriamo la chiamata
 	if not is_inside_tree():
 		return
 
@@ -216,54 +216,48 @@ func _on_dialogo_finito(_resource: DialogueResource) -> void:
 			npc_con_cui_sto_parlando.finisci_parlare()
 		npc_con_cui_sto_parlando = null
 
-const SCENA_GAME_OVER = preload("res://Scenes/gameOver.tscn")
-
 func avvia_crisi_emotiva() -> void:
 	sta_parlando = true
 	velocity = Vector2.ZERO
 	set_physics_process(false)
 	
 	if has_node("AnimatedSprite2D"):
-		$AnimatedSprite2D.stop()
-		$AnimatedSprite2D.frame = 0
-		
-	# Istanzia la schermata di Game Over direttamente a schermo intero
+		animatedSprite2D.stop()
+		animatedSprite2D.frame = 0
+	
 	var go_instance = SCENA_GAME_OVER.instantiate()
 	get_tree().root.add_child(go_instance)
 
+# Con indicatore intendo il tasto che il player deve cliccare quando sta interagendo 
 func gestisci_indicatore() -> void:
-	# Se stiamo parlando, nascondiamo l'indicatore per non disturbare il dialogo
 	if sta_parlando:
 		indicatore_tasto.hide()
 		return
 
-	# Puliamo gli array da eventuali oggetti cancellati nel frattempo (es. bancarelle distrutte)
 	npc_vicini = npc_vicini.filter(func(npc): return is_instance_valid(npc))
 	objects = objects.filter(func(obj): return is_instance_valid(obj))
 
 	var target: Node2D = null
 	var testo_tasto: String = ""
 	
-	# Priorità 1: Gli NPC (Dialogo -> Tasto F)
 	if npc_vicini.size() > 0:
 		target = npc_vicini[0]
-		testo_tasto = "[F]"
-	# Priorità 2: Gli oggetti (Interazione -> Tasto SPAZIO)
+		testo_tasto = "[F] - Parla"
 	elif objects.size() > 0:
 		target = objects[0]
-		testo_tasto = "[SPAZIO]"
+		if target.name.begins_with("casa"):
+			testo_tasto = "[␣] - Entra"
+		elif target.name.begins_with("letto"):
+			testo_tasto = "[␣] - Dormi"
+		elif target.name.begins_with("Bancarella"):
+			testo_tasto = "[␣] - Vendi"
 		
-	# Se abbiamo un bersaglio valido nel raggio d'azione
 	if target != null:
 		indicatore_tasto.text = testo_tasto
 		indicatore_tasto.show()
-		
-		# Effetto di galleggiamento (fluttua su e giù morbidamente)
 		# Il moltiplicatore 0.005 cambia la velocità, il 5.0 cambia l'altezza
-		var offset_y = -70 + sin(Time.get_ticks_msec() * 0.005) * 5.0
-		
-		# Posizioniamo l'indicatore centrato sopra la testa del bersaglio
-		# Nota: potresti dover modificare il valore -20 (X) e -60 (Y) in base alle dimensioni dei tuoi sprite!
-		indicatore_tasto.global_position = target.global_position + Vector2(-30, offset_y)
+		var offset_y = -260 + sin(Time.get_ticks_msec() * 0.005) * 5.0
+		# In bse alle dimensioni dello sprite sono da modificare il valore -20 (X) e -60 (Y)
+		indicatore_tasto.global_position = target.global_position + Vector2(-20, offset_y)
 	else:
 		indicatore_tasto.hide()

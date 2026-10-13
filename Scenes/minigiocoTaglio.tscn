@@ -1,14 +1,14 @@
 [gd_scene load_steps=11 format=3 uid="uid://4obbh6kdtr85"]
 
 [ext_resource type="Script" uid="uid://ct37v8dpk8w4b" path="res://Scripts/minigioco_taglio.gd" id="1_fxpmy"]
-[ext_resource type="Texture2D" uid="uid://ebamlha1jqa1" path="res://Assets/Images/MinigameSfondi/minigameFrutta.png" id="1_vxj1h"]
-[ext_resource type="Texture2D" uid="uid://ds1fxhet4vh3y" path="res://Assets/Images/Decorations/mela.png" id="2_tcsvd"]
-[ext_resource type="Texture2D" uid="uid://brcj7yqkcgs2v" path="res://Assets/Images/Decorations/melatagliata.png" id="3_0h2i8"]
+[ext_resource type="Texture2D" uid="uid://ebamlha1jqa1" path="res://Assets/Images/Sfondi/minigameFrutta.png" id="1_vxj1h"]
+[ext_resource type="Texture2D" uid="uid://ds1fxhet4vh3y" path="res://Assets/Images/Decorations/IconMinigiochi/mela.png" id="2_tcsvd"]
+[ext_resource type="Texture2D" uid="uid://brcj7yqkcgs2v" path="res://Assets/Images/Decorations/IconMinigiochi/melatagliata.png" id="3_0h2i8"]
 [ext_resource type="FontFile" uid="uid://bxaa57fjs80cn" path="res://Assets/Fonts/Stylish-Regular.ttf" id="4_07074"]
-[ext_resource type="Texture2D" uid="uid://dekjk4n1ti80j" path="res://Assets/Images/Decorations/aranciatagliata.png" id="5_lefnc"]
-[ext_resource type="Texture2D" uid="uid://dx16hosmg7xkf" path="res://Assets/Images/Decorations/limone.png" id="6_eg1el"]
-[ext_resource type="Texture2D" uid="uid://brs8wcuxo47sb" path="res://Assets/Images/Decorations/limonetagliata.png" id="7_o4ylg"]
-[ext_resource type="Texture2D" uid="uid://dw1654grf5oau" path="res://Assets/Images/Decorations/arancia.png" id="9_qahhr"]
+[ext_resource type="Texture2D" uid="uid://dekjk4n1ti80j" path="res://Assets/Images/Decorations/IconMinigiochi/aranciatagliata.png" id="5_lefnc"]
+[ext_resource type="Texture2D" uid="uid://dx16hosmg7xkf" path="res://Assets/Images/Decorations/IconMinigiochi/limone.png" id="6_eg1el"]
+[ext_resource type="Texture2D" uid="uid://brs8wcuxo47sb" path="res://Assets/Images/Decorations/IconMinigiochi/limonetagliata.png" id="7_o4ylg"]
+[ext_resource type="Texture2D" uid="uid://dw1654grf5oau" path="res://Assets/Images/Decorations/IconMinigiochi/arancia.png" id="9_qahhr"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_tcsvd"]
 size = Vector2(330, 269)

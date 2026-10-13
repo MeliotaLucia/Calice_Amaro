@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cofn4yrah740u" path="res://Scripts/bancarotta_game_over.gd" id="1_hkok6"]
 [ext_resource type="FontFile" uid="uid://bxaa57fjs80cn" path="res://Assets/Fonts/Stylish-Regular.ttf" id="2_aubp4"]
-[ext_resource type="Texture2D" uid="uid://nrhvqdf2v7fo" path="res://Assets/Images/Decorations/bancarellaRotta.png" id="3_00btt"]
+[ext_resource type="Texture2D" uid="uid://nrhvqdf2v7fo" path="res://Assets/Images/Decorations/ElementiCitta/bancarellaRotta.png" id="3_00btt"]
 
 [sub_resource type="FontVariation" id="FontVariation_v5mbe"]
 variation_transform = Transform2D(1.7, 0.02, 0.02, 1, 0, 0)

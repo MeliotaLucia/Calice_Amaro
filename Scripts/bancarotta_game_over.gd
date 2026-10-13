@@ -8,10 +8,8 @@ extends CanvasLayer
 @onready var img_bancarella: TextureRect = $VBoxContainer/ImgBancarella
 
 func _ready() -> void:
-	
-	# 2. Reset visivo iniziale
 	sfondo.modulate.a = 0.0
-	label_pensiero.text = "...Ma aspetta...\nNon posso vendere, non ho abbastanza ingredienti per fare il sidro..."
+	label_pensiero.text = "... Ma aspetta ...\nNon ho gli ingredienti necessari per produrre il sidro, non posso vendere..."
 	label_pensiero.visible_ratio = 0.0
 	label_pensiero.modulate.a = 1.0
 	
@@ -26,30 +24,18 @@ func _ready() -> void:
 func avvia_sequenza() -> void:
 	var tween = create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
 	
-	# FASE 1: Dissolvenza rapida a nero
+	# Compare la scritta iniziale
 	tween.tween_property(sfondo, "modulate:a", 1.0, 0.5)
-	
-	# FASE 2: Il pensiero compare lettera per lettera
 	tween.tween_property(label_pensiero, "visible_ratio", 1.0, 3.0)
-	tween.tween_interval(2.0) # Attesa
-	
-	# FASE 3: Il pensiero svanisce
+	tween.tween_interval(2.0)
 	tween.tween_property(label_pensiero, "modulate:a", 0.0, 1.0)
 	
-	# FASE 4: Compare BANCAROTTA
+	#Compare BANCAROTTA con l'icon e il pulsante
 	tween.tween_callback(func(): vbox.visible = true)
 	tween.tween_property(label_titolo, "visible_ratio", 1.0, 2.5).set_trans(Tween.TRANS_BACK)
-	
-	# Aspettiamo mezzo secondo per far "sedere" la scritta BANCAROTTA prima dell'immagine
 	tween.tween_interval(0.5)
-	
-	# FASE 5: Appare l'immagine della bancarella
 	tween.tween_property(img_bancarella, "modulate:a", 1.0, 1.0)
-	
-	# FASE 6: Appare il tasto per tornare al menu
 	tween.tween_property(btn_menu, "modulate:a", 1.0, 1.0)
-	
-	# FASE 7: Abilitiamo il click solo alla fine di tutto
 	tween.tween_callback(func(): btn_menu.disabled = false)
 
 func _on_btn_menu_pressed() -> void:

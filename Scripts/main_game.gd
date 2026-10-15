@@ -58,10 +58,12 @@ func _on_ritorna_al_menu_pressed() -> void:
 
 func _on_popup_esci_confirmed() -> void:
 	get_tree().paused = false
+	StatoGioco.interfaccia_bloccata = false
 	get_tree().quit()
 
 func _on_popup_ritorno_confirmed() -> void:
 	get_tree().paused = false
+	StatoGioco.interfaccia_bloccata = false
 	StatoGioco.vai_a_scena_con_caricamento("res://Scenes/menu.tscn")
 
 func _ottieni_avviso_salvataggio() -> String:

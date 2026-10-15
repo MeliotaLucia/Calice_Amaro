@@ -62,6 +62,7 @@ func esegui_sonno() -> void:
 	get_tree().paused = true
 	
 	var era_domenica = StatoGioco.ottieni_momento_attuale().begins_with("DOMENICA")
+	StatoGioco.interfaccia_bloccata = true
 	$SonnoAnimation.start()
 	await $SonnoAnimation.meta_sonno_raggiunta
 	
@@ -76,6 +77,7 @@ func esegui_sonno() -> void:
 	StatoGioco.salva_partita(StatoGioco.slot_corrente)
 	
 	$SonnoAnimation.svegliati()
+	StatoGioco.interfaccia_bloccata = false
 	await $SonnoAnimation.risveglio_completato
 	
 	get_tree().paused = false

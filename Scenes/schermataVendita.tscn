@@ -1,8 +1,8 @@
 [gd_scene load_steps=13 format=3 uid="uid://gsu5qwdl7c81"]
 
-[ext_resource type="Texture2D" uid="uid://crpb553lnlqaa" path="res://Assets/Images/MinigameSfondi/vendita.png" id="1_5d51p"]
+[ext_resource type="Texture2D" uid="uid://crpb553lnlqaa" path="res://Assets/Images/Sfondi/vendita.png" id="1_5d51p"]
 [ext_resource type="Script" uid="uid://ct5sw1070qcnp" path="res://Scripts/schermata_vendita.gd" id="1_it1nm"]
-[ext_resource type="Texture2D" uid="uid://ducw6x31xwg4q" path="res://Assets/Images/Decorations/bancarella.png" id="2_huk4p"]
+[ext_resource type="Texture2D" uid="uid://ducw6x31xwg4q" path="res://Assets/Images/Decorations/ElementiCitta/bancarella.png" id="2_huk4p"]
 [ext_resource type="Texture2D" uid="uid://mp28rq6dfh7e" path="res://Assets/Images/Characters/Osammà/Player.png" id="2_it1nm"]
 [ext_resource type="FontFile" uid="uid://bxaa57fjs80cn" path="res://Assets/Fonts/Stylish-Regular.ttf" id="3_it1nm"]
 

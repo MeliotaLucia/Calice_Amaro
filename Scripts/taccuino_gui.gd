@@ -17,6 +17,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 		return
 	if event.is_action_pressed("apri_taccuino"):
+		if StatoGioco.interfaccia_bloccata and not taccuino_aperto:
+			return
 		if StatoGioco.player != null and StatoGioco.player.is_inside_tree():
 			if not get_tree().paused or taccuino_aperto:
 				alterna_taccuino()

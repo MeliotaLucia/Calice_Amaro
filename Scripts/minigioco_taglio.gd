@@ -19,6 +19,7 @@ var tagli_effettuati: int = 0
 const VELOCITA_TAGLIO_MINIMA: float = 400.0
 
 func _ready() -> void:
+	StatoGioco.interfaccia_bloccata = true
 	StatoGioco.bonus_taglio_valido = true
 	timer_bonus.timeout.connect(_on_timer_bonus_scaduto)
 	for i in range(10):

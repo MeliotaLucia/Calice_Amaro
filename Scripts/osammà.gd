@@ -200,7 +200,8 @@ func _on_chat_box_body_exited(body: Node2D) -> void:
 func _on_dialogo_iniziato(_resource: DialogueResource) -> void:
 	if not is_inside_tree():
 		return
-
+	
+	StatoGioco.interfaccia_bloccata = true
 	ferma_corsa()
 	sta_parlando = true
 	velocity = Vector2.ZERO
@@ -227,6 +228,7 @@ func _on_dialogo_finito(_resource: DialogueResource) -> void:
 		return
 	sta_parlando = false
 	set_physics_process(true)
+	StatoGioco.interfaccia_bloccata = false
 	
 	if npc_con_cui_sto_parlando != null:
 		if npc_con_cui_sto_parlando.has_method("finisci_parlare"):

@@ -1,0 +1,65 @@
+[gd_scene load_steps=5 format=3 uid="uid://dioy4siav65cd"]
+
+[ext_resource type="Script" uid="uid://f4cag4rtarth" path="res://Scripts/mappa_ui.gd" id="1_s0yod"]
+[ext_resource type="Texture2D" uid="uid://bldjodjbbjtgn" path="res://Assets/Images/Decorations/Mappa/mappacittà.jpg" id="2_1u76t"]
+[ext_resource type="Texture2D" uid="uid://bta4idneqpvk5" path="res://Assets/Images/Decorations/Mappa/indicatore.png" id="3_riivy"]
+[ext_resource type="FontFile" uid="uid://bxaa57fjs80cn" path="res://Assets/Fonts/Stylish-Regular.ttf" id="4_s0yod"]
+
+[node name="MappaUi" type="CanvasLayer"]
+process_mode = 3
+script = ExtResource("1_s0yod")
+
+[node name="SfondoScuro" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.533333)
+
+[node name="CentroSchermo" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MascheraRitaglio" type="Control" parent="CentroSchermo"]
+clip_contents = true
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="MappaAperta" type="TextureRect" parent="CentroSchermo/MascheraRitaglio"]
+layout_mode = 0
+offset_right = 3840.0
+offset_bottom = 2160.0
+texture = ExtResource("2_1u76t")
+expand_mode = 1
+
+[node name="IconOsamma" type="TextureRect" parent="CentroSchermo/MascheraRitaglio/MappaAperta"]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_riivy")
+
+[node name="AvvisoMappa" type="Label" parent="."]
+modulate = Color(1, 1, 1, 0)
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -304.0
+offset_bottom = 45.0
+grow_horizontal = 0
+theme_override_fonts/font = ExtResource("4_s0yod")
+theme_override_font_sizes/font_size = 25
+text = "Non puoi aprire la mappa qui."
+vertical_alignment = 1

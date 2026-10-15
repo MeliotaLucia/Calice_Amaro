@@ -1,8 +1,9 @@
-[gd_scene load_steps=4 format=3 uid="uid://d2gj7dxotdxch"]
+[gd_scene load_steps=5 format=3 uid="uid://d2gj7dxotdxch"]
 
 [ext_resource type="PackedScene" uid="uid://bxebqsj0ueqvs" path="res://Scenes/osammà.tscn" id="1_l756w"]
 [ext_resource type="Script" uid="uid://c7t5x2dssq15h" path="res://Scripts/main_game.gd" id="1_pu3va"]
 [ext_resource type="Script" uid="uid://ce2b2d8eq3pfk" path="res://Scripts/interfaccia_ui.gd" id="3_0e3vx"]
+[ext_resource type="PackedScene" uid="uid://dioy4siav65cd" path="res://Scenes/MappaUI.tscn" id="3_6j5ir"]
 
 [node name="main_game" type="Node2D"]
 y_sort_enabled = true
@@ -12,6 +13,8 @@ script = ExtResource("1_pu3va")
 
 [node name="Osammà" parent="." instance=ExtResource("1_l756w")]
 scale = Vector2(2, 2)
+
+[node name="MappaUi" parent="." instance=ExtResource("3_6j5ir")]
 
 [node name="InterfacciaUI" type="CanvasLayer" parent="."]
 process_mode = 3

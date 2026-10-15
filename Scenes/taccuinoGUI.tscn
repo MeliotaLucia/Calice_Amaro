@@ -1,12 +1,12 @@
 [gd_scene load_steps=8 format=3 uid="uid://0emh546d4j87"]
 
-[ext_resource type="Texture2D" uid="uid://dl4ey36t410h6" path="res://Assets/Images/Decorations/taccuino.png" id="1_ac5yg"]
+[ext_resource type="Texture2D" uid="uid://dl4ey36t410h6" path="res://Assets/Images/Decorations/IconTaccuino/taccuino.png" id="1_ac5yg"]
 [ext_resource type="Script" uid="uid://cy4fyq80nj4d4" path="res://Scripts/taccuino_gui.gd" id="1_v6hav"]
 [ext_resource type="FontFile" uid="uid://bxaa57fjs80cn" path="res://Assets/Fonts/Stylish-Regular.ttf" id="2_v6hav"]
-[ext_resource type="Texture2D" uid="uid://qpukf1c8cigw" path="res://Assets/Images/Decorations/moneta.png" id="3_8n4rf"]
-[ext_resource type="Texture2D" uid="uid://b0g53msm1slu5" path="res://Assets/Images/Decorations/frutta.png" id="4_6i7mn"]
-[ext_resource type="Texture2D" uid="uid://cpi5126kq1hj5" path="res://Assets/Images/Decorations/zucchero.png" id="5_yb3vx"]
-[ext_resource type="Texture2D" uid="uid://gwelmmn1rm33" path="res://Assets/Images/Decorations/spezie.png" id="6_wucbh"]
+[ext_resource type="Texture2D" uid="uid://qpukf1c8cigw" path="res://Assets/Images/Decorations/IconTaccuino/moneta.png" id="3_8n4rf"]
+[ext_resource type="Texture2D" uid="uid://b0g53msm1slu5" path="res://Assets/Images/Decorations/IconTaccuino/frutta.png" id="4_6i7mn"]
+[ext_resource type="Texture2D" uid="uid://cpi5126kq1hj5" path="res://Assets/Images/Decorations/IconTaccuino/zucchero.png" id="5_yb3vx"]
+[ext_resource type="Texture2D" uid="uid://gwelmmn1rm33" path="res://Assets/Images/Decorations/IconMinigiochi/spezie.png" id="6_wucbh"]
 
 [node name="TaccuinoGui" type="CanvasLayer"]
 process_mode = 3

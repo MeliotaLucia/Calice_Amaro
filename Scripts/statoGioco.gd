@@ -25,9 +25,10 @@ enum Settimana {
 }
 var timestamp_ultimo_salvataggio: int = 0
 var slot_corrente: int = 1
+var interfaccia_bloccata: bool = false
 
 #Informazioni sul gameplay
-var giorno_corrente: Giorno = Giorno.GIOVEDI
+var giorno_corrente: Giorno = Giorno.LUNEDI
 var settimana_corrente: Settimana = Settimana.PRIMA
 var prezzo_sidro: float = 3.0
 var clienti_giornalieri: int = 10
@@ -269,6 +270,7 @@ func ottieni_dizionario_salvataggio() -> Dictionary:
 	return dati
 
 func applica_dati_salvataggio(dati: Dictionary) -> void:
+	interfaccia_bloccata = false
 	giorno_corrente = dati.get("giorno_corrente", Giorno.LUNEDI)
 	settimana_corrente = dati.get("settimana_corrente", Settimana.PRIMA)
 	monete = dati.get("monete", 40.0)
@@ -354,6 +356,7 @@ func reset_totale_nuova_partita() -> void:
 	resilienza = 100
 	reset_ingredienti_settimana()
 	reset_bonus_vendita()
+	interfaccia_bloccata = false
 	scelta_fruttaia = ""
 	scelta_zuccheraio = ""
 	scelta_speziaia = ""

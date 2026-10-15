@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3 uid="uid://wdgef77k7dku"]
+[gd_scene load_steps=9 format=3 uid="uid://wdgef77k7dku"]
 
 [ext_resource type="Script" uid="uid://cy2qe4uxqghkx" path="res://Scripts/minigioco_imbottigliamento.gd" id="1_8pusp"]
 [ext_resource type="Texture2D" uid="uid://c3gybpd5agbft" path="res://Assets/Images/Decorations/IconMinigiochi/calicevuoto.png" id="2_xct1x"]
@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://bxoq6180pltm2" path="res://Assets/Images/Decorations/IconMinigiochi/calicepieno.png" id="3_0gb1b"]
 [ext_resource type="FontFile" uid="uid://bxaa57fjs80cn" path="res://Assets/Fonts/Stylish-Regular.ttf" id="3_xct1x"]
 [ext_resource type="Texture2D" uid="uid://dx13x3cg48prs" path="res://Assets/Images/Decorations/IconMinigiochi/pentolone.png" id="4_0gb1b"]
+[ext_resource type="PackedScene" uid="uid://bsqacylqww52x" path="res://Scenes/cursoreVirtuale.tscn" id="7_0gb1b"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_q2pr0"]
 size = Vector2(167, 190)
@@ -88,3 +89,7 @@ offset_top = 253.0
 offset_right = 475.0
 offset_bottom = 403.0
 color = Color(0.798282, 0.522687, 0.255949, 1)
+
+[node name="CursoreVirtuale" parent="." instance=ExtResource("7_0gb1b")]
+z_index = 50
+position = Vector2(591, 314)

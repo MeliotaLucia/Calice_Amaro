@@ -1,4 +1,4 @@
-[gd_scene load_steps=26 format=3 uid="uid://dubba06nwoofe"]
+[gd_scene load_steps=27 format=3 uid="uid://dubba06nwoofe"]
 
 [ext_resource type="Script" uid="uid://ddhxra31xbv72" path="res://Scripts/minigioco_cottura.gd" id="1_aj7kw"]
 [ext_resource type="FontFile" uid="uid://bxaa57fjs80cn" path="res://Assets/Fonts/Stylish-Regular.ttf" id="1_pxo6c"]
@@ -15,6 +15,7 @@
 [ext_resource type="Texture2D" uid="uid://gwelmmn1rm33" path="res://Assets/Images/Decorations/IconMinigiochi/spezie.png" id="12_f2y3d"]
 [ext_resource type="Texture2D" uid="uid://cpi5126kq1hj5" path="res://Assets/Images/Decorations/IconTaccuino/zucchero.png" id="13_78wj3"]
 [ext_resource type="Texture2D" uid="uid://b8csh8wymkaja" path="res://Assets/Images/Decorations/IconTaccuino/frecciaAvanti.png" id="15_ho5ik"]
+[ext_resource type="PackedScene" uid="uid://bsqacylqww52x" path="res://Scenes/cursoreVirtuale.tscn" id="16_f2y3d"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_aaro3"]
 size = Vector2(200.75, 122.25)
@@ -340,5 +341,9 @@ texture_normal = ExtResource("15_ho5ik")
 
 [node name="Telecamera" type="Camera2D" parent="."]
 anchor_mode = 0
+
+[node name="CursoreVirtuale" parent="." instance=ExtResource("16_f2y3d")]
+z_index = 200
+position = Vector2(630, 315)
 
 [connection signal="pressed" from="UI/FrecciaAvanti" to="." method="_on_freccia_avanti_pressed"]

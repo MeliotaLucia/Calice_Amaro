@@ -32,7 +32,7 @@ func _input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and event.keycode == KEY_P:
 		print("Coordinate attuali: Vector2", global_position)
 		print("Arrotondato: Vector2", global_position.round())
-	if event is InputEventKey and event.is_action_pressed("corsa"):
+	if event.is_action_pressed("corsa"):
 		correndo = not correndo
 		SPEED = sta_correndo(correndo)
 
@@ -111,14 +111,16 @@ func play_animation(prefix: String, direction: Vector2) -> void:
 		animatedSprite2D.play(prefix+"_down")
 
 func update_chat_box_offset() -> void:
-	#var x: float = 88
-	#var y: float = -30
-	
-	match last_direction:
-		Vector2.RIGHT: chat_box.position = Vector2(88, -30)#Vector2(x,y)
-		Vector2.LEFT: chat_box.position = Vector2(-88, -30)#Vector2(-x,y)
-		Vector2.UP: chat_box.position = Vector2(0, -120)#Vector2(y,-x)
-		Vector2.DOWN: chat_box.position = Vector2(0, 60)#Vector2(-y,x)
+	if abs(last_direction.x) > abs(last_direction.y):
+		if last_direction.x > 0:
+			chat_box.position = Vector2(88, -30) # destra
+		else:
+			chat_box.position = Vector2(-88, -30) # sinistra
+	else:
+		if last_direction.y > 0:
+			chat_box.position = Vector2(0, 60) # sotto
+		else:
+			chat_box.position = Vector2(0, -120) # sopra
 
 func chat() -> void:
 	if sta_parlando:
@@ -257,19 +259,35 @@ func gestisci_indicatore() -> void:
 	objects = objects.filter(func(obj): return is_instance_valid(obj))
 
 	var target: Node2D = null
+	var tasto_parla: String = ""
+	var tasto_interagisci: String = ""
 	var testo_tasto: String = ""
+	
+	match StatoGioco.input_corrente:
+		StatoGioco.TipoInput.PC:
+			tasto_parla = "[F]"
+			tasto_interagisci = "[␣]"
+		StatoGioco.TipoInput.XBOX:
+			tasto_parla = "(X)"
+			tasto_interagisci = "(A)"
+		StatoGioco.TipoInput.PLAYSTATION:
+			tasto_parla = "(▢)"
+			tasto_interagisci = "(✖)"
+		StatoGioco.TipoInput.NINTENDO:
+			tasto_parla = "(Y)"
+			tasto_interagisci = "(B)"
 	
 	if npc_vicini.size() > 0:
 		target = npc_vicini[0]
-		testo_tasto = "[F] - Parla"
+		testo_tasto = tasto_parla + " - Parla"
 	elif objects.size() > 0:
 		target = objects[0]
 		if target.name.begins_with("casa"):
-			testo_tasto = "[␣] - Entra"
+			testo_tasto = tasto_interagisci + " - Entra"
 		elif target.name.begins_with("letto"):
-			testo_tasto = "[␣] - Dormi"
+			testo_tasto = tasto_interagisci + " - Dormi"
 		elif target.name.begins_with("Bancarella"):
-			testo_tasto = "[␣] - Vendi"
+			testo_tasto = tasto_interagisci + " - Vendi"
 		
 	if target != null and not sta_parlando:
 		indicatore_tasto.text = testo_tasto

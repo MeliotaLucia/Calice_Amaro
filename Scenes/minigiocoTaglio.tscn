@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3 uid="uid://4obbh6kdtr85"]
+[gd_scene load_steps=12 format=3 uid="uid://4obbh6kdtr85"]
 
 [ext_resource type="Script" uid="uid://ct37v8dpk8w4b" path="res://Scripts/minigioco_taglio.gd" id="1_fxpmy"]
 [ext_resource type="Texture2D" uid="uid://ebamlha1jqa1" path="res://Assets/Images/Sfondi/minigameFrutta.png" id="1_vxj1h"]
@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://dx16hosmg7xkf" path="res://Assets/Images/Decorations/IconMinigiochi/limone.png" id="6_eg1el"]
 [ext_resource type="Texture2D" uid="uid://brs8wcuxo47sb" path="res://Assets/Images/Decorations/IconMinigiochi/limonetagliata.png" id="7_o4ylg"]
 [ext_resource type="Texture2D" uid="uid://dw1654grf5oau" path="res://Assets/Images/Decorations/IconMinigiochi/arancia.png" id="9_qahhr"]
+[ext_resource type="PackedScene" uid="uid://bsqacylqww52x" path="res://Scenes/cursoreVirtuale.tscn" id="10_qahhr"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_tcsvd"]
 size = Vector2(330, 269)
@@ -86,3 +87,7 @@ theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("4_07074")
 theme_override_font_sizes/font_size = 26
 text = "Timer Bonus: 45"
+
+[node name="CursoreVirtuale" parent="." instance=ExtResource("10_qahhr")]
+z_index = 50
+position = Vector2(606, 356)

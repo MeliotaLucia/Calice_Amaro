@@ -66,6 +66,28 @@ var resilienza: int = 100:
 		if resilienza <= 0:
 			in_crisi_emotiva = true
 
+# Gestione dei controller e tastiera
+signal input_cambiato(nuovo_tipo: TipoInput)
+var usa_controller: bool = false
+var input_corrente: TipoInput = TipoInput.PC
+enum TipoInput {PC, XBOX, PLAYSTATION, NINTENDO}
+
+func _input(event: InputEvent) -> void:
+	var pc_rilevato = event is InputEventKey or event is InputEventMouseButton
+	var controller_rilevato = event is InputEventJoypadButton or event is InputEventJoypadMotion
+	if pc_rilevato and input_corrente != TipoInput.PC:
+		input_corrente = TipoInput.PC
+		input_cambiato.emit(input_corrente)
+	elif controller_rilevato:
+		var nome_pad = Input.get_joy_name(event.device).to_lower()
+		var nuovo_tipo = TipoInput.XBOX
+		if "ps" in nome_pad or "playstation" in nome_pad or "dualshock" in nome_pad or "dualsense" in nome_pad:
+			nuovo_tipo = TipoInput.PLAYSTATION
+		elif "nintendo" in nome_pad or "switch" in nome_pad or "joy-con" in nome_pad or "pro controller" in nome_pad:
+			nuovo_tipo = TipoInput.NINTENDO
+		if input_corrente != nuovo_tipo:
+			input_corrente = nuovo_tipo
+			input_cambiato.emit(input_corrente)
 
 # FUNZIONI SULLE GIORNATE: avanzamento, trovare il giorno attuale
 func ottieni_momento_attuale() -> String:

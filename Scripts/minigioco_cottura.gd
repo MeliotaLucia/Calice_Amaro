@@ -55,6 +55,23 @@ func _process(_delta: float) -> void:
 	if StatoGioco.bonus_cottura_valido and not timer_bonus.is_stopped():
 		label_tempo.text = "Tempo Bonus: %d s" % int(timer_bonus.time_left)
 
+	if StatoGioco.input_corrente != StatoGioco.TipoInput.PC:
+		if Input.is_action_just_pressed("ui_accept"):
+			var cursore = get_node_or_null("CursoreVirtuale")
+			if cursore:
+				if freccia.visible:
+					var pos_schermo = cursore.get_global_transform_with_canvas().origin
+					var rect_freccia = freccia.get_global_rect()
+					if rect_freccia.has_point(pos_schermo):
+						_on_freccia_avanti_pressed()
+						return
+				
+				var aree_toccate = cursore.get_overlapping_areas()
+				for area in aree_toccate:
+					if area.name == "Fornello" or ingredienti_mancanti.has(area.name) or area.name.begins_with("MeleTagliate") or area.name == "Frullatore" or area.name == "CiotolaSucco":
+						gestisci_azione(area.name, area)
+						break
+
 func _on_timer_bonus_scaduto() -> void:
 	StatoGioco.bonus_cottura_valido = false
 	label_tempo.text = "Tempo Bonus: SCADUTO"

@@ -43,6 +43,9 @@ func _input(event: InputEvent) -> void:
 				mostra_avviso()
 				return 
 			apri()
+	if event.is_action_pressed("ui_cancel") and visible:
+		chiudi()
+		get_viewport().set_input_as_handled()
 
 func mostra_avviso() -> void:
 	show()

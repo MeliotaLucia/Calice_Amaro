@@ -16,6 +16,7 @@ var coda_frutta: Array[String] = []
 var frutta_tagliata: bool = false
 var tagli_richiesti: int = 2
 var tagli_effettuati: int = 0
+var cursore_era_su_frutta: bool = false
 const VELOCITA_TAGLIO_MINIMA: float = 400.0
 
 func _ready() -> void:
@@ -34,6 +35,16 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	if StatoGioco.bonus_taglio_valido and not timer_bonus.is_stopped():
 		label_tempo.text = "Tempo Bonus: %d s" % int(timer_bonus.time_left)
+
+	if StatoGioco.input_corrente != StatoGioco.TipoInput.PC:
+		var cursore = get_node_or_null("CursoreVirtuale")
+		if cursore:
+			var cursore_su_frutta = cursore.overlaps_area(area_taglio)
+			if cursore_su_frutta and not cursore_era_su_frutta:
+				if Input.is_action_pressed("taglia_controller") and cursore.velocita_attuale.length() >= VELOCITA_TAGLIO_MINIMA:
+					if not frutta_tagliata and not coda_frutta.is_empty():
+						esegui_taglio()
+			cursore_era_su_frutta = cursore_su_frutta
 
 func _on_timer_bonus_scaduto() -> void:
 	StatoGioco.bonus_taglio_valido = false

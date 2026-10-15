@@ -121,8 +121,6 @@ func mostra_popup_monete(quantita: float) -> void:
 func concludi_giornata_lavorativa() -> void:
 	StatoGioco.reset_bonus_vendita()
 	StatoGioco.interfaccia_bloccata = false
-	if StatoGioco.giorno_corrente == StatoGioco.Giorno.DOMENICA:
-		StatoGioco.reset_ingredienti_settimana()
 	var scena_citta = load("res://Scenes/citta.tscn")
 	StatoGioco.vendita_completata_oggi = true
 	var posizione_ritorno = Vector2(-4, -2872)

@@ -1,6 +1,6 @@
 extends Control
 
-@onready var descrizione_post: Label = $MarginContainer/HBoxContainer/VBoxContainer/DescrizionePost
+@onready var descrizione_post: RichTextLabel = $MarginContainer/HBoxContainer/VBoxContainer/DescrizionePost
 @onready var btn_continua: TextureButton = $MarginContainer/HBoxContainer/VBoxContainer/Continua
 @onready var testo_commento_1: Label = $MarginContainer/HBoxContainer/VBoxContainer/SezioneCommenti/Commento1/Testo
 @onready var testo_commento_2: Label = $MarginContainer/HBoxContainer/VBoxContainer/SezioneCommenti/Commento2/Testo
@@ -9,6 +9,7 @@ extends Control
 func _ready() -> void:
 	imposta_descrizione()
 	imposta_commenti()
+	btn_continua.grab_focus()
 
 func imposta_descrizione() -> void:
 	var nome_settimana = ""
@@ -23,7 +24,7 @@ func imposta_descrizione() -> void:
 	var utile = incassi - spese
 	
 	var testo = "%s settimana di vendita andata!\n" % nome_settimana
-	testo += "Questa settimana ho incassato %.2f€, con un utile netto di %.2f€ rispetto alle spese per gli ingredienti.\n" % [incassi, utile]
+	testo += "Questa settimana ho incassato %.2f€, con un utile netto di [b][font_size=24]%.2f€[/font_size][/b] rispetto alle spese per gli ingredienti.\n" % [incassi, utile]
 	testo += "Grazie a chi è passato a trovarmi!"
 	
 	descrizione_post.text = testo
@@ -72,4 +73,5 @@ func _on_continua_pressed() -> void:
 	StatoGioco.avanza_giorno() 
 	StatoGioco.avanza_settimana() 
 	StatoGioco.salva_partita(StatoGioco.slot_corrente)
+	StatoGioco.interfaccia_bloccata = false
 	StatoGioco.vai_a_scena_con_caricamento("res://Scenes/main_game.tscn")

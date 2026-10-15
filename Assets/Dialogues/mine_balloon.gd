@@ -84,6 +84,22 @@ func _ready() -> void:
 		if not is_instance_valid(dialogue_resource):
 			assert(false, DMConstants.get_error_message(DMConstants.ERR_MISSING_RESOURCE_FOR_AUTOSTART))
 		start()
+	
+	_aggiorna_testo_spazio(StatoGioco.input_corrente)
+	StatoGioco.input_cambiato.connect(_aggiorna_testo_spazio)
+
+func _aggiorna_testo_spazio(tipo: StatoGioco.TipoInput) -> void:
+	if label_space == null:
+		return
+	match tipo:
+		StatoGioco.TipoInput.PC:
+			label_space.text = "SPAZIO"
+		StatoGioco.TipoInput.XBOX:
+			label_space.text = "(A)"
+		StatoGioco.TipoInput.PLAYSTATION:
+			label_space.text = "(✖)"
+		StatoGioco.TipoInput.NINTENDO:
+			label_space.text = "(B)"
 
 func _input(event: InputEvent) -> void:
 	# Ora SOLO Spazio/Invio (next_action) salta il testo!

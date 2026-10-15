@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3 uid="uid://dlbrpt6024vth"]
+[gd_scene load_steps=12 format=3 uid="uid://dlbrpt6024vth"]
 
 [ext_resource type="Script" uid="uid://d1wt4ma6055l8" path="res://addons/dialogue_manager/example_balloon/example_balloon.gd" id="1_rdi1m"]
 [ext_resource type="Script" uid="uid://c8amkjjnl7cr8" path="res://Assets/Dialogues/mine_balloon.gd" id="2_3e3at"]
@@ -7,6 +7,18 @@
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3e3at"]
 bg_color = Color(0.529412, 0.0392157, 0.0196078, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jk61l"]
+bg_color = Color(0.529412, 0.0392157, 0.0196078, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.431373, 0.858824, 0, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0plkm"]
 bg_color = Color(0.529412, 0.0392157, 0.0196078, 1)
@@ -51,6 +63,7 @@ corner_radius_bottom_left = 5
 default_font_size = 20
 Button/colors/font_color = Color(1, 1, 1, 1)
 Button/styles/disabled = SubResource("StyleBoxFlat_3e3at")
+Button/styles/focus = SubResource("StyleBoxFlat_jk61l")
 Button/styles/hover = SubResource("StyleBoxFlat_0plkm")
 Button/styles/normal = SubResource("StyleBoxFlat_e0njw")
 Button/styles/pressed = SubResource("StyleBoxFlat_aacrc")
@@ -135,6 +148,7 @@ theme_override_colors/font_shadow_color = Color(0.4, 0.4, 0.4, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 13
 text = "SPACE"
+horizontal_alignment = 1
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Balloon/MarginContainer/PanelContainer/MarginContainer/HBoxContainer/Control"]
 autoplay = "progress"

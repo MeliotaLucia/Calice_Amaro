@@ -9,6 +9,7 @@ extends Control
 @onready var btn_slot_2: Button = $MenuEffettivo/PannelloSlot/VBoxContainer/BtnSlot2
 @onready var popup_sovrascrivi: ConfirmationDialog = $MenuEffettivo/PopupSovrascrivi
 @onready var popup_reset: ConfirmationDialog = $MenuEffettivo/PopupReset
+@onready var inizia: TextureButton = $MenuEffettivo/MenuBottoni/start
 var scorrimento_x: float = 0.0
 var stiamo_creando_nuova_partita: bool = false
 var slot_in_attesa_di_conferma: int = 0
@@ -17,10 +18,20 @@ func _ready() -> void:
 	menu_bottoni.visible = true
 	if pannello_slot:
 		pannello_slot.visible = false
+	inizia.grab_focus()
 
 func _process(delta: float) -> void:
 	scorrimento_x -= velocita_sfondo * delta
 	sfondo.position.x = fmod(scorrimento_x, sfondo.texture.get_width())
+
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("ui_cancel"):
+		if popup_sovrascrivi.visible:
+			popup_sovrascrivi.hide()
+		elif popup_reset.visible:
+			popup_reset.hide()
+		elif pannello_slot.visible:
+			_on_btn_indietro_pressed()
 
 func _on_start_pressed() -> void:
 	stiamo_creando_nuova_partita = true
@@ -37,6 +48,7 @@ func mostra_pannello_slot() -> void:
 	titolo.visible = false
 	menu_bottoni.visible = false
 	pannello_slot.visible = true
+	btn_slot_1.grab_focus()
 	aggiorna_testo_slot(1, btn_slot_1)
 	aggiorna_testo_slot(2, btn_slot_2)
 
@@ -63,6 +75,7 @@ func _on_btn_indietro_pressed() -> void:
 	pannello_slot.visible = false
 	menu_bottoni.visible = true
 	titolo.visible = true
+	inizia.grab_focus()
 
 func _on_btn_slot_1_pressed() -> void:
 	gestisci_click_slot(1)
@@ -75,6 +88,7 @@ func gestisci_click_slot(slot: int) -> void:
 		slot_in_attesa_di_conferma = slot
 		popup_sovrascrivi.dialog_text = "Lo Slot " + str(slot) + " contiene già dei dati.\nVuoi davvero sovrascriverli e perdere la vecchia partita?"
 		popup_sovrascrivi.popup_centered()
+		popup_sovrascrivi.get_cancel_button().grab_focus()
 	else:
 		avvia_gioco_nello_slot(slot)
 
@@ -93,6 +107,7 @@ func avvia_gioco_nello_slot(slot_selezionato: int) -> void:
 func _on_reset_pressed() -> void:
 	popup_reset.dialog_text = "Sei sicuro di voler eliminare TUTTI i salvataggi?\nQuesta azione è irreversibile."
 	popup_reset.popup_centered()
+	popup_reset.get_cancel_button().grab_focus()
 
 func _on_popup_reset_confirmed() -> void:
 	StatoGioco.elimina_tutti_i_salvataggi()

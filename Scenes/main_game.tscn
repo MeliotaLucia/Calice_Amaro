@@ -105,9 +105,9 @@ dialog_text = "Sei sicuro di volere tornare al menù principale?"
 dialog_hide_on_ok = false
 cancel_button_text = "No"
 
-[connection signal="pressed" from="InterfacciaUI/Menu" to="." method="_on_menu_pressed"]
-[connection signal="pressed" from="InterfacciaUI/PulsanteMenu/VBoxContainer/Riprendi" to="." method="_on_riprendi_pressed"]
-[connection signal="pressed" from="InterfacciaUI/PulsanteMenu/VBoxContainer/Ritorna al Menu" to="." method="_on_ritorna_al_menu_pressed"]
-[connection signal="pressed" from="InterfacciaUI/PulsanteMenu/VBoxContainer/Esci dal gioco" to="." method="_on_esci_pressed"]
-[connection signal="confirmed" from="InterfacciaUI/PulsanteMenu/PopupEsci" to="." method="_on_popup_esci_confirmed"]
-[connection signal="confirmed" from="InterfacciaUI/PulsanteMenu/PopupRitorno" to="." method="_on_popup_ritorno_confirmed"]
+[connection signal="pressed" from="InterfacciaUI/Menu" to="InterfacciaUI" method="_on_menu_pressed"]
+[connection signal="pressed" from="InterfacciaUI/PulsanteMenu/VBoxContainer/Riprendi" to="InterfacciaUI" method="_on_riprendi_pressed"]
+[connection signal="pressed" from="InterfacciaUI/PulsanteMenu/VBoxContainer/Ritorna al Menu" to="InterfacciaUI" method="_on_ritorna_al_menu_pressed"]
+[connection signal="pressed" from="InterfacciaUI/PulsanteMenu/VBoxContainer/Esci dal gioco" to="InterfacciaUI" method="_on_esci_pressed"]
+[connection signal="confirmed" from="InterfacciaUI/PulsanteMenu/PopupEsci" to="InterfacciaUI" method="_on_popup_esci_confirmed"]
+[connection signal="confirmed" from="InterfacciaUI/PulsanteMenu/PopupRitorno" to="InterfacciaUI" method="_on_popup_ritorno_confirmed"]

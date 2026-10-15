@@ -1,14 +1,9 @@
-[gd_scene load_steps=7 format=3 uid="uid://bbgmvipsvm2sj"]
+[gd_scene load_steps=6 format=3 uid="uid://bbgmvipsvm2sj"]
 
 [ext_resource type="Script" uid="uid://becit64pok2qf" path="res://Scripts/riepilogo_settimana.gd" id="1_pw345"]
 [ext_resource type="Texture2D" uid="uid://csefhj4dlktxq" path="res://Assets/Images/Decorations/RiepilogoSettimana/post.png" id="2_o1sme"]
 [ext_resource type="Texture2D" uid="uid://cwdusce3l7h76" path="res://Assets/Images/Decorations/RiepilogoSettimana/icon1.png" id="4_fnj2r"]
 [ext_resource type="Texture2D" uid="uid://b8csh8wymkaja" path="res://Assets/Images/Decorations/IconTaccuino/frecciaAvanti.png" id="5_2qyoy"]
-
-[sub_resource type="FontVariation" id="FontVariation_jcflv"]
-spacing_glyph = 2
-spacing_space = 3
-spacing_top = 1
 
 [sub_resource type="StyleBoxLine" id="StyleBoxLine_a4jgr"]
 color = Color(1, 1, 1, 1)
@@ -62,14 +57,14 @@ layout_mode = 2
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="DescrizionePost" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer"]
+[node name="DescrizionePost" type="RichTextLabel" parent="MarginContainer/HBoxContainer/VBoxContainer"]
 custom_minimum_size = Vector2(0, 45)
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_fonts/font = SubResource("FontVariation_jcflv")
-theme_override_font_sizes/font_size = 20
+theme_override_font_sizes/normal_font_size = 22
+bbcode_enabled = true
 text = "Descrizione del post"
-autowrap_mode = 3
+fit_content = true
+scroll_active = false
 
 [node name="HSeparator" type="HSeparator" parent="MarginContainer/HBoxContainer/VBoxContainer"]
 layout_mode = 2

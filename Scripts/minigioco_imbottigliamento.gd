@@ -49,6 +49,16 @@ func _process(delta: float) -> void:
 		if riempimento_attuale >= 1.0:
 			concludi_riempimento_bicchiere()
 
+	if StatoGioco.input_corrente != StatoGioco.TipoInput.PC:
+		var cursore = get_node_or_null("CursoreVirtuale")
+		if cursore:
+			if Input.is_action_just_pressed("ui_accept"):
+				if cursore.overlaps_area(pentolino_area) and bicchieri_riempiti < bicchieri_totali:
+					inizia_a_versare()
+			elif Input.is_action_just_released("ui_accept"):
+				if sta_versando:
+					smetti_di_versare()
+
 # Rileva l'inizio del click
 func _on_pentolino_input(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:

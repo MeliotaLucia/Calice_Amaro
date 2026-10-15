@@ -1,12 +1,27 @@
-[gd_scene load_steps=8 format=3 uid="uid://dlbrpt6024vth"]
+[gd_scene load_steps=11 format=3 uid="uid://dlbrpt6024vth"]
 
 [ext_resource type="Script" uid="uid://d1wt4ma6055l8" path="res://addons/dialogue_manager/example_balloon/example_balloon.gd" id="1_rdi1m"]
 [ext_resource type="Script" uid="uid://c8amkjjnl7cr8" path="res://Assets/Dialogues/mine_balloon.gd" id="2_3e3at"]
 [ext_resource type="PackedScene" uid="uid://ckvgyvclnwggo" path="res://addons/dialogue_manager/dialogue_label.tscn" id="2_joh23"]
 [ext_resource type="Script" uid="uid://bb52rsfwhkxbn" path="res://addons/dialogue_manager/dialogue_responses_menu.gd" id="3_ceaeo"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3e3at"]
+bg_color = Color(0.529412, 0.0392157, 0.0196078, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0plkm"]
+bg_color = Color(0.529412, 0.0392157, 0.0196078, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.43, 0.86, 0, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_e0njw"]
-bg_color = Color(0.960784, 0.721569, 0.376471, 1)
+bg_color = Color(0.359088, 0.0172939, 0.00865723, 1)
 border_width_left = 3
 border_width_top = 3
 border_width_right = 3
@@ -17,8 +32,11 @@ corner_radius_top_right = 5
 corner_radius_bottom_right = 5
 corner_radius_bottom_left = 5
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_aacrc"]
+bg_color = Color(0.529412, 0.0392157, 0.0196078, 1)
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qkmqt"]
-bg_color = Color(0.962519, 0.721139, 0.37692, 1)
+bg_color = Color(0.529412, 0.0392157, 0.0196078, 1)
 border_width_left = 3
 border_width_top = 3
 border_width_right = 3
@@ -31,8 +49,11 @@ corner_radius_bottom_left = 5
 
 [sub_resource type="Theme" id="Theme_qq3yp"]
 default_font_size = 20
-Button/colors/font_color = Color(0.875, 0.875, 0.875, 1)
+Button/colors/font_color = Color(1, 1, 1, 1)
+Button/styles/disabled = SubResource("StyleBoxFlat_3e3at")
+Button/styles/hover = SubResource("StyleBoxFlat_0plkm")
 Button/styles/normal = SubResource("StyleBoxFlat_e0njw")
+Button/styles/pressed = SubResource("StyleBoxFlat_aacrc")
 MarginContainer/constants/margin_bottom = 15
 MarginContainer/constants/margin_left = 30
 MarginContainer/constants/margin_right = 30
@@ -133,7 +154,7 @@ offset_bottom = 35.0
 grow_horizontal = 2
 grow_vertical = 2
 size_flags_vertical = 8
-theme_override_constants/separation = 2
+theme_override_constants/separation = 20
 alignment = 1
 script = ExtResource("3_ceaeo")
 response_template = NodePath("ResponseExample")

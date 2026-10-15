@@ -1,4 +1,4 @@
-[gd_scene load_steps=36 format=3 uid="uid://bxebqsj0ueqvs"]
+[gd_scene load_steps=37 format=3 uid="uid://bxebqsj0ueqvs"]
 
 [ext_resource type="Script" uid="uid://bgfqgaxqn1d88" path="res://Scripts/osammà.gd" id="1_seisy"]
 [ext_resource type="Texture2D" uid="uid://bgj5y7e6xwvkl" path="res://Assets/Images/Characters/Osammà/frame0000.png" id="2_sl4rp"]
@@ -229,10 +229,26 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_s5n1c"]
-size = Vector2(70, 30)
+size = Vector2(74, 30)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_seisy"]
 size = Vector2(100, 100)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sl4rp"]
+bg_color = Color(1, 1, 1, 0.569)
+border_width_left = 10
+border_width_top = 10
+border_width_right = 10
+border_width_bottom = 10
+border_color = Color(0.93408, 0.93408, 0.93408, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+corner_detail = 2
+expand_margin_left = 3.0
+expand_margin_right = 3.0
+expand_margin_bottom = 5.0
 
 [node name="Osammà" type="CharacterBody2D" groups=["player"]]
 y_sort_enabled = true
@@ -240,21 +256,18 @@ script = ExtResource("1_seisy")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 texture_filter = 1
-position = Vector2(0, -57)
-scale = Vector2(0.5, 0.5)
+position = Vector2(-3, -115)
 sprite_frames = SubResource("SpriteFrames_5gw4f")
 animation = &"idle_up"
 
 [node name="Profondita" type="CollisionShape2D" parent="."]
-position = Vector2(2, -7)
-scale = Vector2(0.5, 0.5)
+position = Vector2(3, -14)
 shape = SubResource("RectangleShape2D_s5n1c")
 
 [node name="ChatBox" type="Area2D" parent="."]
-position = Vector2(44, -15)
+position = Vector2(88, -30)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ChatBox"]
-scale = Vector2(0.5, 0.5)
 shape = SubResource("RectangleShape2D_seisy")
 
 [node name="Camera2D" type="Camera2D" parent="."]
@@ -263,15 +276,16 @@ script = ExtResource("4_1gx8l")
 
 [node name="IndicatoreTasto" type="Label" parent="."]
 top_level = true
-offset_left = -10.0
-offset_top = -309.0
-offset_right = 19.0
-offset_bottom = -248.0
+offset_left = -22.0
+offset_top = -321.0
+offset_right = 27.0
+offset_bottom = -240.0
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 15
 theme_override_fonts/font = ExtResource("4_sl4rp")
 theme_override_font_sizes/font_size = 60
+theme_override_styles/normal = SubResource("StyleBoxFlat_sl4rp")
 text = "F"
 horizontal_alignment = 1
 vertical_alignment = 1

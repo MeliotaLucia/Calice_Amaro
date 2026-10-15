@@ -27,7 +27,7 @@ var timestamp_ultimo_salvataggio: int = 0
 var slot_corrente: int = 1
 
 #Informazioni sul gameplay
-var giorno_corrente: Giorno = Giorno.LUNEDI
+var giorno_corrente: Giorno = Giorno.GIOVEDI
 var settimana_corrente: Settimana = Settimana.PRIMA
 var prezzo_sidro: float = 3.0
 var clienti_giornalieri: int = 10

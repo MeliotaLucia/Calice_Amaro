@@ -75,20 +75,20 @@ func anima_ingresso_cliente(id_cliente: int) -> void:
 	
 	add_child(cliente_corrente)
 	cliente_corrente.global_position = punto_spawn.global_position
-	if cliente_corrente.has_method("cammina"):
+	if cliente_corrente.has_method("walk"):
 		cliente_corrente.cammina(true)
 		
 	var tween = create_tween()
 	tween.tween_property(cliente_corrente, "global_position", punto_vendita.global_position, 1.5).set_trans(Tween.TRANS_SINE)
 	tween.tween_callback(func():
-		if cliente_corrente.has_method("ferma"):
+		if cliente_corrente.has_method("idle"):
 			cliente_corrente.ferma()
 		if cliente_corrente.has_method("avvia_interazione_vendita"):
 			cliente_corrente.avvia_interazione_vendita()
 	)
 
 func fa_andare_via_cliente(cliente_corrente: Node2D) -> void:
-	if cliente_corrente.has_method("cammina"):
+	if cliente_corrente.has_method("walk"):
 		cliente_corrente.cammina(true)
 		
 	var tween = create_tween()

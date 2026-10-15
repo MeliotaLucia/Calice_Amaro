@@ -1,9 +1,9 @@
 extends Camera2D
 
 @export var passo_zoom: float = 0.1
-@export var zoom_regular: float = 0.55
-@export var zoom_minimo: float = 0.35
-@export var zoom_massimo: float = 1.25
+@export var zoom_regular: float = 0.30
+@export var zoom_minimo: float = 0.20
+@export var zoom_massimo: float = 1.00
 @export var velocita_smussamento: float = 10.0
 var zoom_bersaglio: Vector2 = Vector2.ONE
 var telecamera_bloccata: bool = false
@@ -44,7 +44,7 @@ func imposta_limiti_con_mappa(mappa_tile: TileMapLayer) -> void:
 	else:
 		telecamera_bloccata = false
 		top_level = false
-		position = Vector2(0,-60)
+		position = Vector2(0,-120)
 		var offset_mappa: Vector2 = mappa_tile.global_position
 		
 		limit_left = int(offset_mappa.x + (rettangolo_usato.position.x * dimensione_cella.x))

@@ -6,7 +6,8 @@ extends CharacterBody2D
 @onready var indicatore_tasto: Label = $IndicatoreTasto
 
 const SCENA_GAME_OVER = preload("res://Scenes/gameOver.tscn")
-const SPEED = 1000.0
+var SPEED = 1500.0
+var correndo: bool = false
 var last_direction: Vector2 = Vector2.RIGHT
 var chatbox_offset: Vector2
 var npc_vicini: Array[CharacterBody2D] = []
@@ -16,11 +17,24 @@ var npc_con_cui_sto_parlando: Node2D = null
 var limite_min: Vector2 = Vector2(-INF, -INF)
 var limite_max: Vector2 = Vector2(INF, INF)
 
+func sta_correndo(corre: bool) -> int:
+	if corre:
+		return 2500
+	else:
+		return 1500
+
+func ferma_corsa() -> void:
+	correndo = false
+	SPEED = sta_correndo(correndo)
+
 #DA CANCELLARE ALLA FINE; SERVE SOLO PER AVERE LA POSIZIONE QUANDO CLICCO P
 func _input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and event.keycode == KEY_P:
 		print("Coordinate attuali: Vector2", global_position)
 		print("Arrotondato: Vector2", global_position.round())
+	if event is InputEventKey and event.is_action_pressed("corsa"):
+		correndo = not correndo
+		SPEED = sta_correndo(correndo)
 
 func imposta_limiti_camera(mappa_tile: TileMapLayer) -> void:
 	if camera_2d and mappa_tile:
@@ -48,10 +62,12 @@ func _physics_process(_delta: float) -> void:
 		var corpi = chat_box.get_overlapping_bodies()
 		for area in aree:
 			if area.has_method("interagisci"):
+				ferma_corsa()
 				area.interagisci()
 				return
 		for corpo in corpi:
 			if corpo.has_method("interagisci"):
+				ferma_corsa()
 				corpo.interagisci()
 				return
 	if sta_parlando:
@@ -62,9 +78,9 @@ func _physics_process(_delta: float) -> void:
 	process_movement()
 	process_animation()
 	move_and_slide()
-	var margine_sinistro: float = 55.0
-	var margine_destro: float = 55.0
-	var margine_alto: float = 240.0 # Valore basso o negativo per far salire di più la testa
+	var margine_sinistro: float = 120.0
+	var margine_destro: float = 120.0
+	var margine_alto: float = 475.0 # Valore basso o negativo per far salire di più la testa
 	var margine_basso: float = 10.0
 	position.x = clamp(position.x, limite_min.x + margine_sinistro, limite_max.x - margine_destro)
 	position.y = clamp(position.y, limite_min.y + margine_alto, limite_max.y - margine_basso)
@@ -99,10 +115,10 @@ func update_chat_box_offset() -> void:
 	#var y: float = -30
 	
 	match last_direction:
-		Vector2.RIGHT: chat_box.position = Vector2(44, -15)#Vector2(x,y)
-		Vector2.LEFT: chat_box.position = Vector2(-44, -15)#Vector2(-x,y)
-		Vector2.UP: chat_box.position = Vector2(0, -60)#Vector2(y,-x)
-		Vector2.DOWN: chat_box.position = Vector2(0, 30)#Vector2(-y,x)
+		Vector2.RIGHT: chat_box.position = Vector2(88, -30)#Vector2(x,y)
+		Vector2.LEFT: chat_box.position = Vector2(-88, -30)#Vector2(-x,y)
+		Vector2.UP: chat_box.position = Vector2(0, -120)#Vector2(y,-x)
+		Vector2.DOWN: chat_box.position = Vector2(0, 60)#Vector2(-y,x)
 
 func chat() -> void:
 	if sta_parlando:
@@ -185,6 +201,7 @@ func _on_dialogo_iniziato(_resource: DialogueResource) -> void:
 	if not is_inside_tree():
 		return
 
+	ferma_corsa()
 	sta_parlando = true
 	velocity = Vector2.ZERO
 	set_physics_process(false)
@@ -252,12 +269,19 @@ func gestisci_indicatore() -> void:
 		elif target.name.begins_with("Bancarella"):
 			testo_tasto = "[␣] - Vendi"
 		
-	if target != null:
+	if target != null and not sta_parlando:
 		indicatore_tasto.text = testo_tasto
 		indicatore_tasto.show()
+		var altezza_indicatore: int = 0
+		var centrezza_indicatore: int = 0
+		if target.name.begins_with("Bancarella"):
+			altezza_indicatore = -500
+			centrezza_indicatore = -120
+		else:
+			altezza_indicatore = -260
+			centrezza_indicatore = -120
 		# Il moltiplicatore 0.005 cambia la velocità, il 5.0 cambia l'altezza
-		var offset_y = -260 + sin(Time.get_ticks_msec() * 0.005) * 5.0
-		# In bse alle dimensioni dello sprite sono da modificare il valore -20 (X) e -60 (Y)
-		indicatore_tasto.global_position = target.global_position + Vector2(-20, offset_y)
+		var offset_y = altezza_indicatore + sin(Time.get_ticks_msec() * 0.005) * 5.0
+		indicatore_tasto.global_position = target.global_position + Vector2(centrezza_indicatore, offset_y)
 	else:
 		indicatore_tasto.hide()

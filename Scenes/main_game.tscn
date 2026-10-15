@@ -63,6 +63,14 @@ size_flags_horizontal = 4
 size_flags_vertical = 6
 text = "Opzioni"
 
+[node name="Tasti" type="Button" parent="InterfacciaUI/PulsanteMenu/VBoxContainer"]
+process_mode = 3
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 6
+text = "Riepilogo Comandi"
+
 [node name="Ritorna al Menu" type="Button" parent="InterfacciaUI/PulsanteMenu/VBoxContainer"]
 process_mode = 3
 custom_minimum_size = Vector2(150, 0)

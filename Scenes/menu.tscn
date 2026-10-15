@@ -9,7 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://x884cvlawt4m" path="res://Assets/Images/IntroMenu/crediti.png" id="7_g8i7c"]
 [ext_resource type="Texture2D" uid="uid://bc2ub5n7nj3yi" path="res://Assets/Images/IntroMenu/esci.png" id="8_23t3j"]
 [ext_resource type="FontFile" uid="uid://bxaa57fjs80cn" path="res://Assets/Fonts/Stylish-Regular.ttf" id="9_7qvly"]
-[ext_resource type="Texture2D" uid="uid://b8csh8wymkaja" path="res://Assets/Images/Decorations/frecciaAvanti.png" id="11_23t3j"]
+[ext_resource type="Texture2D" uid="uid://b8csh8wymkaja" path="res://Assets/Images/Decorations/IconTaccuino/frecciaAvanti.png" id="11_23t3j"]
 
 [node name="Menu" type="Control"]
 layout_mode = 3

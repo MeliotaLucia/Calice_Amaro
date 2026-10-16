@@ -28,6 +28,7 @@ func avvia_sequenza() -> void:
 	await get_tree().create_timer(0.8, true).timeout
 	
 	btn_menu.disabled = false
+	btn_menu.grab_focus()
 	var tween_btn = create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
 	tween_btn.tween_property(btn_menu, "modulate:a", 1.0, 1.0)
 

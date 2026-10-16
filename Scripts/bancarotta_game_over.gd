@@ -37,10 +37,14 @@ func avvia_sequenza() -> void:
 	tween.tween_property(img_bancarella, "modulate:a", 1.0, 1.0)
 	tween.tween_property(btn_menu, "modulate:a", 1.0, 1.0)
 	tween.tween_callback(func(): btn_menu.disabled = false)
+	btn_menu.grab_focus()
 
 func _on_btn_menu_pressed() -> void:
 	btn_menu.disabled = true
 	get_tree().paused = false
 	visible = false
-	call_deferred("queue_free")
+	var percorso = "user://salvataggio_slot_" + str(StatoGioco.slot_corrente) + ".json"
+	if FileAccess.file_exists(percorso):
+		DirAccess.remove_absolute(percorso)
+	StatoGioco.reset_totale_nuova_partita()
 	StatoGioco.vai_a_scena_con_caricamento("res://Scenes/menu.tscn")

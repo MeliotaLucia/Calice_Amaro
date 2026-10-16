@@ -5,6 +5,7 @@ extends CanvasLayer
 @onready var popup_conferma_esci: ConfirmationDialog = $PulsanteMenu/PopupEsci
 @onready var popup_conferma_ritorno: ConfirmationDialog = $PulsanteMenu/PopupRitorno
 @onready var pulsante_riprendi: Button = $PulsanteMenu/VBoxContainer/Riprendi
+@onready var menu_bottoni: VBoxContainer = $PulsanteMenu/VBoxContainer
 
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("menu_pausa") and !TaccuinoGui.taccuino_aperto:
@@ -24,6 +25,23 @@ func _on_menu_pressed() -> void:
 	pannello_menu.visible = not pannello_menu.visible
 	get_tree().paused = pannello_menu.visible
 	if pannello_menu.visible:
+		for bottone in menu_bottoni.get_children():
+			if bottone is Button:
+				if not bottone.mouse_entered.is_connected(bottone.grab_focus):
+					bottone.mouse_entered.connect(bottone.grab_focus)
+		for bottone in pannello_menu.get_node("VBoxContainer").get_children():
+			if bottone is Button:
+				if not bottone.mouse_entered.is_connected(bottone.grab_focus):
+					bottone.mouse_entered.connect(bottone.grab_focus)
+		var bottoni_popup = [
+			popup_conferma_esci.get_ok_button(),
+			popup_conferma_esci.get_cancel_button(),
+			popup_conferma_ritorno.get_ok_button(),
+			popup_conferma_ritorno.get_cancel_button()
+		]
+		for btn in bottoni_popup:
+			if btn and not btn.mouse_entered.is_connected(btn.grab_focus):
+				btn.mouse_entered.connect(btn.grab_focus)
 		pulsante_riprendi.grab_focus()
 
 func _on_riprendi_pressed() -> void:

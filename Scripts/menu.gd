@@ -9,7 +9,7 @@ extends Control
 @onready var btn_slot_2: Button = $MenuEffettivo/PannelloSlot/VBoxContainer/BtnSlot2
 @onready var popup_sovrascrivi: ConfirmationDialog = $MenuEffettivo/PopupSovrascrivi
 @onready var popup_reset: ConfirmationDialog = $MenuEffettivo/PopupReset
-@onready var inizia: TextureButton = $MenuEffettivo/MenuBottoni/start
+@onready var inizia: Button = $MenuEffettivo/MenuBottoni/start
 var scorrimento_x: float = 0.0
 var stiamo_creando_nuova_partita: bool = false
 var slot_in_attesa_di_conferma: int = 0
@@ -18,6 +18,22 @@ func _ready() -> void:
 	menu_bottoni.visible = true
 	if pannello_slot:
 		pannello_slot.visible = false
+	for bottone in menu_bottoni.get_children():
+		if bottone is Button:
+			bottone.mouse_entered.connect(bottone.grab_focus)
+	for bottone in pannello_slot.get_node("VBoxContainer").get_children():
+		if bottone is Button:
+			bottone.mouse_entered.connect(bottone.grab_focus)
+	var bottoni_popup = [
+		popup_sovrascrivi.get_ok_button(),
+		popup_sovrascrivi.get_cancel_button(),
+		popup_reset.get_ok_button(),
+		popup_reset.get_cancel_button()
+	]
+	for btn in bottoni_popup:
+		if btn and not btn.mouse_entered.is_connected(btn.grab_focus):
+			btn.mouse_entered.connect(btn.grab_focus)
+			
 	inizia.grab_focus()
 
 func _process(delta: float) -> void:

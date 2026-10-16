@@ -2,22 +2,37 @@ extends StaticBody2D
 
 var popup_blocco: AcceptDialog
 var popup_scelta: ConfirmationDialog
+var tema_personale = load("res://Assets/Themes/themeUniversal.tres")
 
 func _ready() -> void:
-	# Creo i popup direttamente da codice per ora
+	# Creo i popup direttamente da codice
 	popup_blocco = AcceptDialog.new()
 	popup_blocco.title = "Attenzione"
 	popup_blocco.process_mode = Node.PROCESS_MODE_ALWAYS
+	popup_blocco.theme = tema_personale
+	popup_blocco.get_ok_button().text = " OK "
+	popup_blocco.get_ok_button().add_theme_font_size_override("font_size", 16)
 	popup_blocco.confirmed.connect(_sblocca_giocatore)
 	popup_blocco.canceled.connect(_sblocca_giocatore)
 	add_child(popup_blocco)
 	
 	popup_scelta = ConfirmationDialog.new()
 	popup_scelta.title = "Vai a dormire?"
-	popup_scelta.dialog_text = "Oggi non ho parlato con nessuno. Dovrei già andare a dormire?"
-	popup_scelta.get_ok_button().text = "Sì, vai a dormire"
-	popup_scelta.get_cancel_button().text = "No, faccio un altro giro"
+	popup_scelta.dialog_text = "Oggi non ho parlato con nessuno.\nDovrei già andare a dormire?"
+	var bottone_ok = popup_scelta.get_ok_button()
+	bottone_ok.text = " Sì, vai\n a dormire "
+	bottone_ok.add_theme_font_size_override("font_size", 16)
+	bottone_ok.custom_minimum_size = Vector2(120, 45)
+	if not bottone_ok.mouse_entered.is_connected(bottone_ok.grab_focus):
+		bottone_ok.mouse_entered.connect(bottone_ok.grab_focus)
+	var bottone_annulla = popup_scelta.get_cancel_button()
+	bottone_annulla.text = " No, faccio\n un altro giro "
+	bottone_annulla.add_theme_font_size_override("font_size", 16)
+	bottone_annulla.custom_minimum_size = Vector2(120, 45)
+	if bottone_annulla != null and not bottone_annulla.mouse_entered.is_connected(bottone_annulla.grab_focus):
+		bottone_annulla.mouse_entered.connect(bottone_annulla.grab_focus)
 	popup_scelta.process_mode = Node.PROCESS_MODE_ALWAYS
+	popup_scelta.theme = tema_personale
 	popup_scelta.confirmed.connect(_on_conferma_sonno)
 	popup_scelta.canceled.connect(_sblocca_giocatore)
 	add_child(popup_scelta)
@@ -26,15 +41,15 @@ func interagisci() -> void:
 	var momento = StatoGioco.ottieni_momento_attuale()
 	if momento.begins_with("LUNEDI"):
 		if not StatoGioco.personaggi_ascoltati_oggi.has("Fruttaia"):
-			mostra_blocco("Non posso andare a dormire! Devo comprare la frutta per il sidro. Mi pare che sia Viola a venderla.")
+			mostra_blocco("Non posso andare a dormire!\nDevo comprare la frutta per il sidro.\nMi pare che sia Viola a venderla.")
 			return
 	elif momento.begins_with("MARTEDI"):
 		if not StatoGioco.personaggi_ascoltati_oggi.has("Zuccheraio"):
-			mostra_blocco("Non posso andare a dormire! Devo comprare lo zucchero per il sidro. Mi pare che sia Mario a venderlo.")
+			mostra_blocco("Non posso andare a dormire!\nDevo comprare lo zucchero per il sidro.\nMi pare che sia Mario a venderlo.")
 			return
 	elif momento.begins_with("MERCOLEDI"):
 		if not StatoGioco.personaggi_ascoltati_oggi.has("Speziaia"):
-			mostra_blocco("Non posso andare a dormire! Devo comprare la spezie per il sidro. Mi pare che sia Gaia a venderle.")
+			mostra_blocco("Non posso andare a dormire!\nDevo comprare la spezie per il sidro.\nMi pare che sia Gaia a venderle.")
 			return
 	elif momento.begins_with("GIOVEDI"):
 		if StatoGioco.personaggi_ascoltati_oggi.size() == 0:
@@ -43,7 +58,7 @@ func interagisci() -> void:
 			return
 	elif momento.begins_with("VENERDI") or momento.begins_with("SABATO") or momento.begins_with("DOMENICA"):
 		if not StatoGioco.vendita_completata_oggi:
-			mostra_blocco("Non posso saltare il giorno di vendita! Devo andare alla bancarella per produrre e vendere il mio sidro.")
+			mostra_blocco("Non posso saltare il giorno di vendita!\nDevo andare alla bancarella per produrre e vendere il mio sidro.")
 			return
 	esegui_sonno()
 

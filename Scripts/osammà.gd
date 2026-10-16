@@ -63,11 +63,13 @@ func _physics_process(_delta: float) -> void:
 		for area in aree:
 			if area.has_method("interagisci"):
 				ferma_corsa()
+				indicatore_tasto.hide()
 				area.interagisci()
 				return
 		for corpo in corpi:
 			if corpo.has_method("interagisci"):
 				ferma_corsa()
+				indicatore_tasto.hide()
 				corpo.interagisci()
 				return
 	if sta_parlando:
@@ -102,13 +104,14 @@ func process_animation() -> void:
 		play_animation("idle", last_direction)
 
 func play_animation(prefix: String, direction: Vector2) -> void:
-	if direction.x != 0: #si sta muovendo a destra o a sinistra (flippo l'animazione)
-		animatedSprite2D.flip_h = direction.x < 0 #(vero o falso)
-		animatedSprite2D.play(prefix+"_right")
-	elif direction.y < 0: #si sta muovendo verso l'alto
-		animatedSprite2D.play(prefix+"_up")
-	elif direction.y > 0: #si sta muovendo verso il basso
-		animatedSprite2D.play(prefix+"_down")
+	if abs(direction.x) > abs(direction.y):
+		animatedSprite2D.flip_h = direction.x < 0
+		animatedSprite2D.play(prefix + "_right")
+	else:
+		if direction.y < 0:
+			animatedSprite2D.play(prefix + "_up")
+		elif direction.y > 0:
+			animatedSprite2D.play(prefix + "_down")
 
 func update_chat_box_offset() -> void:
 	if abs(last_direction.x) > abs(last_direction.y):
@@ -203,6 +206,7 @@ func _on_dialogo_iniziato(_resource: DialogueResource) -> void:
 	if not is_inside_tree():
 		return
 	
+	indicatore_tasto.hide()
 	StatoGioco.interfaccia_bloccata = true
 	ferma_corsa()
 	sta_parlando = true
@@ -241,7 +245,7 @@ func avvia_crisi_emotiva() -> void:
 	sta_parlando = true
 	velocity = Vector2.ZERO
 	set_physics_process(false)
-	
+	indicatore_tasto.hide()
 	if has_node("AnimatedSprite2D"):
 		animatedSprite2D.stop()
 		animatedSprite2D.frame = 0

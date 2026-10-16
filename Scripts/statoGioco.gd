@@ -41,7 +41,7 @@ var scelta_zuccheraio: String = ""
 var scelta_speziaia: String = ""
 
 # Informazioni sull'economia e sulle vendite
-var monete: float = 40.0
+var monete: float = 30.0
 var incassi_settimana: float = 0.0
 var spese_settimana: float = 0.0
 var ha_mele: bool = false

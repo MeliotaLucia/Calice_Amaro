@@ -35,7 +35,7 @@ do StatoGioco.segna_ascoltato("Fruttaia")
 Tu: Mi servono arance, limoni e mele. Non che un'anziana come te possa ricordarsi dove si trovano.
 Viola Frutta: Per tua informazione ricordo ogni frutta e verdura all'interno di questo negozio. Aspetta qui che te le vado a prendere...
 set StatoGioco.scelta_fruttaia = "triste"
-set StatoGioco.resilienza -= 100
+set StatoGioco.resilienza -= 20
 if StatoGioco.spendi(17.70)
 	Viola Frutta: Ecco a te caro... un bel sacco di frutta.
 	set StatoGioco.ha_mele = true

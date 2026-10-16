@@ -1,6 +1,67 @@
-[gd_scene load_steps=2 format=3 uid="uid://b3evqtvdjucod"]
+[gd_scene load_steps=7 format=3 uid="uid://b3evqtvdjucod"]
 
 [ext_resource type="Script" uid="uid://blufb3nonr6ye" path="res://Scripts/game_over.gd" id="1_houp4"]
+[ext_resource type="Theme" uid="uid://bm45p4vmb15sl" path="res://Assets/Themes/themeUniversal.tres" id="2_fevt1"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fevt1"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+expand_margin_left = 3.0
+expand_margin_top = 3.0
+expand_margin_right = 3.0
+expand_margin_bottom = 3.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jnb8n"]
+bg_color = Color(0.121569, 0.121569, 0.121569, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+expand_margin_left = 3.0
+expand_margin_top = 3.0
+expand_margin_right = 3.0
+expand_margin_bottom = 3.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bwgl3"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+expand_margin_left = 3.0
+expand_margin_top = 3.0
+expand_margin_right = 3.0
+expand_margin_bottom = 3.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_x6tyv"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+expand_margin_left = 3.0
+expand_margin_top = 3.0
+expand_margin_right = 3.0
+expand_margin_bottom = 3.0
 
 [node name="GameOver" type="Node2D"]
 process_mode = 3
@@ -50,6 +111,11 @@ offset_right = 66.0
 offset_bottom = -167.0
 grow_horizontal = 2
 grow_vertical = 0
-text = "Ritorna al Menu"
+theme = ExtResource("2_fevt1")
+theme_override_styles/focus = SubResource("StyleBoxFlat_fevt1")
+theme_override_styles/hover = SubResource("StyleBoxFlat_jnb8n")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_bwgl3")
+theme_override_styles/normal = SubResource("StyleBoxFlat_x6tyv")
+text = " Ritorna al Menu "
 
 [connection signal="pressed" from="GameOver/BtnMenu" to="GameOver" method="_on_btn_menu_pressed"]

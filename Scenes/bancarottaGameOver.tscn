@@ -1,4 +1,4 @@
-[gd_scene load_steps=5 format=3 uid="uid://da2138yj40s06"]
+[gd_scene load_steps=11 format=3 uid="uid://da2138yj40s06"]
 
 [ext_resource type="Script" uid="uid://cofn4yrah740u" path="res://Scripts/bancarotta_game_over.gd" id="1_hkok6"]
 [ext_resource type="FontFile" uid="uid://bxaa57fjs80cn" path="res://Assets/Fonts/Stylish-Regular.ttf" id="2_aubp4"]
@@ -8,6 +8,86 @@
 variation_transform = Transform2D(1.7, 0.02, 0.02, 1, 0, 0)
 spacing_glyph = 28
 spacing_space = -1
+
+[sub_resource type="FontVariation" id="FontVariation_hkok6"]
+base_font = ExtResource("2_aubp4")
+spacing_glyph = 4
+spacing_space = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_aubp4"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+expand_margin_left = 3.0
+expand_margin_top = 3.0
+expand_margin_right = 3.0
+expand_margin_bottom = 3.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_00btt"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+expand_margin_left = 3.0
+expand_margin_top = 3.0
+expand_margin_right = 3.0
+expand_margin_bottom = 3.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_v5mbe"]
+bg_color = Color(0.121569, 0.121569, 0.121569, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+expand_margin_left = 3.0
+expand_margin_top = 3.0
+expand_margin_right = 3.0
+expand_margin_bottom = 3.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2bijr"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+expand_margin_left = 3.0
+expand_margin_top = 3.0
+expand_margin_right = 3.0
+expand_margin_bottom = 3.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_e03lk"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+expand_margin_left = 3.0
+expand_margin_top = 3.0
+expand_margin_right = 3.0
+expand_margin_bottom = 3.0
 
 [node name="BancarottaGameOver" type="CanvasLayer"]
 process_mode = 3
@@ -63,7 +143,14 @@ text = "BANCAROTTA"
 [node name="BtnMenu" type="Button" parent="VBoxContainer"]
 layout_mode = 2
 size_flags_horizontal = 4
-text = "Ritorna al Menu Principale
+theme_override_fonts/font = SubResource("FontVariation_hkok6")
+theme_override_font_sizes/font_size = 37
+theme_override_styles/focus = SubResource("StyleBoxFlat_aubp4")
+theme_override_styles/disabled_mirrored = SubResource("StyleBoxFlat_00btt")
+theme_override_styles/hover = SubResource("StyleBoxFlat_v5mbe")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_2bijr")
+theme_override_styles/normal = SubResource("StyleBoxFlat_e03lk")
+text = " Ritorna al Menu Principale 
 "
 icon_alignment = 1
 

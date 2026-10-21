@@ -28,12 +28,13 @@ stretch_mode = 6
 [node name="MenuEffettivo" type="CanvasLayer" parent="."]
 
 [node name="NameGioco" type="TextureRect" parent="MenuEffettivo"]
-offset_left = 207.0
-offset_top = 5.0
-offset_right = 930.0
-offset_bottom = 136.0
+custom_minimum_size = Vector2(0, 180)
+anchors_preset = 10
+anchor_right = 1.0
+grow_horizontal = 2
 texture = ExtResource("3_q3rjx")
 expand_mode = 1
+stretch_mode = 5
 
 [node name="MenuBottoni" type="VBoxContainer" parent="MenuEffettivo"]
 anchors_preset = 7
@@ -41,71 +42,77 @@ anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -145.0
-offset_top = -497.0
-offset_right = 145.0
+offset_left = -115.0
+offset_top = -452.0
+offset_right = 115.0
 grow_horizontal = 2
 grow_vertical = 0
 
 [node name="start" type="Button" parent="MenuEffettivo/MenuBottoni"]
-custom_minimum_size = Vector2(0, 70)
+custom_minimum_size = Vector2(0, 60)
 layout_mode = 2
 theme = ExtResource("10_g8i7c")
+theme_override_font_sizes/font_size = 30
 text = "INIZIA"
 
 [node name="Spazio" type="Control" parent="MenuEffettivo/MenuBottoni"]
-custom_minimum_size = Vector2(0, 5.5)
+custom_minimum_size = Vector2(0, 8)
 layout_mode = 2
 
 [node name="continua" type="Button" parent="MenuEffettivo/MenuBottoni"]
-custom_minimum_size = Vector2(0, 70)
+custom_minimum_size = Vector2(0, 60)
 layout_mode = 2
 theme = ExtResource("10_g8i7c")
+theme_override_font_sizes/font_size = 30
 text = "CONTINUA"
 
 [node name="Spazio2" type="Control" parent="MenuEffettivo/MenuBottoni"]
-custom_minimum_size = Vector2(0, 5.5)
+custom_minimum_size = Vector2(0, 8)
 layout_mode = 2
 
 [node name="settings" type="Button" parent="MenuEffettivo/MenuBottoni"]
-custom_minimum_size = Vector2(0, 70)
+custom_minimum_size = Vector2(0, 60)
 layout_mode = 2
 theme = ExtResource("10_g8i7c")
+theme_override_font_sizes/font_size = 30
 text = "OPZIONI"
 
 [node name="Spazio3" type="Control" parent="MenuEffettivo/MenuBottoni"]
-custom_minimum_size = Vector2(0, 5.5)
-layout_mode = 2
-
-[node name="crediti" type="Button" parent="MenuEffettivo/MenuBottoni"]
-custom_minimum_size = Vector2(0, 70)
-layout_mode = 2
-theme = ExtResource("10_g8i7c")
-text = "CREDITI"
-
-[node name="Spazio5" type="Control" parent="MenuEffettivo/MenuBottoni"]
-custom_minimum_size = Vector2(0, 5.5)
+custom_minimum_size = Vector2(0, 8)
 layout_mode = 2
 
 [node name="reset" type="Button" parent="MenuEffettivo/MenuBottoni"]
-custom_minimum_size = Vector2(0, 70)
+custom_minimum_size = Vector2(0, 60)
 layout_mode = 2
 theme = ExtResource("10_g8i7c")
+theme_override_font_sizes/font_size = 30
 text = "RESET
 SALVATAGGI"
 
+[node name="Spazio5" type="Control" parent="MenuEffettivo/MenuBottoni"]
+custom_minimum_size = Vector2(0, 8)
+layout_mode = 2
+
+[node name="crediti" type="Button" parent="MenuEffettivo/MenuBottoni"]
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+theme = ExtResource("10_g8i7c")
+theme_override_font_sizes/font_size = 30
+text = "CREDITI"
+
 [node name="Spazio4" type="Control" parent="MenuEffettivo/MenuBottoni"]
-custom_minimum_size = Vector2(0, 5.5)
+custom_minimum_size = Vector2(0, 8)
 layout_mode = 2
 
 [node name="exit" type="Button" parent="MenuEffettivo/MenuBottoni"]
-custom_minimum_size = Vector2(0, 70)
+custom_minimum_size = Vector2(0, 60)
 layout_mode = 2
 theme = ExtResource("10_g8i7c")
+theme_override_font_sizes/font_size = 30
 text = "ESCI"
 
 [node name="Spazio6" type="Control" parent="MenuEffettivo/MenuBottoni"]
-custom_minimum_size = Vector2(0, 5.5)
+custom_minimum_size = Vector2(0, 8)
 layout_mode = 2
 
 [node name="PannelloSlot" type="PanelContainer" parent="MenuEffettivo"]

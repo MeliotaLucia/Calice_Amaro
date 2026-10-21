@@ -1,7 +1,7 @@
 [gd_scene load_steps=5 format=3 uid="uid://bj6y6ytaafa6d"]
 
 [ext_resource type="Script" uid="uid://cfoybvq2ciqm" path="res://Scripts/sonno_animation.gd" id="1_7p6e0"]
-[ext_resource type="Texture2D" uid="uid://ceyss03wxngmc" path="res://Assets/Images/MinigameSfondi/sonno.png" id="2_hd3mq"]
+[ext_resource type="Texture2D" uid="uid://ceyss03wxngmc" path="res://Assets/Images/Sfondi/sonno.png" id="2_hd3mq"]
 [ext_resource type="FontFile" uid="uid://bxaa57fjs80cn" path="res://Assets/Fonts/Stylish-Regular.ttf" id="3_jq7vi"]
 [ext_resource type="PackedScene" uid="uid://d3m5u4vcnx3lu" path="res://Scenes/fadeAnimation.tscn" id="4_hd3mq"]
 

@@ -1,48 +1,76 @@
-[gd_scene load_steps=12 format=3 uid="uid://crj206l8kqeq6"]
+[gd_scene load_steps=16 format=3 uid="uid://crj206l8kqeq6"]
 
 [ext_resource type="Texture2D" uid="uid://dy6a5rpgpya10" path="res://Assets/Images/IntroMenu/menu.png" id="1_nftxg"]
 [ext_resource type="Script" uid="uid://bkve615od1mnh" path="res://Scripts/caricamento.gd" id="1_wj6ci"]
-[ext_resource type="Texture2D" uid="uid://coer25vdsj68q" path="res://Assets/Images/Characters/NPC/Skeleton.png" id="3_wj6ci"]
+[ext_resource type="Texture2D" uid="uid://dwtfgjhrkbpv3" path="res://Assets/Images/Characters/Osammà/CorsaFrontale.png" id="4_fqy55"]
 [ext_resource type="FontFile" uid="uid://bxaa57fjs80cn" path="res://Assets/Fonts/Stylish-Regular.ttf" id="4_y7onu"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_y7onu"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_fqy55"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_y7onu"]
-atlas = ExtResource("3_wj6ci")
-region = Rect2(0, 224, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_fqy55"]
-atlas = ExtResource("3_wj6ci")
-region = Rect2(32, 224, 32, 32)
-
 [sub_resource type="AtlasTexture" id="AtlasTexture_yxs0y"]
-atlas = ExtResource("3_wj6ci")
-region = Rect2(64, 224, 32, 32)
+atlas = ExtResource("4_fqy55")
+region = Rect2(0, 0, 254, 240)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_g457h"]
-atlas = ExtResource("3_wj6ci")
-region = Rect2(96, 224, 32, 32)
+atlas = ExtResource("4_fqy55")
+region = Rect2(254, 0, 254, 240)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sv6p6"]
+atlas = ExtResource("4_fqy55")
+region = Rect2(508, 0, 254, 240)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qqrii"]
+atlas = ExtResource("4_fqy55")
+region = Rect2(762, 0, 254, 240)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_53cdu"]
+atlas = ExtResource("4_fqy55")
+region = Rect2(1016, 0, 254, 240)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hvwbq"]
+atlas = ExtResource("4_fqy55")
+region = Rect2(1270, 0, 254, 240)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4mxyt"]
+atlas = ExtResource("4_fqy55")
+region = Rect2(1524, 0, 254, 240)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_av3sr"]
+atlas = ExtResource("4_fqy55")
+region = Rect2(1778, 0, 254, 240)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_sv6p6"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_y7onu")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_fqy55")
-}, {
-"duration": 1.0,
 "texture": SubResource("AtlasTexture_yxs0y")
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_g457h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sv6p6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qqrii")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_53cdu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hvwbq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4mxyt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_av3sr")
 }],
 "loop": true,
 "name": &"default",
-"speed": 5.0
+"speed": 15.0
 }]
 
 [node name="caricamento" type="CanvasLayer"]
@@ -58,9 +86,9 @@ stretch_mode = 6
 
 [node name="ProgressBar" type="ProgressBar" parent="."]
 offset_left = 1035.0
-offset_top = 495.0
+offset_top = 480.0
 offset_right = 1159.0
-offset_bottom = 537.0
+offset_bottom = 522.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("4_y7onu")
 theme_override_font_sizes/font_size = 30
@@ -68,10 +96,12 @@ theme_override_styles/background = SubResource("StyleBoxEmpty_y7onu")
 theme_override_styles/fill = SubResource("StyleBoxEmpty_fqy55")
 
 [node name="AnimatedOsamma" type="AnimatedSprite2D" parent="."]
-position = Vector2(1088, 594)
-scale = Vector2(5.35938, 5.35938)
+position = Vector2(1088, 580)
+scale = Vector2(0.5, 0.5)
 sprite_frames = SubResource("SpriteFrames_sv6p6")
 autoplay = "default"
+frame = 7
+frame_progress = 0.275571
 
 [node name="Curiosità" type="Label" parent="."]
 anchors_preset = 8

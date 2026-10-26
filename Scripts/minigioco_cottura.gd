@@ -184,6 +184,7 @@ func anima_volo(nodo: Area2D, destinazione: Vector2) -> void:
 	nodo.get_node("CollisionShape2D").disabled = true
 	var durata_totale = 0.4
 	var meta_durata = durata_totale / 2.0
+	#Calcoliamo il punto più alto della parabola
 	var punto_piu_alto = min(nodo.global_position.y, destinazione.y) - 150.0
 	var tween_base = create_tween()
 	tween_base.set_parallel(true)

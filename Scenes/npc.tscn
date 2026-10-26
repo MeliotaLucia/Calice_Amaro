@@ -22,7 +22,7 @@ animations = [{
 size = Vector2(40, 6)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_acqhf"]
-size = Vector2(23, 19)
+size = Vector2(54, 60)
 
 [node name="NPC" type="CharacterBody2D"]
 z_as_relative = false
@@ -41,7 +41,6 @@ shape = SubResource("RectangleShape2D_xxsvc")
 position = Vector2(6.5, -15.5)
 
 [node name="ChatBox" type="CollisionShape2D" parent="ChatBoxPadre"]
-position = Vector2(-5.5, -10)
-scale = Vector2(3, 3)
+position = Vector2(-5.5, -11.5)
 shape = SubResource("RectangleShape2D_acqhf")
 debug_color = Color(0, 0.595942, 0.722788, 0.42)

@@ -5,6 +5,10 @@
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nqk1f"]
 bg_color = Color(0.529412, 0.0392157, 0.0196078, 1)
 border_color = Color(0.529412, 0.0392157, 0.0196078, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
 expand_margin_left = 5.0
 expand_margin_top = 30.0
 expand_margin_right = 5.0

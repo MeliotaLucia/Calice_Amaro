@@ -26,9 +26,10 @@ enum Settimana {
 var timestamp_ultimo_salvataggio: int = 0
 var slot_corrente: int = 1
 var interfaccia_bloccata: bool = false
+var deve_fare_tutorial: bool = false
 
 #Informazioni sul gameplay
-var giorno_corrente: Giorno = Giorno.LUNEDI
+var giorno_corrente: Giorno = Giorno.VENERDI
 var settimana_corrente: Settimana = Settimana.PRIMA
 var prezzo_sidro: float = 3.0
 var clienti_giornalieri: int = 10
@@ -44,9 +45,9 @@ var scelta_speziaia: String = ""
 var monete: float = 30.0
 var incassi_settimana: float = 0.0
 var spese_settimana: float = 0.0
-var ha_mele: bool = false
+var ha_mele: bool = true
 var ha_zucchero: bool = false 
-var ha_spezie: bool = false
+var ha_spezie: bool = true
 var vendita_completata_oggi: bool = false
 var npc3_bannato_settimana: bool = false
 var npc4_bannato_settimana: bool = false
@@ -65,6 +66,7 @@ var resilienza: int = 100:
 		resilienza = clampi(nuovo_valore, RESILIENZA_MIN, RESILIENZA_MAX)
 		if resilienza <= 0:
 			in_crisi_emotiva = true
+const SCENA_CRISI = preload("res://Scenes/gameOver.tscn")
 
 # Gestione dei controller e tastiera
 signal input_cambiato(nuovo_tipo: TipoInput)
@@ -228,6 +230,11 @@ func ottieni_valutazione_resilienza() -> String:
 	else:
 		return "CRITICA"
 
+func avvia_crisi_emotiva() -> void:
+	get_tree().paused = true
+	var crisi_istanza = SCENA_CRISI.instantiate()
+	get_tree().root.add_child(crisi_istanza)
+
 
 # FUNZIONI SULLA GESTIONE ECONOMICA
 func puo_pagare(costo: float) -> bool:
@@ -263,6 +270,7 @@ func avvia_bancarotta() -> void:
 	get_tree().paused = true
 	var bancarotta_istanza = SCENA_BANCAROTTA.instantiate()
 	get_tree().root.add_child(bancarotta_istanza)
+	
 
 
 # FUNZIONI PER IL SALVATAGGIO
@@ -295,7 +303,7 @@ func applica_dati_salvataggio(dati: Dictionary) -> void:
 	interfaccia_bloccata = false
 	giorno_corrente = dati.get("giorno_corrente", Giorno.LUNEDI)
 	settimana_corrente = dati.get("settimana_corrente", Settimana.PRIMA)
-	monete = dati.get("monete", 40.0)
+	monete = dati.get("monete", 30.0)
 	incassi_settimana = dati.get("incassi_settimana", 0.0)
 	spese_settimana = dati.get("spese_settimana", 0.0)
 	ha_mele = dati.get("ha_mele", false)
@@ -374,7 +382,7 @@ func ottieni_riassunto_salvataggio(slot: int) -> String:
 func reset_totale_nuova_partita() -> void:
 	giorno_corrente = Giorno.LUNEDI
 	settimana_corrente = Settimana.PRIMA
-	monete = 40.0
+	monete = 30.0
 	resilienza = 100
 	reset_ingredienti_settimana()
 	reset_bonus_vendita()

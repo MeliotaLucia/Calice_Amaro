@@ -431,7 +431,6 @@ texture_filter = 1
 position = Vector2(-3, -115)
 sprite_frames = SubResource("SpriteFrames_5gw4f")
 animation = &"idle_down"
-frame_progress = 0.737516
 
 [node name="Profondita" type="CollisionShape2D" parent="."]
 position = Vector2(3, -14)

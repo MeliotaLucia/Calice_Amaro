@@ -2,6 +2,7 @@ extends Node2D
 
 @export var scena_citta: PackedScene = preload("res://Scenes/citta.tscn")
 @export var dentro_casa: PackedScene = preload("res://Scenes/dentro_casa.tscn")
+@export var scena_tutorial: PackedScene = preload("res://Scenes/tutorial.tscn")
 @onready var mappa_attuale_container: Node2D = $MappaAttuale
 @onready var player: CharacterBody2D = $"Osammà"
 @onready var pannello_menu: PanelContainer = $InterfacciaUI/PulsanteMenu
@@ -11,6 +12,10 @@ func _ready() -> void:
 	StatoGioco.nodo_main_game = self
 	StatoGioco.carica_mappa(dentro_casa, Vector2(511.0, 127.0))
 	pannello_menu.visible = false
+	if StatoGioco.deve_fare_tutorial:
+		var tutorial_istanza = scena_tutorial.instantiate()
+		add_child(tutorial_istanza)
+		StatoGioco.deve_fare_tutorial = false
 
 func aggiorna_limiti_per_mappa_corrente() -> void:
 	var tilemap: TileMapLayer = trova_tilemap(mappa_attuale_container)

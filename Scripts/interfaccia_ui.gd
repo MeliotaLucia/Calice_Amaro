@@ -6,8 +6,13 @@ extends CanvasLayer
 @onready var popup_conferma_ritorno: ConfirmationDialog = $PulsanteMenu/PopupRitorno
 @onready var pulsante_riprendi: Button = $PulsanteMenu/VBoxContainer/Riprendi
 @onready var menu_bottoni: VBoxContainer = $PulsanteMenu/VBoxContainer
+@onready var pannello_riepilogo: PanelContainer = $PannelloRiepilogo
+@onready var imgriepilogo: TextureRect = $PannelloRiepilogo/riepilogoComandi
+@onready var ritornaIndietro: Button = $PannelloRiepilogo/ritornaIndietro
 
 func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("menu_pausa") and pannello_riepilogo.visible:
+		return
 	if event.is_action_pressed("menu_pausa") and !TaccuinoGui.taccuino_aperto:
 		_on_menu_pressed()
 		get_viewport().set_input_as_handled()
@@ -20,6 +25,12 @@ func _input(event: InputEvent) -> void:
 		else:
 			_on_riprendi_pressed()
 		get_viewport().set_input_as_handled()
+	elif event.is_action_pressed("ui_cancel") and not pannello_menu.visible:
+		if pannello_riepilogo.visible:
+			pannello_riepilogo.hide()
+			if ritornaIndietro.visible:
+				ritornaIndietro.visible = false
+			_on_menu_pressed()
 
 func _on_menu_pressed() -> void:
 	pannello_menu.visible = not pannello_menu.visible
@@ -47,6 +58,7 @@ func _on_menu_pressed() -> void:
 func _on_riprendi_pressed() -> void:
 	pannello_menu.visible = false
 	get_tree().paused = false
+	
 
 func _on_esci_pressed() -> void:
 	var avviso = _ottieni_avviso_salvataggio()
@@ -85,3 +97,24 @@ func _ottieni_avviso_salvataggio() -> String:
 		return "Ultimo salvataggio: 1 minuto."
 	else:
 		return "Ultimo salvataggio: %d minuti." % minuti_trascorsi
+
+func _on_tasti_pressed() -> void:
+	match StatoGioco.input_corrente:
+		StatoGioco.TipoInput.PC:
+			imgriepilogo.texture = load("res://Assets/Images/Sfondi/RiepilogoComandi/tastiera.png")
+		StatoGioco.TipoInput.XBOX:
+			imgriepilogo.texture = load("res://Assets/Images/Sfondi/RiepilogoComandi/xbox.png")
+		StatoGioco.TipoInput.PLAYSTATION:
+			imgriepilogo.texture = load("res://Assets/Images/Sfondi/RiepilogoComandi/playstation.png")
+		StatoGioco.TipoInput.NINTENDO:
+			imgriepilogo.texture = load("res://Assets/Images/Sfondi/RiepilogoComandi/ninntendo.png")
+	imgriepilogo.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	pannello_riepilogo.visible = true
+	pannello_menu.visible = false
+	if StatoGioco.input_corrente == StatoGioco.TipoInput.PC:
+		ritornaIndietro.visible = true
+
+func _on_ritorna_indietro_pressed() -> void:
+	pannello_riepilogo.visible = false
+	ritornaIndietro.visible = false
+	pannello_menu.visible = true

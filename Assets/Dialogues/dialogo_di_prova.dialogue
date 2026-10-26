@@ -13,7 +13,7 @@ if StatoGioco.personaggi_ascoltati_oggi.has("Omar") == false
 	~ loop_spiegazione_omar
 	match StatoGioco.ottieni_momento_attuale()
 		when "LUNEDI_1":
-			Omar: Oggi è lunedì DELLA PRIMA SETTIMANA.
+			Omar: Mhh... sei una faccia nuova, non ti avevo mai visto da queste parti. Beh, spero che ti piacerà questa città. È piccola, si, ma è tranquilla. Forse un po' tradizionalista e forse non ti troverai bene subito, ma vedrai che in un men che non si dica, ti abituerai pure tu! 
 		when "MARTEDI_1":
 			Omar: Oggi è martedì della prima settimana.
 		when "MERCOLEDI_1":
@@ -40,13 +40,13 @@ if StatoGioco.personaggi_ascoltati_oggi.has("Omar") == false
 			Omar: Oggi è SABATO_2 della seconda settimana.
 		when "DOMENICA_2":
 			Omar: Oggi è DOMENICA_2 della seconda settimana.
-	Omar: Hai capito cosa dobbiamo fare?
+	Omar: Hai sentito quello che ho detto?
 	- Sì, ho capito tutto.
-		Omar: Ottimo. Allora ci aggiorniamo domani!
+		Omar: Ottimo. Allora ci vediamo in giro!
 		set StatoGioco.personaggi_ascoltati_oggi.append("Omar")
 		=> END
 	- Puoi ripetere?
-		Omar: Va bene, ti rilancio la spiegazione... ascolta bene stavolta!
+		Omar: Va bene, va bene, allora te lo ripeto... ascolta bene stavolta!
 		#Dice al codice di saltare indietro all'etichetta sopra
 		=> loop_spiegazione_omar
 else

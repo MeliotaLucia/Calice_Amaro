@@ -129,6 +129,7 @@ mouse_filter = 2
 
 [node name="PopupEsci" type="ConfirmationDialog" parent="InterfacciaUI/PulsanteMenu"]
 title = ""
+position = Vector2i(0, 36)
 size = Vector2i(231, 114)
 ok_button_text = " Si "
 dialog_text = "Sei sicuro di voler 
@@ -145,9 +146,42 @@ al menù principale?"
 dialog_hide_on_ok = false
 cancel_button_text = " No "
 
+[node name="PannelloRiepilogo" type="PanelContainer" parent="InterfacciaUI"]
+process_mode = 3
+visible = false
+custom_minimum_size = Vector2(505, 355)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -126.0
+offset_top = -166.5
+offset_right = 126.0
+offset_bottom = 166.5
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("5_mgc0q")
+
+[node name="riepilogoComandi" type="TextureRect" parent="InterfacciaUI/PannelloRiepilogo"]
+custom_minimum_size = Vector2(500, 350)
+layout_mode = 2
+stretch_mode = 2
+
+[node name="ritornaIndietro" type="Button" parent="InterfacciaUI/PannelloRiepilogo"]
+visible = false
+custom_minimum_size = Vector2(20, 10)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+theme_override_font_sizes/font_size = 28
+text = " X "
+
 [connection signal="pressed" from="InterfacciaUI/Menu" to="InterfacciaUI" method="_on_menu_pressed"]
 [connection signal="pressed" from="InterfacciaUI/PulsanteMenu/VBoxContainer/Riprendi" to="InterfacciaUI" method="_on_riprendi_pressed"]
+[connection signal="pressed" from="InterfacciaUI/PulsanteMenu/VBoxContainer/Tasti" to="InterfacciaUI" method="_on_tasti_pressed"]
 [connection signal="pressed" from="InterfacciaUI/PulsanteMenu/VBoxContainer/Ritorna al Menu" to="InterfacciaUI" method="_on_ritorna_al_menu_pressed"]
 [connection signal="pressed" from="InterfacciaUI/PulsanteMenu/VBoxContainer/Esci dal gioco" to="InterfacciaUI" method="_on_esci_pressed"]
 [connection signal="confirmed" from="InterfacciaUI/PulsanteMenu/PopupEsci" to="InterfacciaUI" method="_on_popup_esci_confirmed"]
 [connection signal="confirmed" from="InterfacciaUI/PulsanteMenu/PopupRitorno" to="InterfacciaUI" method="_on_popup_ritorno_confirmed"]
+[connection signal="pressed" from="InterfacciaUI/PannelloRiepilogo/ritornaIndietro" to="InterfacciaUI" method="_on_ritorna_indietro_pressed"]

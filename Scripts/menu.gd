@@ -116,8 +116,10 @@ func avvia_gioco_nello_slot(slot_selezionato: int) -> void:
 	if stiamo_creando_nuova_partita:
 		StatoGioco.reset_totale_nuova_partita()
 		StatoGioco.salva_partita(slot_selezionato)
+		StatoGioco.deve_fare_tutorial = true
 	else:
 		StatoGioco.carica_partita(slot_selezionato)
+		StatoGioco.deve_fare_tutorial = false
 	StatoGioco.vai_a_scena_con_caricamento("res://Scenes/main_game.tscn")
 
 func _on_reset_pressed() -> void:

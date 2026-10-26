@@ -433,7 +433,7 @@ sprite_frames = SubResource("SpriteFrames_5gw4f")
 animation = &"idle_down"
 
 [node name="Profondita" type="CollisionShape2D" parent="."]
-position = Vector2(3, -14)
+position = Vector2(0, -13)
 shape = SubResource("RectangleShape2D_s5n1c")
 
 [node name="ChatBox" type="Area2D" parent="."]

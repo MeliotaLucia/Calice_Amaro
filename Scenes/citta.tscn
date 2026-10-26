@@ -377,7 +377,7 @@ position = Vector2(73.6492, 202.025)
 scale = Vector2(1.25, 1.25)
 script = ExtResource("10_7v2wh")
 scena_destinazione = "uid://bw7ha1btr8oef"
-posizione_arrivo = Vector2(45, 270)
+posizione_arrivo = Vector2(45, 200)
 giorni_apertura = Array[String](["LUNEDI_1", "GIOVEDI_1", "LUNEDI_2", "LUNEDI_3", "LUNEDI_4", "GIOVEDI_2", "GIOVEDI_3", "GIOVEDI_4"])
 messaggio_chiuso = "Il cartello recita: 'Ortofrutta chiuso. Aperto Lunedì e Giovedì!'"
 

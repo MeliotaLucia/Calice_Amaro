@@ -58,6 +58,7 @@ func _on_menu_pressed() -> void:
 func _on_riprendi_pressed() -> void:
 	pannello_menu.visible = false
 	get_tree().paused = false
+	get_viewport().gui_release_focus()
 	
 
 func _on_esci_pressed() -> void:

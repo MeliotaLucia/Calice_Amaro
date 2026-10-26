@@ -29,7 +29,7 @@ var interfaccia_bloccata: bool = false
 var deve_fare_tutorial: bool = false
 
 #Informazioni sul gameplay
-var giorno_corrente: Giorno = Giorno.VENERDI
+var giorno_corrente: Giorno = Giorno.LUNEDI
 var settimana_corrente: Settimana = Settimana.PRIMA
 var prezzo_sidro: float = 3.0
 var clienti_giornalieri: int = 10
@@ -45,9 +45,9 @@ var scelta_speziaia: String = ""
 var monete: float = 30.0
 var incassi_settimana: float = 0.0
 var spese_settimana: float = 0.0
-var ha_mele: bool = true
+var ha_mele: bool = false
 var ha_zucchero: bool = false 
-var ha_spezie: bool = true
+var ha_spezie: bool = false
 var vendita_completata_oggi: bool = false
 var npc3_bannato_settimana: bool = false
 var npc4_bannato_settimana: bool = false

@@ -1,0 +1,41 @@
+[gd_scene load_steps=4 format=3 uid="uid://b3bfvl8w680k0"]
+
+[ext_resource type="Texture2D" uid="uid://bta4idneqpvk5" path="res://Assets/Images/Decorations/Mappa/indicatore.png" id="1_ka2pi"]
+[ext_resource type="Script" uid="uid://ddrtm3nb464ig" path="res://Scripts/tutorial.gd" id="1_omtrn"]
+[ext_resource type="Theme" uid="uid://bm45p4vmb15sl" path="res://Assets/Themes/themeUniversal.tres" id="2_feyax"]
+
+[node name="TutorialUI" type="CanvasLayer"]
+process_mode = 3
+script = ExtResource("1_omtrn")
+
+[node name="MargineFumetto" type="MarginContainer" parent="."]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -40.0
+offset_bottom = 40.0
+grow_horizontal = 0
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 30
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 30
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MargineFumetto"]
+layout_mode = 2
+theme_override_constants/separation = 5
+
+[node name="Osamma" type="TextureRect" parent="MargineFumetto/HBoxContainer"]
+layout_mode = 2
+texture = ExtResource("1_ka2pi")
+stretch_mode = 2
+
+[node name="SfondoFumetto" type="PanelContainer" parent="MargineFumetto/HBoxContainer"]
+layout_mode = 2
+theme = ExtResource("2_feyax")
+
+[node name="TestoTutorial" type="RichTextLabel" parent="MargineFumetto/HBoxContainer/SfondoFumetto"]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+theme_override_colors/default_color = Color(0.529412, 0.0392157, 0.0196078, 1)
+bbcode_enabled = true
+fit_content = true

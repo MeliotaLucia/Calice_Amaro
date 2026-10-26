@@ -253,7 +253,8 @@ risorsa_dialogo = ExtResource("10_5lgp2")
 titolo_dialogo = "inizio_pecora"
 
 [node name="npcScheletro" parent="." instance=ExtResource("8_ep7v4")]
-position = Vector2(122, 298)
+position = Vector2(-8307, 3885)
+scale = Vector2(5, 5)
 nome_personaggio = "Omar"
 animazioni_personalizzate = SubResource("SpriteFrames_lmigh")
 risorsa_dialogo = ExtResource("10_5lgp2")

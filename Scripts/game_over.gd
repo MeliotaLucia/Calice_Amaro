@@ -35,7 +35,8 @@ func avvia_sequenza() -> void:
 func _on_btn_menu_pressed() -> void:
 	get_tree().paused = false
 	StatoGioco.in_crisi_emotiva = false
-	StatoGioco.resilienza = 100
+	#StatoGioco.resilienza = 100
+	StatoGioco.interfaccia_bloccata = false
 	StatoGioco.personaggi_ascoltati_oggi.clear()
 	StatoGioco.vai_a_scena_con_caricamento("res://Scenes/menu.tscn")
 	queue_free()

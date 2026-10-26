@@ -47,6 +47,11 @@ func genera_fila_clienti() -> void:
 	fila_clienti.shuffle()
 
 func avvia_animazione_intro() -> void:
+	pannello_transizione.show()
+	pannello_transizione.modulate.a = 1.0
+	label_titolo.modulate.a = 1.0
+	label_titolo.scale = Vector2(1, 1)
+	
 	var tween = create_tween().set_parallel(true)
 	tween.tween_property(label_titolo, "scale", Vector2(2.5, 2.5), 1.5).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	tween.tween_property(label_titolo, "modulate:a", 0.0, 1.5)
@@ -88,6 +93,13 @@ func anima_ingresso_cliente(id_cliente: int) -> void:
 	)
 
 func fa_andare_via_cliente(cliente_corrente: Node2D) -> void:
+	if StatoGioco.in_crisi_emotiva:
+		StatoGioco.reset_bonus_vendita()
+		StatoGioco.interfaccia_bloccata = false
+		StatoGioco.vendita_completata_oggi = false
+		StatoGioco.avvia_crisi_emotiva()
+		return
+	
 	if cliente_corrente.has_method("walk"):
 		cliente_corrente.cammina(true)
 		
@@ -125,3 +137,4 @@ func concludi_giornata_lavorativa() -> void:
 	StatoGioco.vendita_completata_oggi = true
 	var posizione_ritorno = Vector2(-4, -2872)
 	StatoGioco.risveglia_giocatore_e_torna_in_citta(scena_citta, posizione_ritorno)
+	

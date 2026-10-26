@@ -1,4 +1,4 @@
-[gd_scene load_steps=27 format=3 uid="uid://dubba06nwoofe"]
+[gd_scene load_steps=29 format=3 uid="uid://dubba06nwoofe"]
 
 [ext_resource type="Script" uid="uid://ddhxra31xbv72" path="res://Scripts/minigioco_cottura.gd" id="1_aj7kw"]
 [ext_resource type="FontFile" uid="uid://bxaa57fjs80cn" path="res://Assets/Fonts/Stylish-Regular.ttf" id="1_pxo6c"]
@@ -16,6 +16,7 @@
 [ext_resource type="Texture2D" uid="uid://cpi5126kq1hj5" path="res://Assets/Images/Decorations/IconTaccuino/zucchero.png" id="13_78wj3"]
 [ext_resource type="Texture2D" uid="uid://b8csh8wymkaja" path="res://Assets/Images/Decorations/IconTaccuino/frecciaAvanti.png" id="15_ho5ik"]
 [ext_resource type="PackedScene" uid="uid://bsqacylqww52x" path="res://Scenes/cursoreVirtuale.tscn" id="16_f2y3d"]
+[ext_resource type="Theme" uid="uid://bm45p4vmb15sl" path="res://Assets/Themes/themeUniversal.tres" id="17_78wj3"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_aaro3"]
 size = Vector2(200.75, 122.25)
@@ -46,6 +47,8 @@ size = Vector2(155.5, 97)
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_wcjgl"]
 radius = 67.0
 height = 136.0
+
+[sub_resource type="VideoStreamTheora" id="VideoStreamTheora_wmlwo"]
 
 [node name="MinigiocoCottura" type="Node2D"]
 script = ExtResource("1_aj7kw")
@@ -346,4 +349,71 @@ anchor_mode = 0
 z_index = 200
 position = Vector2(630, 315)
 
+[node name="TutorialLayer" type="CanvasLayer" parent="."]
+
+[node name="SfondoScurito" type="ColorRect" parent="TutorialLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.588235)
+
+[node name="TutorialPanel" type="PanelContainer" parent="TutorialLayer"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("17_78wj3")
+
+[node name="MarginContainer" type="MarginContainer" parent="TutorialLayer/TutorialPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="VBoxContainer" type="VBoxContainer" parent="TutorialLayer/TutorialPanel/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="TitoloTutorial" type="Label" parent="TutorialLayer/TutorialPanel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.529412, 0.0392157, 0.0196078, 1)
+theme_override_font_sizes/font_size = 42
+text = "Fase 2: Frullamento e Cottura"
+horizontal_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="TutorialLayer/TutorialPanel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="VideoTutorial" type="VideoStreamPlayer" parent="TutorialLayer/TutorialPanel/MarginContainer/VBoxContainer/HBoxContainer"]
+custom_minimum_size = Vector2(250, 150)
+layout_mode = 2
+stream = SubResource("VideoStreamTheora_wmlwo")
+autoplay = true
+loop = true
+
+[node name="TestoTutorial" type="Label" parent="TutorialLayer/TutorialPanel/MarginContainer/VBoxContainer/HBoxContainer"]
+custom_minimum_size = Vector2(225, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Clicca gli elementi con il tasto A e segui le istruzioni a schermo"
+autowrap_mode = 2
+
+[node name="Inizia" type="Button" parent="TutorialLayer/TutorialPanel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 8
+theme_override_font_sizes/font_size = 18
+text = " Inizia "
+
 [connection signal="pressed" from="UI/FrecciaAvanti" to="." method="_on_freccia_avanti_pressed"]
+[connection signal="pressed" from="TutorialLayer/TutorialPanel/MarginContainer/VBoxContainer/Inizia" to="." method="_on_inizia_pressed"]

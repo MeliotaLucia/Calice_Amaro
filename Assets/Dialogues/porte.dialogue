@@ -2,10 +2,10 @@
 Porta: {{StatoGioco.messaggio_porta_chiusa}}
 if StatoGioco.ottieni_momento_attuale().begins_with("LUNEDI"):
 	if not StatoGioco.personaggi_ascoltati_oggi.has("Fruttaia"):
-		Tu: Ah giusto! Oggi è lunedì: dovrei andare da Viola la fruttivendola!
+		Tu: Ah giusto! Oggi è lunedì: dovrei andare dall'ortofrutta di Viola!
 elif StatoGioco.ottieni_momento_attuale().begins_with("MARTEDI"):
 	if not StatoGioco.personaggi_ascoltati_oggi.has("Zuccheraio"):
-		Tu: Ah giusto! Oggi è martedì: dovrei andare da Mario lo zuccheraio!
+		Tu: Ah giusto! Oggi è martedì: dovrei andare dallo zuccherificio di Mario!
 elif StatoGioco.ottieni_momento_attuale().begins_with("MERCOLEDI"):
 	if not StatoGioco.personaggi_ascoltati_oggi.has("Speziaia"):
 		Tu: Ah giusto! Oggi è mercoledì: dovrei andare dalla bottega delle spezie di Gaia!

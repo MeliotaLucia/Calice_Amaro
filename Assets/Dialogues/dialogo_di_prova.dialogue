@@ -15,31 +15,59 @@ if StatoGioco.personaggi_ascoltati_oggi.has("Omar") == false
 		when "LUNEDI_1":
 			Omar: Mhh... sei una faccia nuova, non ti avevo mai visto da queste parti. Beh, spero che ti piacerà questa città. È piccola, si, ma è tranquilla. Forse un po' tradizionalista e forse non ti troverai bene subito, ma vedrai che in un men che non si dica, ti abituerai pure tu! 
 		when "MARTEDI_1":
-			Omar: Oggi è martedì della prima settimana.
+			Omar: Buongiorno Osammà! Oggi è martedì della prima settimana del mese! Che bella giornata!
 		when "MERCOLEDI_1":
-			Omar: Oggi è MERCOLEDI_1 DELLA PRIMA SETTIMANA.
+			Omar: Buongiorno Osammà! Oggi è mercoledì della prima settimana del mese! Che bella giornata!
 		when "GIOVEDI_1":
-			Omar: Oggi è GIOVEDI_1 della prima settimana.
+			Omar: Buongiorno Osammà! Oggi è giovedì della prima settimana del mese! Che bella giornata!
 		when "VENERDI_1":
-			Omar: Oggi è VENERDI_1 DELLA PRIMA SETTIMANA.
+			Omar: Buongiorno Osammà! Oggi è venerdì della prima settimana del mese! Che bella giornata!
 		when "SABATO_1":
-			Omar: Oggi è SABATO_1 della prima settimana.
+			Omar: Buongiorno Osammà! Oggi è sabato della prima settimana del mese! Che bella giornata!
 		when "DOMENICA_1":
-			Omar: Oggi è DOMENICA_1 DELLA PRIMA SETTIMANA.
+			Omar: Buongiorno Osammà! Oggi è domenica della prima settimana del mese! Che bella giornata!
 		when "LUNEDI_2":
-			Omar: Oggi è LUNEDI_2 DELLA SECONDA SETTIMANA.
+			Omar: Buongiorno Osammà! Finalmente ricomincia una nuova settimana, eh! Che bella giornata!
 		when "MARTEDI_2":
-			Omar: Oggi è MARTEDI_2 della seconda settimana.
+			Omar: Buongiorno Osammà! Oggi è martedì della seconda settimana del mese! Che bella giornata!
 		when "MERCOLEDI_2":
-			Omar: Oggi è MERCOLEDI_2 DELLA SECONDA SETTIMANA.
+			Omar: Buongiorno Osammà! Oggi è mercoledì della seconda settimana del mese! Che bella giornata!
 		when "GIOVEDI_2":
-			Omar: Oggi è GIOVEDI_2 della seconda settimana.
+			Omar: Buongiorno Osammà! Oggi è giovedì della seconda settimana del mese! Che bella giornata!
 		when "VENERDI_2":
-			Omar: Oggi è VENERDI_2 DELLA SECONDA SETTIMANA.
+			Omar: Buongiorno Osammà! Oggi è venerdì della seconda settimana del mese! Che bella giornata!
 		when "SABATO_2":
-			Omar: Oggi è SABATO_2 della seconda settimana.
+			Omar: Buongiorno Osammà! Oggi è sabato della seconda settimana del mese! Che bella giornata!
 		when "DOMENICA_2":
-			Omar: Oggi è DOMENICA_2 della seconda settimana.
+			Omar: Buongiorno Osammà! Oggi è domenica della seconda settimana del mese! Che bella giornata!
+		when "LUNEDI_3":
+			Omar: Buongiorno Osammà! Finalmente ricomincia una nuova settimana, eh! Che bella giornata!
+		when "MARTEDI_3":
+			Omar: Buongiorno Osammà! Oggi è martedì della terza settimana del mese! Che bella giornata!
+		when "MERCOLEDI_3":
+			Omar: Buongiorno Osammà! Oggi è mercoledì della terza settimana del mese! Che bella giornata!
+		when "GIOVEDI_3":
+			Omar: Buongiorno Osammà! Oggi è giovedì della terza settimana del mese! Che bella giornata!
+		when "VENERDI_3":
+			Omar: Buongiorno Osammà! Oggi è venerdì della terza settimana del mese! Che bella giornata!
+		when "SABATO_3":
+			Omar: Buongiorno Osammà! Oggi è sabato della terza settimana del mese! Che bella giornata!
+		when "DOMENICA_3":
+			Omar: Buongiorno Osammà! Oggi è domenica della terza settimana del mese! Che bella giornata!
+		when "LUNEDI_4":
+			Omar: Buongiorno Osammà! Finalmente ricomincia una nuova settimana, eh! Che bella giornata!
+		when "MARTEDI_4":
+			Omar: Buongiorno Osammà! Oggi è martedì della quarta settimana del mese! Che bella giornata!
+		when "MERCOLEDI_4":
+			Omar: Buongiorno Osammà! Oggi è mercoledì della quarta settimana del mese! Che bella giornata!
+		when "GIOVEDI_4":
+			Omar: Buongiorno Osammà! Oggi è giovedì della quarta settimana del mese! Che bella giornata!
+		when "VENERDI_4":
+			Omar: Buongiorno Osammà! Oggi è venerdì della quarta settimana del mese! Che bella giornata!
+		when "SABATO_4":
+			Omar: Buongiorno Osammà! Oggi è sabato della quarta settimana del mese! Che bella giornata!
+		when "DOMENICA_4":
+			Omar: Arrivederci amico mio, spero di essere stato di compagnia tutti questi giorni!
 	Omar: Hai sentito quello che ho detto?
 	- Sì, ho capito tutto.
 		Omar: Ottimo. Allora ci vediamo in giro!

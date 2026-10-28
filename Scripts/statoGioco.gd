@@ -36,10 +36,13 @@ var clienti_giornalieri: int = 10
 var messaggio_porta_chiusa: String = ""
 var in_crisi_emotiva: bool = false
 var personaggi_ascoltati_oggi: Array = []
-# Tracciamento scelte del primo incontro
+# Tracciamento scelte del primo incontro e ultimo incontro
 var scelta_fruttaia: String = ""
 var scelta_zuccheraio: String = ""
 var scelta_speziaia: String = ""
+var trueGoodEndingViola: bool = true
+var trueGoodEndingGaia: bool = true
+var trueGoodEndingMario: bool = true
 
 # Informazioni sull'economia e sulle vendite
 var monete: float = 30.0
@@ -67,6 +70,7 @@ var resilienza: int = 100:
 		if resilienza <= 0:
 			in_crisi_emotiva = true
 const SCENA_CRISI = preload("res://Scenes/gameOver.tscn")
+const SCENA_FINALE = preload("res://Scenes/finale.tscn")
 
 # Gestione dei controller e tastiera
 signal input_cambiato(nuovo_tipo: TipoInput)
@@ -102,12 +106,15 @@ func ottieni_momento_attuale() -> String:
 		Giorno.VENERDI: stringa_giorno = "VENERDI"
 		Giorno.SABATO: stringa_giorno = "SABATO"
 		Giorno.DOMENICA: stringa_giorno = "DOMENICA"
-	if settimana_corrente == Settimana.PRIMA:
-		return stringa_giorno + "_1"
-	elif settimana_corrente == Settimana.SECONDA:
-		return stringa_giorno + "_2"
-	else:
-		return stringa_giorno + "_N"
+		
+	var numero_sett = 1
+	match settimana_corrente:
+		Settimana.PRIMA: numero_sett = 1
+		Settimana.SECONDA: numero_sett = 2
+		Settimana.TERZA: numero_sett = 3
+		Settimana.QUARTA: numero_sett = 4
+		
+	return stringa_giorno + "_" + str(numero_sett)
 
 func avanza_giorno() -> void:
 	npc5_apparso_oggi = false
@@ -235,6 +242,11 @@ func avvia_crisi_emotiva() -> void:
 	var crisi_istanza = SCENA_CRISI.instantiate()
 	get_tree().root.add_child(crisi_istanza)
 
+func avvia_finale_buono() -> void:
+	get_tree().paused = true
+	var finale_istanza = SCENA_FINALE.instantiate()
+	get_tree().root.add_child(finale_istanza)
+
 
 # FUNZIONI SULLA GESTIONE ECONOMICA
 func puo_pagare(costo: float) -> bool:
@@ -291,6 +303,9 @@ func ottieni_dizionario_salvataggio() -> Dictionary:
 		"scelta_fruttaia": scelta_fruttaia,
 		"scelta_zuccheraio": scelta_zuccheraio,
 		"scelta_speziaia": scelta_speziaia,
+		"trueGoodEndingViola": trueGoodEndingViola,
+		"trueGoodEndingGaia": trueGoodEndingGaia,
+		"trueGoodEndingMario":trueGoodEndingMario,
 		"personaggi_ascoltati_oggi": personaggi_ascoltati_oggi,
 		"npc3_bannato_settimana": npc3_bannato_settimana,
 		"npc4_bannato_settimana": npc4_bannato_settimana,
@@ -316,6 +331,9 @@ func applica_dati_salvataggio(dati: Dictionary) -> void:
 	scelta_fruttaia = dati.get("scelta_fruttaia", "")
 	scelta_zuccheraio = dati.get("scelta_zuccheraio", "")
 	scelta_speziaia = dati.get("scelta_speziaia", "")
+	trueGoodEndingViola = dati.get("trueGoodEndingViola", true)
+	trueGoodEndingGaia = dati.get("trueGoodEndingGaia", true)
+	trueGoodEndingMario = dati.get("trueGoodEndingMario", true)
 	personaggi_ascoltati_oggi = dati.get("personaggi_ascoltati_oggi", [])
 	npc3_bannato_settimana = dati.get("npc3_bannato_settimana", false)
 	npc4_bannato_settimana = dati.get("npc4_bannato_settimana", false)
@@ -390,6 +408,9 @@ func reset_totale_nuova_partita() -> void:
 	scelta_fruttaia = ""
 	scelta_zuccheraio = ""
 	scelta_speziaia = ""
+	trueGoodEndingViola = true
+	trueGoodEndingGaia = true
+	trueGoodEndingMario = true
 	personaggi_ascoltati_oggi.clear()
 	npc3_bannato_settimana = false
 	npc4_bannato_settimana = false

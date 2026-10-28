@@ -80,8 +80,10 @@ func esegui_sonno() -> void:
 	StatoGioco.interfaccia_bloccata = true
 	$SonnoAnimation.start()
 	await $SonnoAnimation.meta_sonno_raggiunta
-	
 	if era_domenica:
+		if StatoGioco.settimana_corrente == StatoGioco.Settimana.QUARTA:
+			StatoGioco.avvia_finale_buono()
+			return
 		get_tree().paused = false
 		get_tree().change_scene_to_file("res://Scenes/RiepilogoSettimana.tscn")
 		return

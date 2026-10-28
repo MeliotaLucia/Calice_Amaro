@@ -1,4 +1,4 @@
-[gd_scene load_steps=47 format=4 uid="uid://b150yn4bnqned"]
+[gd_scene load_steps=37 format=4 uid="uid://b150yn4bnqned"]
 
 [ext_resource type="Texture2D" uid="uid://drle4vhcjhsoy" path="res://Assets/Images/Tiles/Citta/StradaEsterna2.jpg" id="1_7v2wh"]
 [ext_resource type="PackedScene" uid="uid://d3m5u4vcnx3lu" path="res://Scenes/fadeAnimation.tscn" id="2_arl07"]
@@ -9,10 +9,9 @@
 [ext_resource type="Texture2D" uid="uid://q80th0nwi8yy" path="res://Assets/Images/Tiles/Citta/FibreErba.png" id="4_lwa1k"]
 [ext_resource type="Texture2D" uid="uid://bx7cqxc376l53" path="res://Assets/Images/Tiles/Citta/FioreBlu.jpg" id="5_hedhl"]
 [ext_resource type="PackedScene" uid="uid://dojkoueujfgeo" path="res://Scenes/npc.tscn" id="8_ep7v4"]
-[ext_resource type="Texture2D" uid="uid://kggmyxtypnb2" path="res://Assets/Images/Characters/NPC/Sheep.png" id="9_jhj7x"]
+[ext_resource type="Texture2D" uid="uid://l8pl4qkdvwip" path="res://Assets/Images/Characters/NPC/Viola Frutta/ViolaFrutta.png" id="9_arl07"]
 [ext_resource type="Resource" uid="uid://ij6ujwgp66jk" path="res://Assets/Dialogues/dialogo_di_prova.dialogue" id="10_5lgp2"]
 [ext_resource type="Script" uid="uid://dlosubghnjsk8" path="res://Scripts/casa_interattiva.gd" id="10_7v2wh"]
-[ext_resource type="Texture2D" uid="uid://coer25vdsj68q" path="res://Assets/Images/Characters/NPC/Skeleton.png" id="10_p17ka"]
 [ext_resource type="Texture2D" uid="uid://ducw6x31xwg4q" path="res://Assets/Images/Decorations/ElementiCitta/bancarella.png" id="13_7v2wh"]
 [ext_resource type="Texture2D" uid="uid://c0b0k2clkokje" path="res://Assets/Images/Decorations/ElementiCitta/casa_gialla.png" id="13_hedhl"]
 
@@ -85,30 +84,41 @@ sources/2 = SubResource("TileSetAtlasSource_8ck0b")
 sources/3 = SubResource("TileSetAtlasSource_rq73k")
 sources/4 = SubResource("TileSetAtlasSource_5r8oh")
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_5lgp2"]
-atlas = ExtResource("9_jhj7x")
-region = Rect2(0, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_7v2wh"]
-atlas = ExtResource("9_jhj7x")
-region = Rect2(32, 0, 32, 32)
-
 [sub_resource type="AtlasTexture" id="AtlasTexture_lwa1k"]
-atlas = ExtResource("9_jhj7x")
-region = Rect2(0, 32, 32, 32)
+atlas = ExtResource("9_arl07")
+region = Rect2(0, 0, 254, 240)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hedhl"]
+atlas = ExtResource("9_arl07")
+region = Rect2(0, 0, 254, 240)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1rboj"]
+atlas = ExtResource("9_arl07")
+region = Rect2(0, 0, 254, 240)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_arl07"]
-atlas = ExtResource("9_jhj7x")
-region = Rect2(32, 32, 32, 32)
+atlas = ExtResource("9_arl07")
+region = Rect2(0, 0, 254, 240)
 
-[sub_resource type="SpriteFrames" id="SpriteFrames_jhj7x"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_1aa0t"]
+atlas = ExtResource("9_arl07")
+region = Rect2(0, 0, 254, 240)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2dlhm"]
+atlas = ExtResource("9_arl07")
+region = Rect2(0, 0, 254, 240)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_lmigh"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_5lgp2")
+"texture": SubResource("AtlasTexture_lwa1k")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_7v2wh")
+"texture": SubResource("AtlasTexture_hedhl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1rboj")
 }],
 "loop": true,
 "name": &"idle",
@@ -116,93 +126,13 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_lwa1k")
-}, {
-"duration": 1.0,
 "texture": SubResource("AtlasTexture_arl07")
-}],
-"loop": true,
-"name": &"talk",
-"speed": 5.0
-}]
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_hedhl"]
-atlas = ExtResource("10_p17ka")
-region = Rect2(0, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_1rboj"]
-atlas = ExtResource("10_p17ka")
-region = Rect2(32, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_1aa0t"]
-atlas = ExtResource("10_p17ka")
-region = Rect2(64, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_2dlhm"]
-atlas = ExtResource("10_p17ka")
-region = Rect2(96, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_8ck0b"]
-atlas = ExtResource("10_p17ka")
-region = Rect2(128, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_rq73k"]
-atlas = ExtResource("10_p17ka")
-region = Rect2(160, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_5r8oh"]
-atlas = ExtResource("10_p17ka")
-region = Rect2(0, 192, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_elako"]
-atlas = ExtResource("10_p17ka")
-region = Rect2(32, 192, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_gecr2"]
-atlas = ExtResource("10_p17ka")
-region = Rect2(64, 192, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_5m5q3"]
-atlas = ExtResource("10_p17ka")
-region = Rect2(96, 192, 32, 32)
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_lmigh"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_hedhl")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_1rboj")
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_1aa0t")
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_2dlhm")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_8ck0b")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_rq73k")
-}],
-"loop": true,
-"name": &"idle",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_5r8oh")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_elako")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_gecr2")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_5m5q3")
 }],
 "loop": true,
 "name": &"talk",
@@ -245,16 +175,9 @@ y_sort_enabled = true
 use_parent_material = true
 tile_set = SubResource("TileSet_rq73k")
 
-[node name="npcPecora" parent="." instance=ExtResource("8_ep7v4")]
-position = Vector2(416, 187)
-nome_personaggio = "Pecora"
-animazioni_personalizzate = SubResource("SpriteFrames_jhj7x")
-risorsa_dialogo = ExtResource("10_5lgp2")
-titolo_dialogo = "inizio_pecora"
-
-[node name="npcScheletro" parent="." instance=ExtResource("8_ep7v4")]
+[node name="npcTutorial" parent="." instance=ExtResource("8_ep7v4")]
 position = Vector2(-8307, 3885)
-scale = Vector2(5, 5)
+scale = Vector2(2, 2)
 nome_personaggio = "Omar"
 animazioni_personalizzate = SubResource("SpriteFrames_lmigh")
 risorsa_dialogo = ExtResource("10_5lgp2")
@@ -313,7 +236,7 @@ position = Vector2(21.05, 201.425)
 scale = Vector2(1.25, 1.25)
 script = ExtResource("10_7v2wh")
 scena_destinazione = "uid://bp5evxiv6r5p6"
-posizione_arrivo = Vector2(527, 492)
+posizione_arrivo = Vector2(127, 492)
 giorni_apertura = Array[String](["MARTEDI_1", "GIOVEDI_1", "MARTEDI_2", "MARTEDI_3", "MARTEDI_4", "GIOVEDI_2", "GIOVEDI_3", "GIOVEDI_4"])
 messaggio_chiuso = "La serranda è abbassata. Il cartello dice: 'Chiuso. Riapro Martedì e Giovedì'"
 

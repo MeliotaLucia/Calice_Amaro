@@ -314,9 +314,15 @@ func gestisci_indicatore() -> void:
 		if target.name.begins_with("Bancarella"):
 			altezza_indicatore = -500
 			centrezza_indicatore = -120
-		else:
+		elif target.name.begins_with("casa"):
 			altezza_indicatore = -260
 			centrezza_indicatore = -120
+		elif target.name.begins_with("letto"):
+			altezza_indicatore = -350
+			centrezza_indicatore = -150
+		else:
+			altezza_indicatore = -580
+			centrezza_indicatore = -150
 		# Il moltiplicatore 0.005 cambia la velocità, il 5.0 cambia l'altezza
 		var offset_y = altezza_indicatore + sin(Time.get_ticks_msec() * 0.005) * 5.0
 		indicatore_tasto.global_position = target.global_position + Vector2(centrezza_indicatore, offset_y)

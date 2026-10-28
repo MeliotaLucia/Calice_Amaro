@@ -1,28 +1,20 @@
-[gd_scene load_steps=7 format=3 uid="uid://dojkoueujfgeo"]
+[gd_scene load_steps=5 format=3 uid="uid://dojkoueujfgeo"]
 
 [ext_resource type="Script" uid="uid://ot1n43t6swf8" path="res://Scripts/npc.gd" id="1_xxsvc"]
-[ext_resource type="Texture2D" uid="uid://coer25vdsj68q" path="res://Assets/Images/Characters/NPC/Skeleton.png" id="2_xxsvc"]
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_xxsvc"]
-atlas = ExtResource("2_xxsvc")
-region = Rect2(0, 0, 32, 32)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_acqhf"]
 animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_xxsvc")
-}],
-"loop": true,
+"frames": [],
+"loop": false,
 "name": &"default",
 "speed": 5.0
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xxsvc"]
-size = Vector2(40, 6)
+size = Vector2(71, 22.5)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_acqhf"]
-size = Vector2(54, 60)
+size = Vector2(101.75, 238.75)
 
 [node name="NPC" type="CharacterBody2D"]
 z_as_relative = false
@@ -30,17 +22,17 @@ y_sort_enabled = true
 script = ExtResource("1_xxsvc")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
-position = Vector2(-1, -22)
-scale = Vector2(3, 3)
+position = Vector2(1, -115)
 sprite_frames = SubResource("SpriteFrames_acqhf")
 
 [node name="Profondita" type="CollisionShape2D" parent="."]
+position = Vector2(0.5, -6.75)
 shape = SubResource("RectangleShape2D_xxsvc")
 
 [node name="ChatBoxPadre" type="Area2D" parent="."]
-position = Vector2(6.5, -15.5)
+position = Vector2(-1, -109)
 
 [node name="ChatBox" type="CollisionShape2D" parent="ChatBoxPadre"]
-position = Vector2(-5.5, -11.5)
+position = Vector2(-0.875, -4.625)
 shape = SubResource("RectangleShape2D_acqhf")
 debug_color = Color(0, 0.595942, 0.722788, 0.42)

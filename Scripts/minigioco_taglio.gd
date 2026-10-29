@@ -58,20 +58,19 @@ func _on_inizia_pressed() -> void:
 		tutorial_layer.visible = false
 	if video_tutorial:
 		video_tutorial.stop()
-	timer_bonus.start(30.0)
+	timer_bonus.start(15.0)
 	label_frutta.text = "Da tagliare: %d" % coda_frutta.size()
+
+func _input(event: InputEvent) -> void:
+	if tutorial_attivo:
+		if event.is_action_pressed("interagisci"):
+			_on_inizia_pressed()
+			get_viewport().set_input_as_handled()
+		return
 
 func _process(_delta: float) -> void:
 	if tutorial_attivo:
 		aggiorna_testi_tutorial()
-		if StatoGioco.input_corrente != StatoGioco.TipoInput.PC:
-			if Input.is_action_just_pressed("ui_accept"):
-				var cursore = get_node_or_null("CursoreVirtuale")
-				if cursore and bottone_inizia:
-					var pos_schermo = cursore.get_global_transform_with_canvas().origin
-					var rect_bottone = bottone_inizia.get_global_rect()
-					if rect_bottone.has_point(pos_schermo):
-						_on_inizia_pressed()
 		return
 	if StatoGioco.bonus_taglio_valido and not timer_bonus.is_stopped():
 		label_tempo.text = "Tempo Bonus: %d s" % int(timer_bonus.time_left)

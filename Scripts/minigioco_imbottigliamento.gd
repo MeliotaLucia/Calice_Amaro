@@ -60,22 +60,15 @@ func _on_inizia_pressed() -> void:
 		label_tempo.modulate = Color.RED
 		StatoGioco.bonus_imbottigliamento_valido = false
 	else:
-		timer_bonus.start(20.0)
+		timer_bonus.start(15.0)
 		timer_bonus.timeout.connect(_on_timer_scaduto)
 		StatoGioco.bonus_imbottigliamento_valido = true
 	aggiorna_ui_bicchieri()
+	
 
 func _process(delta: float) -> void:
 	if tutorial_attivo:
 		aggiorna_testi_tutorial()
-		if StatoGioco.input_corrente != StatoGioco.TipoInput.PC:
-			if Input.is_action_just_pressed("ui_accept"):
-				var cursore = get_node_or_null("CursoreVirtuale")
-				if cursore and bottone_inizia:
-					var pos_schermo = cursore.get_global_transform_with_canvas().origin
-					var rect_bottone = bottone_inizia.get_global_rect()
-					if rect_bottone.has_point(pos_schermo):
-						_on_inizia_pressed()
 		return
 	if StatoGioco.bonus_imbottigliamento_valido and not timer_bonus.is_stopped():
 		label_tempo.text = "Tempo: %d s" % int(timer_bonus.time_left)
@@ -93,19 +86,22 @@ func _process(delta: float) -> void:
 				if sta_versando:
 					smetti_di_versare()
 
+func _input(event: InputEvent) -> void:
+	if tutorial_attivo:
+		if event.is_action_pressed("interagisci"):
+			_on_inizia_pressed()
+			get_viewport().set_input_as_handled()
+		return
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
+		if not event.pressed and sta_versando:
+			smetti_di_versare()
+
 func _on_pentolino_input(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
 	if tutorial_attivo:
 		return
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
 		if event.pressed and bicchieri_riempiti < bicchieri_totali:
 			inizia_a_versare()
-
-func _input(event: InputEvent) -> void:
-	if tutorial_attivo:
-		return
-	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
-		if not event.pressed and sta_versando:
-			smetti_di_versare()
 
 func inizia_a_versare() -> void:
 	sta_versando = true

@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3 uid="uid://wdgef77k7dku"]
+[gd_scene load_steps=10 format=3 uid="uid://wdgef77k7dku"]
 
 [ext_resource type="Script" uid="uid://cy2qe4uxqghkx" path="res://Scripts/minigioco_imbottigliamento.gd" id="1_8pusp"]
 [ext_resource type="Texture2D" uid="uid://c3gybpd5agbft" path="res://Assets/Images/Decorations/IconMinigiochi/calicevuoto.png" id="2_xct1x"]
@@ -11,8 +11,6 @@
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_q2pr0"]
 size = Vector2(167, 190)
-
-[sub_resource type="VideoStreamTheora" id="VideoStreamTheora_45w8y"]
 
 [node name="MinigiocoImbottigliamento" type="Node2D"]
 script = ExtResource("1_8pusp")
@@ -146,7 +144,6 @@ theme_override_constants/separation = 10
 [node name="VideoTutorial" type="VideoStreamPlayer" parent="TutorialLayer/TutorialPanel/MarginContainer/VBoxContainer/HBoxContainer"]
 custom_minimum_size = Vector2(250, 150)
 layout_mode = 2
-stream = SubResource("VideoStreamTheora_45w8y")
 autoplay = true
 loop = true
 

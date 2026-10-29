@@ -11,6 +11,10 @@ var curiosita: Array[String] = [
 	"In passato, il sidro era considerato più sicuro dell'acqua grazie al suo processo di fermentazione che eliminava i batteri.",
 	"Riflessione: Il 'micro-razzismo' si nasconde spesso dietro finti complimenti basati su vecchi stereotipi.",
 	"Riflessione: Chiedere insistentemente 'Di dove sei veramente?' fa sentire l'altro un eterno ospite, mai a casa propria.",
+	"Riflessione: Stupirsi per l'italiano perfetto di chi è cresciuto qui significa giudicare ancora l'appartenenza in base all'aspetto fisico.",
+	"\"Abbiamo imparato a volare come gli uccelli, a nuotare come i pesci, ma non abbiamo imparato l’arte di vivere come fratelli\" \n\n~Martin Luther King",
+	"\"Io appartengo all’unica razza che conosco, quella umana\" \n\n~Albert Einstein",
+	"\"Il razzismo è la più grave minaccia dell’uomo verso l’uomo - il massimo di odio con il minimo di ragione\"\n\n~Abraham Joshua Heschel ",
 ]
 
 func _ready() -> void:

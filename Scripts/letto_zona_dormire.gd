@@ -52,10 +52,23 @@ func interagisci() -> void:
 			mostra_blocco("Non posso andare a dormire!\nDevo comprare la spezie per il sidro.\nMi pare che sia Gaia a venderle.")
 			return
 	elif momento.begins_with("GIOVEDI"):
-		if StatoGioco.personaggi_ascoltati_oggi.size() == 0:
-			get_tree().paused = true
-			popup_scelta.popup_centered()
-			return
+		var mancanti: Array = []
+		if not StatoGioco.personaggi_ascoltati_oggi.has("Fruttaia"):
+			mancanti.append("Viola")
+		if not StatoGioco.personaggi_ascoltati_oggi.has("Speziaia"):
+			mancanti.append("Gaia")
+		if not StatoGioco.personaggi_ascoltati_oggi.has("Zuccheraio"):
+			mancanti.append("Mario")
+		match mancanti.size():
+			3:
+				mostra_blocco("Dovrei andare a vedere che fanno i tre fornitori...")
+				return
+			2:
+				mostra_blocco("Dovrei parlare anche con " + mancanti[0] + " e " + mancanti[1] + "...")
+				return
+			1:
+				mostra_blocco("Dovrei parlare anche con " + mancanti[0] + "...")
+				return
 	elif momento.begins_with("VENERDI") or momento.begins_with("SABATO") or momento.begins_with("DOMENICA"):
 		if not StatoGioco.vendita_completata_oggi:
 			mostra_blocco("Non posso saltare il giorno di vendita!\nDevo andare alla bancarella per produrre e vendere il mio sidro.")

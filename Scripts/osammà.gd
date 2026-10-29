@@ -89,17 +89,17 @@ func _physics_process(_delta: float) -> void:
 	position.x = clamp(position.x, limite_min.x + margine_sinistro, limite_max.x - margine_destro)
 	position.y = clamp(position.y, limite_min.y + margine_alto, limite_max.y - margine_basso)
 	gestisci_indicatore()
-	var z_temporaneo = 0
-	if get_parent():
-		for nodo in get_parent().get_children():
-			if nodo != self and "npc" in nodo.name.to_lower():
-				if global_position.distance_to(nodo.global_position) < 120:
-					if global_position.y > (nodo.global_position.y - 5):
-						z_temporaneo = 1
-					else:
-						z_temporaneo = -1
-					break
-	z_index = z_temporaneo
+	#var z_temporaneo = 0
+	#if get_parent():
+		#for nodo in get_parent().get_children():
+			#if nodo != self and "npc" in nodo.name.to_lower():
+				#if global_position.distance_to(nodo.global_position) < 120:
+					#if global_position.y > (nodo.global_position.y - 5):
+						#z_temporaneo = 1
+					#else:
+						#z_temporaneo = -1
+					#break
+	#z_index = z_temporaneo
 
 func process_movement() -> void:
 	var direction := Input.get_vector("sinistra", "destra", "sopra", "sotto")

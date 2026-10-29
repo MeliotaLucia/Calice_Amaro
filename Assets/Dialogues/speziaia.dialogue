@@ -27,8 +27,8 @@ match StatoGioco.ottieni_momento_attuale()
 
 ~ mercoledi_1
 Gaia Spezi: O-oh! Ciao! Benvenuto! Cioè, che bello vedere un volto così... esotico! Non esotico in senso offensivo eh, giuro! Io adoro tutte le culture del mondo! Ehm... Piuttosto! Che spezie ti servono? Dimmi e te le do subito, non vorrei mai che pensassi che ti faccio aspettare per via del... insomma, ci siamo capiti!
-- Reagisci con rabbia => mercoledi_1_rabbia
 - Rassicura con calma => mercoledi_1_calma
+- Reagisci con rabbia => mercoledi_1_rabbia
 
 ~ mercoledi_1_rabbia
 Tu: Ma si può sapere che problemi hai? Smettila di parlarmi come se fossi un alieno e dammi queste spezie!
@@ -62,8 +62,8 @@ else
 
 ~ giovedi_1_malign
 Gaia Spezi: O-oh ciao... ti sei calmato rispetto a ieri? Io volevo solo essere inclusiva e accogliente, l'ho detto anche alle signore del paese che mi sono sentita così aggredita... Non volevo offenderti, davvero!
-- Accusala duramente => giovedi_1_malign_accusa
 - Chiedi scusa e spiega => giovedi_1_malign_scusa
+- Accusala duramente => giovedi_1_malign_accusa
 
 ~ giovedi_1_malign_accusa
 Tu: Oltre a trattarmi come un fenomeno da baraccone vai pure a sparlare di me in giro? Sei solo una falsa ipocrita!
@@ -84,9 +84,9 @@ do StatoGioco.segna_ascoltato("Speziaia")
 => END
 
 ~ giovedi_1_benign
-Gaia Spezi: Hey! Ehm.. Ciao! Tutto bene, amico? Cioè... posso chiamarti amico, vero? Ho parlato benissimo di te a tutte le mie clienti stamattina! Sei così educato e integrato!
-- Rinfaccia il paternalismo => giovedi_1_benign_rinfaccia
+Gaia Spezi: Hey! Ehm... Ciao! Tutto bene, amico? Cioè... posso chiamarti amico, vero? Ho parlato benissimo di te a tutte le mie clienti stamattina! Sei così educato e integrato!
 - Sdrammatizza con gentilezza => giovedi_1_benign_sdrammatizza
+- Rinfaccia il paternalismo => giovedi_1_benign_rinfaccia
 
 ~ giovedi_1_benign_rinfaccia
 Tu: "Così educato e integrato"? Ma ti senti quando parli? Non sono mica un cagnolino ammaestrato!
@@ -115,8 +115,8 @@ else
 
 ~ mercoledi_2_rosso
 Gaia Spezi: Ecco... ho già preparato il tuo pacchetto di cannella, zenzero e chiodi di garofano. Ti prego, prendilo senza urlare... io sono una persona di mentalità apertissima, ma tu mi metti un'ansia terribile!
-- Attacca duramente => mercoledi_2_rosso_attacca
 - Scusati con calma => mercoledi_2_rosso_scusa
+- Attacca duramente => mercoledi_2_rosso_attacca
 
 ~ mercoledi_2_rosso_attacca
 Tu: Fai pure la vittima davanti alle tue amiche pettegole! Dammi la roba e basta!
@@ -146,8 +146,8 @@ do StatoGioco.segna_ascoltato("Speziaia")
 
 ~ mercoledi_2_giallo
 Gaia Spezi: B-buongiorno Osammà... Spero che dire "buongiorno" vada bene! Ecco le tue spezie per il sidro. Sono sempre dello stesso prezzo, per tutti eh, giuro che non faccio differenze!
-- Reagisci con insofferenza => mercoledi_2_giallo_insofferenza
 - Tranquillizzala con gentilezza => mercoledi_2_giallo_gentilezza
+- Reagisci con insofferenza => mercoledi_2_giallo_insofferenza
 
 ~ mercoledi_2_giallo_insofferenza
 Tu: Sei insopportabile con questa finta ansia! Smettila di fare scena e dammi il resto!
@@ -177,8 +177,8 @@ do StatoGioco.segna_ascoltato("Speziaia")
 
 ~ mercoledi_2_verde
 Gaia Spezi: Ciao Osammà! Che profumo delizioso c'era in piazza domenica scorsa! Ti ho selezionato le stecche di cannella migliori, sono ancora più aromatiche di quelle della settimana scorsa!
-- Taglia corto bruscamente => mercoledi_2_verde_taglia
 - Ringrazia ed elogia => mercoledi_2_verde_ringrazia
+- Taglia corto bruscamente => mercoledi_2_verde_taglia
 
 ~ mercoledi_2_verde_taglia
 Tu: Basta che il prezzo sia lo stesso e che non mi fai perdere mezz'ora in chiacchiere inutili.
@@ -195,7 +195,7 @@ do StatoGioco.segna_ascoltato("Speziaia")
 => END
 
 ~ mercoledi_2_verde_ringrazia
-Tu: Si sente subito dall'odore che sono ottime! Grazie mille Gaia..
+Tu: Si sente subito dall'odore che sono ottime! Grazie mille Gaia.
 if StatoGioco.spendi(10.39)
 	Gaia Spezi: Davvero ti piacciono? Che sollievo sentirglielo dire! Ci tengo tantissimo che il tuo sidro venga buonissimo. Se vuoi, puoi passare giovedì per un saluto!
 	set StatoGioco.ha_spezie = true
@@ -217,8 +217,8 @@ else
 
 ~ giovedi_2_sinistra
 Gaia Spezi: Senti Osammà, sei entrato qui dentro per litigare ancora? Io ce l'ho messa tutta per difenderti e dimostrare di non avere pregiudizi, ma tu sei davvero aggressivo! Ho dovuto spiegare alle mie clienti che mi hai spaventata, e adesso hanno paura di venire al tuo banco!
-- Attacca il paese => giovedi_2_sinistra_attacca
 - Ammetti lo sbaglio => giovedi_2_sinistra_ammetti
+- Attacca il paese => giovedi_2_sinistra_attacca
 
 ~ giovedi_2_sinistra_attacca
 Tu: Siete solo un branco di ipocrite razziste che si nascondono dietro i sorrisi finti!
@@ -240,8 +240,8 @@ do StatoGioco.segna_ascoltato("Speziaia")
 
 ~ giovedi_2_centro_sinistra
 Gaia Spezi: Ciao Osammà... sei passato a controllare le spezie? Oggi non dico niente di strano, promesso! Niente commenti fuori posto, niente di niente. Spero solo che il mercato di domani vada bene...
-- Critica l'ansia => giovedi_2_centro_sinistra_critica
 - Incoraggia il dialogo => giovedi_2_centro_sinistra_incoraggia
+- Critica l'ansia => giovedi_2_centro_sinistra_critica
 
 ~ giovedi_2_centro_sinistra_critica
 Tu: Anche quando dici che non vuoi dire niente di strano risulti pesante e fastidiosa!
@@ -263,8 +263,8 @@ do StatoGioco.segna_ascoltato("Speziaia")
 
 ~ giovedi_2_centro_destra
 Gaia Spezi: Ciao Osammà! Volevi chiedermi qualcosa sulle dosi di spezie? Scusa se ne approfitto per dirtelo, ma... a volte ho l'impressione di darti sui nervi senza volerlo. Io vorrei solo che ti trovassi bene qui in paese!
-- Rimprovera il paternalismo => giovedi_2_centro_destra_rimprovera
 - Apprezza l'intento => giovedi_2_centro_destra_apprezza
+- Rimprovera il paternalismo => giovedi_2_centro_destra_rimprovera
 
 ~ giovedi_2_centro_destra_rimprovera
 Tu: Mi dai sui nervi perché mi tratti come un caso umano invece che come un cliente normale!
@@ -286,8 +286,8 @@ do StatoGioco.segna_ascoltato("Speziaia")
 
 ~ giovedi_2_destra
 Gaia Spezi: Ciao Osammà! Sei passato a fare un saluto prima di domani? Guarda, stavo giusto sistemando i barattoli di zenzero fresco! Sai che parlare con te mi ha fatto capire quanto fossi impacciata all'inizio? Grazie per la pazienza che hai avuto!
-- Sminuisci acidamente => giovedi_2_destra_sminuisci
 - Riconosci la stima => giovedi_2_destra_riconosci
+- Sminuisci acidamente => giovedi_2_destra_sminuisci
 
 ~ giovedi_2_destra_sminuisci
 Tu: Più che impacciata eri proprio ridicola, meno male che te ne sei accorta da sola!
@@ -317,8 +317,8 @@ else
 
 ~ mercoledi_3_rosso
 Gaia Spezi: ...
-- Accetta il silenzio con disprezzo => mercoledi_3_rosso_disprezzo
 - Riconosci la distanza con rispetto => mercoledi_3_rosso_rispetto
+- Accetta il silenzio con disprezzo => mercoledi_3_rosso_disprezzo
 
 ~ mercoledi_3_rosso_disprezzo
 Tu: Finalmente hai imparato a stare zitta! Molto meglio così!
@@ -350,8 +350,8 @@ do StatoGioco.segna_ascoltato("Speziaia")
 
 ~ mercoledi_3_giallo
 Gaia Spezi: Ehm... Osammà, io sinceramente non so più come trattarti. Se cerco di essere gentile ti offendi, se sto sulle mie ti arrabbi... ho il terrore costante di sbagliare con te!
-- Respingi la sua ansia => mercoledi_3_giallo_respingi
 - Riconosci la sua confusione => mercoledi_3_giallo_riconosci
+- Respingi la sua ansia => mercoledi_3_giallo_respingi
 
 ~ mercoledi_3_giallo_respingi
 Tu: Sbagli perché sei piena di pregiudizi mascherati da perbenismo!
@@ -381,8 +381,8 @@ do StatoGioco.segna_ascoltato("Speziaia")
 
 ~ mercoledi_3_verde
 Gaia Spezi: Buongiorno caro! Come butta questa settimana? Ti ho già pesato cannella, zenzero e chiodi di garofano. Ormai tutta la via aspetta il venerdì per sentire il profumo del tuo sidro caldo!
-- Pungila con leggerezza => mercoledi_3_verde_pungi
 - Condividi il merito con calore => mercoledi_3_verde_condividi
+- Pungila con leggerezza => mercoledi_3_verde_pungi
 
 ~ mercoledi_3_verde_pungi
 Tu: Vedi di non darti troppe arie, il merito del sidro è mio, mica delle tue spezie!
@@ -416,8 +416,8 @@ else
 
 ~ giovedi_3_sinistra
 Gaia Spezi: ... Ciao Osammà. Devo rimettermi subito a sistemare i barattoli dietro al bancone, ho parecchio lavoro arretrato.
-- Scherniscila con cattiveria => giovedi_3_sinistra_schernisci
 - Rispetta il distacco => giovedi_3_sinistra_rispetta
+- Scherniscila con cattiveria => giovedi_3_sinistra_schernisci
 
 ~ giovedi_3_sinistra_schernisci
 Tu: Scappa pure, coniglia!
@@ -441,8 +441,8 @@ do StatoGioco.segna_ascoltato("Speziaia")
 
 ~ giovedi_3_centro
 Gaia Spezi: Sei davvero imprevedibile, Osammà... un giorno parli con calma e il giorno dopo te la prendi per qualsiasi sciocchezza. Si può sapere cosa ti passa per la testa? Vorrei solo che riuscissimo a parlare normalmente senza continue tensioni!
-- Rinfaccia con astio => giovedi_3_centro_rinfaccia
 - Rassicura con sincerità => giovedi_3_centro_rassicura
+- Rinfaccia con astio => giovedi_3_centro_rinfaccia
 
 ~ giovedi_3_centro_rinfaccia
 Tu: Se fossi una persona sincera invece che una finta buonista non mi arrabbierei!
@@ -464,11 +464,11 @@ do StatoGioco.segna_ascoltato("Speziaia")
 
 ~ giovedi_3_destra
 Gaia Spezi: Ciao Osammà! Entra un attimo, vieni! Ho appena preparato un infuso caldo allo zenzero e cannella, prendine una tazza anche tu! È bello potersi fermare a scambiare due parole in bottega senza la solita fretta.
-- Rifiuta con sbrigatività => giovedi_3_destra_rifiuta
 - Accetta con affetto => giovedi_3_destra_accetta
+- Rifiuta con sbrigatività => giovedi_3_destra_rifiuta
 
 ~ giovedi_3_destra_rifiuta
-Tu: Non ho tempo per gli infusi adesso, devo sbrigarmi a preparare il banco per domani!
+Tu: Scusa ma non ho tempo per gli infusi adesso, devo sbrigarmi a preparare il banco per domani!
 set StatoGioco.resilienza -= 5
 set StatoGioco.trueGoodEndingGaia = false
 set StatoGioco.clienti_giornalieri = 10

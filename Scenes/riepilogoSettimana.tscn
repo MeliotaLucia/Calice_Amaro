@@ -1,12 +1,25 @@
-[gd_scene load_steps=6 format=3 uid="uid://bbgmvipsvm2sj"]
+[gd_scene load_steps=9 format=3 uid="uid://bbgmvipsvm2sj"]
 
 [ext_resource type="Script" uid="uid://becit64pok2qf" path="res://Scripts/riepilogo_settimana.gd" id="1_pw345"]
 [ext_resource type="Texture2D" uid="uid://csefhj4dlktxq" path="res://Assets/Images/Decorations/RiepilogoSettimana/post.png" id="2_o1sme"]
+[ext_resource type="FontFile" uid="uid://bxaa57fjs80cn" path="res://Assets/Fonts/Stylish-Regular.ttf" id="3_wcyth"]
 [ext_resource type="Texture2D" uid="uid://cwdusce3l7h76" path="res://Assets/Images/Decorations/RiepilogoSettimana/icon1.png" id="4_fnj2r"]
 [ext_resource type="Texture2D" uid="uid://b8csh8wymkaja" path="res://Assets/Images/Decorations/IconTaccuino/frecciaAvanti.png" id="5_2qyoy"]
 
+[sub_resource type="Gradient" id="Gradient_wcyth"]
+offsets = PackedFloat32Array(0, 0.516129, 0.941935, 0.980645, 1)
+colors = PackedColorArray(0.968627, 0.788235, 0.494118, 1, 0.968627, 0.788235, 0.494118, 1, 0.968627, 0.788235, 0.494118, 1, 0.87451, 0.627731, 0.392437, 1, 0.529412, 0.0392157, 0.0196078, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_36ge4"]
+gradient = SubResource("Gradient_wcyth")
+width = 120
+height = 120
+fill = 2
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 1)
+
 [sub_resource type="StyleBoxLine" id="StyleBoxLine_a4jgr"]
-color = Color(1, 1, 1, 1)
+color = Color(0.529412, 0.0392157, 0.0196078, 1)
 thickness = 3
 
 [node name="RiepilogoSettimana" type="Control"]
@@ -18,14 +31,14 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_pw345")
 
-[node name="Sfondo" type="ColorRect" parent="."]
+[node name="Sfondo" type="TextureRect" parent="."]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.287913, 0.484758, 0.659959, 1)
+texture = SubResource("GradientTexture2D_36ge4")
 
 [node name="MarginContainer" type="MarginContainer" parent="."]
 layout_mode = 1
@@ -60,7 +73,10 @@ size_flags_horizontal = 3
 [node name="DescrizionePost" type="RichTextLabel" parent="MarginContainer/HBoxContainer/VBoxContainer"]
 custom_minimum_size = Vector2(0, 45)
 layout_mode = 2
-theme_override_font_sizes/normal_font_size = 22
+theme_override_colors/default_color = Color(0.529412, 0.0392157, 0.0196078, 1)
+theme_override_fonts/normal_font = ExtResource("3_wcyth")
+theme_override_font_sizes/normal_font_size = 24
+theme_override_font_sizes/bold_font_size = 20
 bbcode_enabled = true
 text = "Descrizione del post"
 fit_content = true

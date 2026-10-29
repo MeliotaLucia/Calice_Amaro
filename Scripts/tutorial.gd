@@ -12,6 +12,7 @@ enum Fase {
 	ZOOMINOUT,
 	ZOOMREG,
 	TACCUINO,
+	CHIUSOTACCUINO,
 	MAPPA,
 	CHIUSAMAPPA,
 	RESILIENZA,
@@ -90,7 +91,9 @@ func aggiorna_testo_tutorial() -> void:
 		Fase.ZOOMREG:
 			testo_tutorial.text = "Non va bene così? Meglio tornare allo zoom predefinito premendo " + get_tasto("zoomreg") + "."
 		Fase.TACCUINO:
-			testo_tutorial.text = "Non devo dimenticarmi i miei appunti sugli ingredienti e quanti soldi mi rimangono! Apro il taccuino premendo " + get_tasto("taccuino") + ".\nPer chiuderlo, uso sempre lo stesso tasto."
+			testo_tutorial.text = "Mi porto sempre un taccuino con me! Lo posso aprire premendo " + get_tasto("taccuino") + "."
+		Fase.CHIUSOTACCUINO:
+			testo_tutorial.text = "Nel mio taccuino sono segnati la giornata corrente, i soldi che mi rimangono e la presenza o meno degli ingredienti che mi servono, segnalati rispettivamente da una spunta o da una croce. Per chiudere il taccuino, premo lo stesso tasto " + get_tasto("taccuino") + "."
 		Fase.MAPPA:
 			testo_tutorial.text = "Per orientarmi nel paese, devo consultare la mappa premendo " + get_tasto("mappa") + "."
 		Fase.CHIUSAMAPPA:
@@ -136,6 +139,9 @@ func _input(event: InputEvent) -> void:
 			if event.is_action_pressed("zoom_regular"): 
 				avanza_fase(Fase.TACCUINO)
 		Fase.TACCUINO:
+			if event.is_action_pressed("apri_taccuino"):
+				avanza_fase(Fase.CHIUSOTACCUINO)
+		Fase.CHIUSOTACCUINO:
 			if event.is_action_pressed("apri_taccuino"):
 				avanza_fase(Fase.MAPPA)
 		Fase.MAPPA:

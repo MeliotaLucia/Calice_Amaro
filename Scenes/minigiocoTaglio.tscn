@@ -1,4 +1,4 @@
-[gd_scene load_steps=14 format=3 uid="uid://4obbh6kdtr85"]
+[gd_scene load_steps=13 format=3 uid="uid://4obbh6kdtr85"]
 
 [ext_resource type="Script" uid="uid://ct37v8dpk8w4b" path="res://Scripts/minigioco_taglio.gd" id="1_fxpmy"]
 [ext_resource type="Texture2D" uid="uid://ebamlha1jqa1" path="res://Assets/Images/Sfondi/minigameFrutta.png" id="1_vxj1h"]
@@ -14,8 +14,6 @@
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_tcsvd"]
 size = Vector2(330, 269)
-
-[sub_resource type="VideoStreamTheora" id="VideoStreamTheora_eg1el"]
 
 [node name="MinigiocoTaglio" type="Node2D"]
 script = ExtResource("1_fxpmy")
@@ -144,7 +142,6 @@ theme_override_constants/separation = 10
 [node name="VideoTutorial" type="VideoStreamPlayer" parent="TutorialLayer/TutorialPanel/MarginContainer/VBoxContainer/HBoxContainer"]
 custom_minimum_size = Vector2(250, 150)
 layout_mode = 2
-stream = SubResource("VideoStreamTheora_eg1el")
 autoplay = true
 loop = true
 

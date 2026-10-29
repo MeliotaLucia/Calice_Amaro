@@ -27,8 +27,8 @@ match StatoGioco.ottieni_momento_attuale()
 
 ~ martedi_1
 Mario Zucche: E tu chi saresti? Ah, sei quello nuovo della bancarella al mercato. Te lo dico subito: qui non facciamo né carità né credito. Siete già in troppi a venire qui a rubare il lavoro agli italiani onesti. Che vuoi?
-- Attacca a muso duro => martedi_1_attacca
 - Rispondi con professionalità => martedi_1_professionale
+- Attacca a muso duro => martedi_1_attacca
 
 ~ martedi_1_attacca
 Tu: Guarda che i miei soldi valgono quanto i tuoi, razzista ignorante! Vedi di darmi lo zucchero e chiudi il becco.
@@ -62,8 +62,8 @@ else
 
 ~ giovedi_1_malign
 Mario Zucche: Ancora qui a girare tra le mie scatole? Sei venuto a scusarti per aver alzato la voce o cerchi un'altra lezione? Perché non fai le valigie e te ne torni al tuo paese prima di finire nei guai?
-- Rincara la dose => giovedi_1_malign_rincara
 - Trattieni la rabbia e rimedia => giovedi_1_malign_trattieni
+- Rincara la dose => giovedi_1_malign_rincara
 
 ~ giovedi_1_malign_rincara
 Tu: Il problema di questo paese è la gente ignorante e frustrata come te! Tieniti pure il tuo schifo di zucchero!
@@ -91,8 +91,8 @@ do StatoGioco.segna_ascoltato("Zuccheraio")
 
 ~ giovedi_1_benign
 Mario Zucche: Che vuoi ancora? Lo zucchero te l'ho già dato martedì. Sei venuto a controllare se ti facevo lo sconto speciale per stranieri? Qui non si regala niente a nessuno, ficcatelo in testa.
-- Provoca con sarcasmo => giovedi_1_benign_provoca
 - Ignora la frecciata con classe => giovedi_1_benign_ignora
+- Provoca con sarcasmo => giovedi_1_benign_provoca
 
 ~ giovedi_1_benign_provoca
 Tu: Volevo solo vedere se anche oggi qualcuno ti ha messo il limone nel caffè, per quanto sei aspro.
@@ -121,8 +121,8 @@ else
 
 ~ martedi_2_rosso
 Mario Zucche: Ancora tu?! Dopo la piazzata della settimana scorsa hai pure la faccia tosta di entrare qui dentro? Per me nella mia bottega non ci dovresti nemmeno mettere piede!
-- Sfoga la rabbia => martedi_2_rosso_sfoga
 - Proponi una tregua => martedi_2_rosso_proponi
+- Sfoga la rabbia => martedi_2_rosso_sfoga
 
 ~ martedi_2_rosso_sfoga
 Tu: Fai schifo! Venderò il mio sidro anche senza il tuo maledetto zucchero!
@@ -150,8 +150,8 @@ do StatoGioco.segna_ascoltato("Zuccheraio")
 
 ~ martedi_2_giallo
 Mario Zucche: Eccolo qua. Sbrigati a tirare fuori i soldi, che non ho tempo da perdere con voialtri. Spero che questa settimana tu non mi faccia girare le scatole.
-- Reagisci all'arroganza => martedi_2_giallo_reagisci
 - Paga mantenendo il contegno => martedi_2_giallo_paga
+- Reagisci all'arroganza => martedi_2_giallo_reagisci
 
 ~ martedi_2_giallo_reagisci
 Tu: Se non mi tratti con rispetto i miei soldi non li vedi proprio, brutto rozzo!
@@ -179,8 +179,8 @@ do StatoGioco.segna_ascoltato("Zuccheraio")
 
 ~ martedi_2_verde
 Mario Zucche: Sei puntuale, almeno questo te lo devo riconoscere. Ho saputo che al mercato del weekend non hai dato fastidio a nessuno. Ecco la tua roba.
-- Rispondi irritato => martedi_2_verde_rispondi
 - Conferma la serietà => martedi_2_verde_conferma
+- Rispondi irritato => martedi_2_verde_rispondi
 
 ~ martedi_2_verde_rispondi
 Tu: Certo che non do fastidio, non sono mica un selvaggio come pensi tu!
@@ -224,8 +224,8 @@ else
 
 ~ giovedi_2_sinistra
 Mario Zucche: Senti, vattene via! Avevo ragione io fin dal primo giorno: voialtri portate solo arroganza e confusione. Qui dentro per te lo zucchero è finito, prendi le tue cose e tornatene da dove sei venuto!
-- Disprezza con rabbia => giovedi_2_sinistra_disprezza
 - Ingoia l'orgoglio e implora => giovedi_2_sinistra_implora
+- Disprezza con rabbia => giovedi_2_sinistra_disprezza
 
 ~ giovedi_2_sinistra_disprezza
 Tu: Marcisci pure qui dentro con il tuo odio, non ti pregherò mai!
@@ -253,8 +253,8 @@ do StatoGioco.segna_ascoltato("Zuccheraio")
 
 ~ giovedi_2_centro_sinistra
 Mario Zucche: Che vuoi ancora? Non riesco proprio a inquadrarti: prima alzi la cresta e poi fai il santarellino per convenienza. Siete tutti fatti con lo stampino, furbi quando vi pare e vittime quando vi conviene.
-- Attacca la chiusura mentale => giovedi_2_centro_sinistra_attacca
 - Difendi la dignità con calma => giovedi_2_centro_sinistra_difendi
+- Attacca la chiusura mentale => giovedi_2_centro_sinistra_attacca
 
 ~ giovedi_2_centro_sinistra_attacca
 Tu: Pensa quello che ti pare, con uno ottuso come te è inutile ragionare!
@@ -282,8 +282,8 @@ do StatoGioco.segna_ascoltato("Zuccheraio")
 
 ~ giovedi_2_centro_destra
 Mario Zucche: Sai, ti ho visto l'altro giorno... ti vedo correre avanti e indietro da lunedì mattina col carretto. Ma non ti stanchi mai? Di solito quelli come te sono abituati a farsi mantenere con i sussidi dello Stato.
-- Rinfaccia il sacrificio => giovedi_2_centro_destra_rinfaccia
 - Dimostra umiltà => giovedi_2_centro_destra_umilta
+- Rinfaccia il sacrificio => giovedi_2_centro_destra_rinfaccia
 
 ~ giovedi_2_centro_destra_rinfaccia
 Tu: Visto? Altro che rubare il lavoro, io fatico il doppio di te!
@@ -303,8 +303,8 @@ do StatoGioco.segna_ascoltato("Zuccheraio")
 
 ~ giovedi_2_destra
 Mario Zucche: Oh, sei tu. L'altro ieri un cliente in bottega mi ha detto che il tuo sidro non è niente male. Vedi di non montarti la testa adesso, eh, che per fare impresa seria ci vuole altro che una bancarella di passaggio.
-- Sminuisci con sufficienza => giovedi_2_destra_sminuisci
 - Ringrazia con serietà => giovedi_2_destra_ringrazia
+- Sminuisci con sufficienza => giovedi_2_destra_sminuisci
 
 ~ giovedi_2_destra_sminuisci
 Tu: Figurati se mi monto la testa per due spiccioli in questo paesino!
@@ -330,8 +330,8 @@ else
 
 ~ martedi_3_rosso
 Mario Zucche: Ancora tu a strisciare qui dentro? Te l'ho già detto che la tua presenza mi dà fastidio. Che sei venuto a fare, a pietire altro zucchero per la tua bancarella di quattro soldi?
-- Sfida con rabbia => martedi_3_rosso_sfida
 - Chiedi una tregua => martedi_3_rosso_tregua
+- Sfida con rabbia => martedi_3_rosso_sfida
 
 ~ martedi_3_rosso_sfida
 Tu: Sono venuto per comprare ciò che mi spetta! Ma con un razzista ostinato come te è tempo sprecato!
@@ -359,8 +359,8 @@ do StatoGioco.segna_ascoltato("Zuccheraio")
 
 ~ martedi_3_giallo
 Mario Zucche: Io proprio non ti capisco, ragazzo. Un giorno parli come un lavoratore serio, il giorno dopo scatti come una molla. Siete tutti così impulsivi voialtri? Come devo comportarmi con te?
-- Zittisci con astio => martedi_3_giallo_zittisci
 - Spiega con fermezza => martedi_3_giallo_spiega
+- Zittisci con astio => martedi_3_giallo_zittisci
 
 ~ martedi_3_giallo_zittisci
 Tu: Comportati da commerciante e tieni per te i tuoi pregiudizi!
@@ -388,8 +388,8 @@ do StatoGioco.segna_ascoltato("Zuccheraio")
 
 ~ martedi_3_verde
 Mario Zucche: Buongiorno ragazzo. Ti ho messo da parte il sacco a grana fine, si scioglie molto meglio nel pentolino caldo. Ormai ho capito che sei uno che fa le cose per bene.
-- Scherza con orgoglio => martedi_3_verde_scherza
 - Accetta il consiglio con stima => martedi_3_verde_accetta
+- Scherza con orgoglio => martedi_3_verde_scherza
 
 ~ martedi_3_verde_scherza
 Tu: Era ora che ci arrivassi, ci hai messo tre settimane per capirlo!
@@ -429,34 +429,39 @@ else
 
 ~ giovedi_3_sinistra
 Mario Zucche: ... Esci da questo negozio e tira dritto per la tua strada che è meglio per tutti e due.
-- Malign => giovedi_3_sinistra_malign
-- Benign => giovedi_3_sinistra_benign
+- Saluta comunque con educazione => giovedi_3_sinistra_benign
+- Rispondi a tono con rabbia => giovedi_3_sinistra_malign
+
+~ giovedi_3_centro
+Mario Zucche: Sei un tipo strano forte tu, hai due facce come le medaglie... prima calmo, poi mi guardi storto. Vabbè, basta che continui a pagare puntuale e che non pianti grane in piazza durante il mercato.
+- Rassicura con fermezza => giovedi_3_centro_rassicura
+- Accusa il pregiudizio => giovedi_3_centro_accusa
+
+~ giovedi_3_destra
+Mario Zucche: Oh, vieni dentro un secondo! Tieni, assaggia questa zolletta caramellata, ricetta vecchia di mio nonno. Sai che ti dico? Se tutti i giovani d'oggi avessero la tua schiena dritta e la tua voglia di lavorare sodo, questo paese andrebbe molto meglio.
+- Accetta con orgoglio => giovedi_3_destra_accetta
+- Pungilo sul passato => giovedi_3_destra_pungilo
 
 ~ giovedi_3_sinistra_malign
 Tu: Stanne certo, meno ti vedo e meglio sto!
 set StatoGioco.prezzo_sidro = 1.50
-set StatoGioco.scelta_zuccheraio = "martedi_4_rosso"
+set StatoGioco.scelta_zuccheraio = "martedi_4_rosso_banned"
 do StatoGioco.segna_ascoltato("Zuccheraio")
 => END
 
 ~ giovedi_3_sinistra_benign
 Tu: Buona giornata comunque, signor Mario.
 set StatoGioco.prezzo_sidro = 1.50
-set StatoGioco.scelta_zuccheraio = "martedi_4_rosso"
+set StatoGioco.scelta_zuccheraio = "martedi_4_rosso_fornitura"
 do StatoGioco.segna_ascoltato("Zuccheraio")
 => END
-
-~ giovedi_3_centro
-Mario Zucche: Sei un tipo strano forte tu, hai due facce come le medaglie... prima calmo, poi mi guardi storto. Vabbè, basta che continui a pagare puntuale e che non pianti grane in piazza durante il mercato.
-- Accusa il pregiudizio => giovedi_3_centro_accusa
-- Rassicura con fermezza => giovedi_3_centro_rassicura
 
 ~ giovedi_3_centro_accusa
 Tu: Qui l'unico che pianta grane con la gente che viene da fuori sei tu!
 set StatoGioco.resilienza -= 10
 set StatoGioco.trueGoodEndingMario = false
 Mario Zucche: Ancora a fare la vittima?! Te l'ho detto mille volte che non è questione di dove vieni, ma di come ti comporti! Vedi? Non ti si può dire mezza parola senza che tiri fuori questa storia. Con te è proprio tempo perso, arrangiati martedì!
-set StatoGioco.scelta_zuccheraio = "martedi_4_rosso"
+set StatoGioco.scelta_zuccheraio = "martedi_4_rosso_fornitura"
 do StatoGioco.segna_ascoltato("Zuccheraio")
 => END
 
@@ -466,11 +471,6 @@ Mario Zucche: Mpf... Lo spero per te e per la tua attività. Le chiacchiere stan
 set StatoGioco.scelta_zuccheraio = "martedi_4_verde"
 do StatoGioco.segna_ascoltato("Zuccheraio")
 => END
-
-~ giovedi_3_destra
-Mario Zucche: Oh, vieni dentro un secondo! Tieni, assaggia questa zolletta caramellata, ricetta vecchia di mio nonno. Sai che ti dico? Se tutti i giovani d'oggi avessero la tua schiena dritta e la tua voglia di lavorare sodo, questo paese andrebbe molto meglio.
-- Pungilo sul passato => giovedi_3_destra_pungilo
-- Accetta con orgoglio => giovedi_3_destra_accetta
 
 ~ giovedi_3_destra_pungilo
 Tu: Guardi che mi ricordo ancora bene come mi trattava all'inizio, eh!
@@ -487,32 +487,40 @@ do StatoGioco.segna_ascoltato("Zuccheraio")
 => END
 
 ~ martedi_4
-if StatoGioco.scelta_zuccheraio == "martedi_4_rosso"
-	=> martedi_4_rosso
+if StatoGioco.scelta_zuccheraio == "martedi_4_rosso_banned"
+	=> martedi_4_rosso_banned
+elif StatoGioco.scelta_zuccheraio == "martedi_4_rosso_fornitura"
+	=> martedi_4_rosso_fornitura
 else
 	=> martedi_4_verde
 
-~ martedi_4_rosso
-if StatoGioco.prezzo_sidro == 1.50
-	Mario Zucche: Che ci fai ancora qui dentro? Ti ho già detto che per te lo zucchero è finito. Meno ti vedo in giro e meglio sto.
-else
-	Mario Zucche: Ecco il sacco per questa settimana. Metti i 90 centesimi sul bancone e chiudiamola qui senza fare troppe cerimonie. Io e te non avremo mai niente da spartire.
-- Paga con freddezza => martedi_4_rosso_paga
+~ martedi_4_rosso_banned
+Mario Zucche: Che ci fai ancora qui dentro? Ti ho già detto che per te lo zucchero è finito. Meno ti vedo in giro e meglio sto.
+- Vattene senza zucchero => martedi_4_rosso_uscita_banned
 
-~ martedi_4_rosso_paga
+~ martedi_4_rosso_uscita_banned
+Tu: Non ho bisogno del tuo zucchero per fare un buon lavoro. Addio.
+Mario Zucche: Vedi di non creare problemi in piazza.
+set StatoGioco.prezzo_sidro = 1.50
+set StatoGioco.scelta_zuccheraio = "giovedi_4_rosso"
+do StatoGioco.segna_ascoltato("Zuccheraio")
+=> END
+
+~ martedi_4_rosso_fornitura
+Mario Zucche: Ecco il sacco per questa settimana. Metti i 90 centesimi sul bancone e chiudiamola qui senza fare troppe cerimonie. Io e te non avremo mai niente da spartire.
+- Paga con freddezza => martedi_4_rosso_paga_fornitura
+
+~ martedi_4_rosso_paga_fornitura
 Tu: Ecco i soldi per lo zucchero. Arrivederci.
-if StatoGioco.prezzo_sidro == 3.0
-	if StatoGioco.spendi(0.90)
-		Mario Zucche: Vedi di non creare problemi in piazza.
-		set StatoGioco.ha_zucchero = true
-		set StatoGioco.scelta_zuccheraio = "giovedi_4_rosso"
-	else
-		Mario Zucche: Vedi di non creare problemi in piazza.
-		Mario Zucche: Non hai abbastanza soldi per lo zucchero.
-		set StatoGioco.prezzo_sidro = 1.50
-		set StatoGioco.scelta_zuccheraio = "giovedi_4_rosso"
+set StatoGioco.prezzo_sidro = 3.0
+if StatoGioco.spendi(0.90)
+	Mario Zucche: Vedi di non creare problemi in piazza.
+	set StatoGioco.ha_zucchero = true
+	set StatoGioco.scelta_zuccheraio = "giovedi_4_rosso"
 else
 	Mario Zucche: Vedi di non creare problemi in piazza.
+	Mario Zucche: Non hai abbastanza soldi per lo zucchero.
+	set StatoGioco.prezzo_sidro = 1.50
 	set StatoGioco.scelta_zuccheraio = "giovedi_4_rosso"
 do StatoGioco.segna_ascoltato("Zuccheraio")
 => END

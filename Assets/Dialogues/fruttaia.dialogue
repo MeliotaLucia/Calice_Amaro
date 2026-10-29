@@ -27,8 +27,9 @@ match StatoGioco.ottieni_momento_attuale()
 
 ~ lunedi_1
 Viola Frutta: Ciao caro, benvenuto! Come va? Ho sentito che stai aprendo la bancarella di sidro qui al mercato. Ti ho già preparato le mele più belle, le arance e i limoni freschi.
-- Rispondi con freddezza => lunedi_1_freddo
 - Saluta con calore => lunedi_1_caldo
+- Rispondi con freddezza => lunedi_1_freddo
+
 
 ~ lunedi_1_freddo
 Tu: Risparmiati le chiacchiere, dammi solo la frutta che devo lavorare e non ho tempo da perdere.
@@ -62,8 +63,8 @@ else
 
 ~ giovedi_1_malign
 Viola Frutta: Oh ciao... ti sei calmato un po' rispetto a lunedì, figliolo? So che non è facile ambientarsi qui in paese, ma non volevo affatto disturbarti.
-- Rifiuta con arroganza => giovedi_1_malign_rifiuta
 - Chiedi scusa con umiltà => giovedi_1_malign_scusa
+- Rifiuta con arroganza => giovedi_1_malign_rifiuta
 
 ~ giovedi_1_malign_rifiuta
 Tu: Fatti gli affari tuoi, non ho bisogno della tua pietà né delle tue prediche.
@@ -83,8 +84,8 @@ do StatoGioco.segna_ascoltato("Fruttaia")
 
 ~ giovedi_1_benign
 Viola Frutta: Ciao caro! Che bello rivederti! Sei passato a fare due chiacchiere prima di metterti ai fornelli per il mercato?
-- Respingi bruscamente => giovedi_1_benign_respingi
 - Ricambia con affetto => giovedi_1_benign_ricambia
+- Respingi bruscamente => giovedi_1_benign_respingi
 
 ~ giovedi_1_benign_respingi
 Tu: Non allargarti troppo vecchia, sono passato solo a controllare i prezzi, non siamo amici.
@@ -112,8 +113,8 @@ else
 
 ~ lunedi_2_rosso
 Viola Frutta: Buongiorno... Ecco le tue cassette per questa settimana. Sono 17 euro e 70, come sempre...
-- Umiliala con fretta => lunedi_2_rosso_umilia
 - Paga e scusati => lunedi_2_rosso_scusa
+- Umiliala con fretta => lunedi_2_rosso_umilia
 
 ~ lunedi_2_rosso_umilia
 Tu: Muoviti a darmi il resto, sei lenta e mi fai perdere solo tempo prezioso.
@@ -141,8 +142,8 @@ do StatoGioco.segna_ascoltato("Fruttaia")
 
 ~ lunedi_2_giallo
 Viola Frutta: Buongiorno ragazzo mio. Ti ho messo da parte la frutta per il sidro di questa settimana. Spero che le vendite siano andate bene.
-- Attacca con amarezza => lunedi_2_giallo_attacca
 - Riconosci il supporto => lunedi_2_giallo_riconosci
+- Attacca con amarezza => lunedi_2_giallo_attacca
 
 ~ lunedi_2_giallo_attacca
 Tu: Potevano andare meglio se in questo paese non foste tutti così impiccioni. Dammi la roba.
@@ -170,8 +171,8 @@ do StatoGioco.segna_ascoltato("Fruttaia")
 
 ~ lunedi_2_verde
 Viola Frutta: Buongiorno caro! Ho sentito un profumino meraviglioso provenire dalla tua bancarella nel fine settimana! Ecco le tue mele, le arance e i limoni.
-- Sbuffa con superbia => lunedi_2_verde_sbuffa
 - Ringrazia con affetto => lunedi_2_verde_ringrazia
+- Sbuffa con superbia => lunedi_2_verde_sbuffa
 
 ~ lunedi_2_verde_sbuffa
 Tu: Smettila di trattarmi come un ragazzino, pensa solo a pesare bene la merce.
@@ -209,8 +210,8 @@ else
 
 ~ giovedi_2_sinistra
 Viola Frutta: Senti ragazzo... io ho sempre cercato di volerti bene, ma tu mi tratti come una pezza da piedi. Non capisco perché ce l'hai tanto con me.
-- Attacca senza pietà => giovedi_2_sinistra_attacca
 - Ammetti la colpa => giovedi_2_sinistra_ammetti
+- Attacca senza pietà => giovedi_2_sinistra_attacca
 
 ~ giovedi_2_sinistra_attacca
 Tu: Non me ne frega niente dei tuoi lamenti, vedi di non rompermi le scatole.
@@ -230,8 +231,8 @@ do StatoGioco.segna_ascoltato("Fruttaia")
 
 ~ giovedi_2_centro_sinistra
 Viola Frutta: Ciao Osammà. Tutto pronto per domani? Spero che oggi sia una giornata più serena per entrambi.
-- Rispondi con ostilità => giovedi_2_centro_sinistra_ostile
 - Rassicura con rispetto => giovedi_2_centro_sinistra_rassicura
+- Rispondi con ostilità => giovedi_2_centro_sinistra_ostile
 
 ~ giovedi_2_centro_sinistra_ostile
 Tu: Sarà serena solo se eviti di farmi domande inutili.
@@ -251,8 +252,8 @@ do StatoGioco.segna_ascoltato("Fruttaia")
 
 ~ giovedi_2_centro_destra
 Viola Frutta: Ciao caro, come procede la settimana? A volte ti vedo così pensieroso e sulle spine...
-- Taglia corto bruscamente => giovedi_2_centro_destra_taglia
 - Confidati con garbo => giovedi_2_centro_destra_confida
+- Taglia corto bruscamente => giovedi_2_centro_destra_taglia
 
 ~ giovedi_2_centro_destra_taglia
 Tu: Non sono affari che ti riguardano, pensa alle tue mele.
@@ -272,8 +273,8 @@ do StatoGioco.segna_ascoltato("Fruttaia")
 
 ~ giovedi_2_destra
 Viola Frutta: Ciao caro! Ti ho tenuto da parte uno spicchio di mela super dolce solo per fartelo assaggiare. Forza che anche questa settimana andrà alla grande!
-- Rifiuta con sdegno => giovedi_2_destra_rifiuta
 - Accetta con gratitudine => giovedi_2_destra_accetta
+- Rifiuta con sdegno => giovedi_2_destra_rifiuta
 
 ~ giovedi_2_destra_rifiuta
 Tu: Basta con queste smancerie, mi stai dando sui nervi con tutta questa confidenza!
@@ -301,8 +302,8 @@ else
 
 ~ lunedi_3_rosso
 Viola Frutta: ... Buongiorno...
-- Schernisci l'esitazione => lunedi_3_rosso_schernisci
 - Chiedi perdono con rammarico => lunedi_3_rosso_perdono
+- Schernisci l'esitazione => lunedi_3_rosso_schernisci
 
 ~ lunedi_3_rosso_schernisci
 Tu: Che c'è, hai perso la lingua adesso? Meglio così, almeno non ti sento fiatare.
@@ -330,8 +331,8 @@ do StatoGioco.segna_ascoltato("Fruttaia")
 
 ~ lunedi_3_giallo
 Viola Frutta: Ehm... buongiorno Osammà. A dire il vero non so più come trattarti, ho sempre paura di dire la parola sbagliata... Ecco la tua frutta.
-- Attacca il perbenismo => lunedi_3_giallo_attacca
 - Giustificati con rispetto => lunedi_3_giallo_giustifica
+- Attacca il perbenismo => lunedi_3_giallo_attacca
 
 ~ lunedi_3_giallo_attacca
 Tu: Trattami da cliente e basta, senza fare la finta buonista!
@@ -359,8 +360,8 @@ do StatoGioco.segna_ascoltato("Fruttaia")
 
 ~ lunedi_3_verde
 Viola Frutta: Buongiorno tesoro! Puntuale come un orologio. Ti ho scelto le mele più rosse e succose di tutto il carico, vedrai che sidro meraviglioso verrà fuori!
-- Rifiuta l'affetto => lunedi_3_verde_rifiuta
 - Ricambia con stima => lunedi_3_verde_ricambia
+- Rifiuta l'affetto => lunedi_3_verde_rifiuta
 
 ~ lunedi_3_verde_rifiuta
 Tu: Non chiamarmi tesoro! Mi imbarazza.
@@ -394,8 +395,8 @@ else
 
 ~ giovedi_3_sinistra
 Viola Frutta: Vabbè, ciao Osammà... Sei entrato per la frutta o per altro? Spero almeno che il lavoro al banco proceda senza intoppi.
-- Liquida con freddezza => giovedi_3_sinistra_liquida
 - Ringrazia con umiltà => giovedi_3_sinistra_ringrazia
+- Liquida con freddezza => giovedi_3_sinistra_liquida
 
 ~ giovedi_3_sinistra_liquida
 Tu: Pensa al tuo di lavoro e lasciami in pace.
@@ -415,8 +416,9 @@ do StatoGioco.segna_ascoltato("Fruttaia")
 
 ~ giovedi_3_centro
 Viola Frutta: Sei proprio lunatico, ragazzo mio... un giorno sembri un pezzo di pane e il giorno dopo ti arrabbi per niente. Vabbè, passiamo oltre... spero che oggi sia una giornata tranquilla!
-- Reagisci con rabbia => giovedi_3_centro_rabbia
 - Riconosci l'errore => giovedi_3_centro_errore
+- Reagisci con rabbia => giovedi_3_centro_rabbia
+
 
 ~ giovedi_3_centro_rabbia
 Tu: Io non sono affatto lunatico, sei tu che sei insopportabile!
@@ -436,8 +438,8 @@ do StatoGioco.segna_ascoltato("Fruttaia")
 
 ~ giovedi_3_destra
 Viola Frutta: Ciao tesoro! Sei passato qui in bottega per fare due chiacchiere? Ricordati di riposarti un po' prima di domani, che ti vedo lavorare sodo dalla mattina alla sera!
-- Prova a rifiutare con durezza => giovedi_3_destra_rifiuta
 - Accetta con affetto => giovedi_3_destra_accetta
+- Prova a rifiutare con durezza => giovedi_3_destra_rifiuta
 
 ~ giovedi_3_destra_rifiuta
 Tu: Dai, ti ho già detto di smetterla di trattarmi come un bambino...

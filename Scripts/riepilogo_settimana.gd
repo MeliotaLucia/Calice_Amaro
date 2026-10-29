@@ -21,11 +21,13 @@ func imposta_descrizione() -> void:
 	
 	var incassi = StatoGioco.incassi_settimana
 	var spese = StatoGioco.spese_settimana
-	var utile = incassi - spese
 	
-	var testo = "%s settimana di vendita andata!\n" % nome_settimana
-	testo += "Questa settimana ho incassato %.2f€, con un utile netto di [b][font_size=24]%.2f€[/font_size][/b] rispetto alle spese per gli ingredienti.\n" % [incassi, utile]
-	testo += "Grazie a chi è passato a trovarmi!"
+	var testo = "%s settimana conclusa!\n" % nome_settimana
+	testo += "[b][font_size=20]Resoconto settimanale[/font_size]:[/b]\n"
+	testo += "• Spese per ingredienti: %.2f €\n" % spese
+	testo += "• Incassi dalla vendita: %.2f €\n" % incassi
+	testo += "Saldo totale in cassa:[b][font_size=24] %.2f €[/font_size][/b]\n" % StatoGioco.monete
+	testo += "Pronto per ricominciare a lavorare, grazie a chi è passato a supportarmi!"
 	
 	descrizione_post.text = testo
 

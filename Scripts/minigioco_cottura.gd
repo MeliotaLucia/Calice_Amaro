@@ -72,22 +72,21 @@ func _on_inizia_pressed() -> void:
 		label_tempo.modulate = Color.RED
 		StatoGioco.bonus_cottura_valido = false
 	else:
-		timer_bonus.start(30.0)
+		timer_bonus.start(15.0)
 		timer_bonus.timeout.connect(_on_timer_bonus_scaduto)
 		StatoGioco.bonus_cottura_valido = true
 	label_istruzioni.text = "Inserisci la frutta: 0 / %d" % pezzi_frutta_totali
 
+func _input(event: InputEvent) -> void:
+	if tutorial_attivo:
+		if event.is_action_pressed("interagisci"):
+			_on_inizia_pressed()
+			get_viewport().set_input_as_handled()
+		return
+
 func _process(_delta: float) -> void:
 	if tutorial_attivo:
 		aggiorna_testi_tutorial()
-		if StatoGioco.input_corrente != StatoGioco.TipoInput.PC:
-			if Input.is_action_just_pressed("ui_accept"):
-				var cursore = get_node_or_null("CursoreVirtuale")
-				if cursore:
-					var pos_schermo = cursore.get_global_transform_with_canvas().origin
-					var rect_bottone = bottone_inizia.get_global_rect()
-					if rect_bottone.has_point(pos_schermo):
-						_on_inizia_pressed()
 		return
 	if StatoGioco.bonus_cottura_valido and not timer_bonus.is_stopped():
 		label_tempo.text = "Tempo Bonus: %d s" % int(timer_bonus.time_left)

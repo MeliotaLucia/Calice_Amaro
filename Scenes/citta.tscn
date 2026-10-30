@@ -1,4 +1,4 @@
-[gd_scene load_steps=37 format=4 uid="uid://b150yn4bnqned"]
+[gd_scene load_steps=38 format=4 uid="uid://b150yn4bnqned"]
 
 [ext_resource type="Texture2D" uid="uid://drle4vhcjhsoy" path="res://Assets/Images/Tiles/Citta/StradaEsterna2.jpg" id="1_7v2wh"]
 [ext_resource type="PackedScene" uid="uid://d3m5u4vcnx3lu" path="res://Scenes/fadeAnimation.tscn" id="2_arl07"]
@@ -12,6 +12,7 @@
 [ext_resource type="Texture2D" uid="uid://l8pl4qkdvwip" path="res://Assets/Images/Characters/NPC/Viola Frutta/ViolaFrutta.png" id="9_arl07"]
 [ext_resource type="Resource" uid="uid://ij6ujwgp66jk" path="res://Assets/Dialogues/dialogo_di_prova.dialogue" id="10_5lgp2"]
 [ext_resource type="Script" uid="uid://dlosubghnjsk8" path="res://Scripts/casa_interattiva.gd" id="10_7v2wh"]
+[ext_resource type="Texture2D" uid="uid://cs0ia8fyo738l" path="res://Assets/Images/Decorations/ElementiCitta/casaosamma.png" id="12_arl07"]
 [ext_resource type="Texture2D" uid="uid://ducw6x31xwg4q" path="res://Assets/Images/Decorations/ElementiCitta/bancarella.png" id="13_7v2wh"]
 [ext_resource type="Texture2D" uid="uid://c0b0k2clkokje" path="res://Assets/Images/Decorations/ElementiCitta/casa_gialla.png" id="13_hedhl"]
 
@@ -140,10 +141,10 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5lgp2"]
-size = Vector2(917.26, 453.28)
+size = Vector2(967.68, 238.08)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7v2wh"]
-size = Vector2(139.776, 251.717)
+size = Vector2(144.672, 65.6598)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_lwa1k"]
 size = Vector2(922.88, 444.8)
@@ -155,10 +156,10 @@ size = Vector2(909.02, 427.96)
 size = Vector2(923, 507)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1rboj"]
-size = Vector2(267.722, 57.3333)
+size = Vector2(368, 63.7777)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1aa0t"]
-size = Vector2(82.963, 74.3519)
+size = Vector2(89.4815, 74.3519)
 
 [node name="Citta" type="Node2D"]
 y_sort_enabled = true
@@ -191,25 +192,26 @@ scale = Vector2(1.25, 1.25)
 [node name="FadeAnimation" parent="casaOsamma" instance=ExtResource("2_arl07")]
 
 [node name="Sprite2D" type="Sprite2D" parent="casaOsamma"]
-position = Vector2(319.051, -314.175)
+position = Vector2(319.2, -65.6)
 scale = Vector2(1.25, 1.25)
-texture = ExtResource("13_hedhl")
+texture = ExtResource("12_arl07")
+offset = Vector2(0, -200)
 
 [node name="profondita" type="CollisionShape2D" parent="casaOsamma"]
 y_sort_enabled = true
-position = Vector2(314.363, 20.7249)
+position = Vector2(299.2, 160)
 scale = Vector2(1.25, 1.25)
 shape = SubResource("RectangleShape2D_5lgp2")
 
 [node name="porta" type="Area2D" parent="casaOsamma"]
-position = Vector2(19.6508, 133.625)
+position = Vector2(3.20002, 224.8)
 scale = Vector2(1.25, 1.25)
 script = ExtResource("10_7v2wh")
 scena_destinazione = "uid://52t0p0qf2gje"
 posizione_arrivo = Vector2(39, 134)
 
 [node name="collisioneporta" type="CollisionShape2D" parent="casaOsamma/porta"]
-position = Vector2(-9.27979, -16.8744)
+position = Vector2(0.63916, 14.7976)
 scale = Vector2(1.25, 1.25)
 shape = SubResource("RectangleShape2D_7v2wh")
 
@@ -311,23 +313,24 @@ shape = SubResource("RectangleShape2D_7v2wh")
 
 [node name="Bancarella" type="StaticBody2D" parent="."]
 y_sort_enabled = true
-position = Vector2(-23, -3034)
+position = Vector2(-9, -2453)
 scale = Vector2(1.5, 1.5)
 
 [node name="FadeAnimation" parent="Bancarella" instance=ExtResource("2_arl07")]
 
 [node name="Sprite2D" type="Sprite2D" parent="Bancarella"]
-position = Vector2(0.750061, -16)
+position = Vector2(18.6667, 186.667)
 scale = Vector2(1.5, 1.5)
 texture = ExtResource("13_7v2wh")
+offset = Vector2(0, -400)
 
 [node name="MuroCollision" type="CollisionShape2D" parent="Bancarella"]
-position = Vector2(3.20832, 152.333)
+position = Vector2(5.33334, 288.5)
 scale = Vector2(1.5, 1.5)
 shape = SubResource("RectangleShape2D_1rboj")
 
 [node name="entrata" type="Area2D" parent="Bancarella"]
-position = Vector2(7.33333, 111.333)
+position = Vector2(6.66666, 200.667)
 scale = Vector2(1.5, 1.5)
 script = ExtResource("10_7v2wh")
 scena_destinazione = "uid://4obbh6kdtr85"
@@ -336,6 +339,6 @@ giorni_apertura = Array[String](["VENERDI_1", "SABATO_1", "DOMENICA_1", "VENERDI
 messaggio_chiuso = "La bancarella è chiusa. Evidentemente non è il momento giusto per entrare. I giorni di apertura sono venerdì, sabato e domenica."
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Bancarella/entrata"]
-position = Vector2(5.33334, -0.208008)
+position = Vector2(0.444464, -0.208008)
 scale = Vector2(1.5, 1.5)
 shape = SubResource("RectangleShape2D_1aa0t")

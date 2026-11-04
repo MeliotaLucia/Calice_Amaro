@@ -44,6 +44,12 @@ var trueGoodEndingViola: bool = true
 var trueGoodEndingGaia: bool = true
 var trueGoodEndingMario: bool = true
 
+# Informazioni sul negozio e sugli outfi
+var outfit_sbloccati: Array = ["uno"]
+var outfit_corrente: String = "uno"
+var negozio_aperto: bool = false
+const SCENA_NEGOZIO = preload("res://Scenes/negozioOutfit.tscn")
+
 # Informazioni sull'economia e sulle vendite
 var monete: float = 30.0
 var incassi_settimana: float = 0.0
@@ -285,6 +291,15 @@ func avvia_bancarotta() -> void:
 	
 
 
+# FUNZIONI PER L'ACQUISTO DI OUTFIT
+func apri_negozio_outfit() -> void:
+	await get_tree().create_timer(0.1).timeout
+	interfaccia_bloccata = true
+	get_tree().paused = true
+	var negozio_istanza = SCENA_NEGOZIO.instantiate()
+	get_tree().root.add_child(negozio_istanza)
+
+
 # FUNZIONI PER IL SALVATAGGIO
 func ottieni_dizionario_salvataggio() -> Dictionary:
 	var dati = {
@@ -310,7 +325,9 @@ func ottieni_dizionario_salvataggio() -> Dictionary:
 		"npc3_bannato_settimana": npc3_bannato_settimana,
 		"npc4_bannato_settimana": npc4_bannato_settimana,
 		"npc5_incontrato": npc5_incontrato,
-		"npc5_apparso_oggi": npc5_apparso_oggi
+		"npc5_apparso_oggi": npc5_apparso_oggi,
+		"outfit_sbloccati": outfit_sbloccati,
+		"outfit_corrente": outfit_corrente
 	}
 	return dati
 
@@ -339,6 +356,8 @@ func applica_dati_salvataggio(dati: Dictionary) -> void:
 	npc4_bannato_settimana = dati.get("npc4_bannato_settimana", false)
 	npc5_incontrato = dati.get("npc5_incontrato", false)
 	npc5_apparso_oggi = dati.get("npc5_apparso_oggi", false)
+	outfit_sbloccati = dati.get("outfit_sbloccati", ["uno"])
+	outfit_corrente = dati.get("outfit_corrente", "uno")
 
 func salva_partita(slot: int) -> void:
 	var dati = ottieni_dizionario_salvataggio()
@@ -416,6 +435,8 @@ func reset_totale_nuova_partita() -> void:
 	npc4_bannato_settimana = false
 	npc5_incontrato = false
 	npc5_apparso_oggi = false
+	outfit_sbloccati = ["uno"]
+	outfit_corrente = "uno"
 	timestamp_ultimo_salvataggio = int(Time.get_unix_time_from_system())
 
 func elimina_tutti_i_salvataggi() -> void:

@@ -1,82 +1,20 @@
-~ inizio_pecora
-if StatoGioco.personaggi_ascoltati_oggi.has("Pecora") == false
-	Pecora: Beeee! Benvenuto nel mio pascolo, straniero. 
-	Pecora: L'erba del vicino è sempre più verde, dovremmo mangiarla!
-	set StatoGioco.personaggi_ascoltati_oggi.append("Pecora")
-else
-	Pecora: Ti ho già detto che l'erba è verde, sono una pecora, non è che dico tanto.
-=> END
-
 ~ inizio_omar
-if StatoGioco.personaggi_ascoltati_oggi.has("Omar") == false
-	# Usiamo un'etichetta interna per creare il punto di ritorno del ciclo
-	~ loop_spiegazione_omar
-	match StatoGioco.ottieni_momento_attuale()
-		when "LUNEDI_1":
-			Omar: Mhh... sei una faccia nuova, non ti avevo mai visto da queste parti. Beh, spero che ti piacerà questa città. È piccola, si, ma è tranquilla. Forse un po' tradizionalista e forse non ti troverai bene subito, ma vedrai che in un men che non si dica, ti abituerai pure tu! 
-		when "MARTEDI_1":
-			Omar: Buongiorno Osammà! Oggi è martedì della prima settimana del mese! Che bella giornata!
-		when "MERCOLEDI_1":
-			Omar: Buongiorno Osammà! Oggi è mercoledì della prima settimana del mese! Che bella giornata!
-		when "GIOVEDI_1":
-			Omar: Buongiorno Osammà! Oggi è giovedì della prima settimana del mese! Che bella giornata!
-		when "VENERDI_1":
-			Omar: Buongiorno Osammà! Oggi è venerdì della prima settimana del mese! Che bella giornata!
-		when "SABATO_1":
-			Omar: Buongiorno Osammà! Oggi è sabato della prima settimana del mese! Che bella giornata!
-		when "DOMENICA_1":
-			Omar: Buongiorno Osammà! Oggi è domenica della prima settimana del mese! Che bella giornata!
-		when "LUNEDI_2":
-			Omar: Buongiorno Osammà! Finalmente ricomincia una nuova settimana, eh! Che bella giornata!
-		when "MARTEDI_2":
-			Omar: Buongiorno Osammà! Oggi è martedì della seconda settimana del mese! Che bella giornata!
-		when "MERCOLEDI_2":
-			Omar: Buongiorno Osammà! Oggi è mercoledì della seconda settimana del mese! Che bella giornata!
-		when "GIOVEDI_2":
-			Omar: Buongiorno Osammà! Oggi è giovedì della seconda settimana del mese! Che bella giornata!
-		when "VENERDI_2":
-			Omar: Buongiorno Osammà! Oggi è venerdì della seconda settimana del mese! Che bella giornata!
-		when "SABATO_2":
-			Omar: Buongiorno Osammà! Oggi è sabato della seconda settimana del mese! Che bella giornata!
-		when "DOMENICA_2":
-			Omar: Buongiorno Osammà! Oggi è domenica della seconda settimana del mese! Che bella giornata!
-		when "LUNEDI_3":
-			Omar: Buongiorno Osammà! Finalmente ricomincia una nuova settimana, eh! Che bella giornata!
-		when "MARTEDI_3":
-			Omar: Buongiorno Osammà! Oggi è martedì della terza settimana del mese! Che bella giornata!
-		when "MERCOLEDI_3":
-			Omar: Buongiorno Osammà! Oggi è mercoledì della terza settimana del mese! Che bella giornata!
-		when "GIOVEDI_3":
-			Omar: Buongiorno Osammà! Oggi è giovedì della terza settimana del mese! Che bella giornata!
-		when "VENERDI_3":
-			Omar: Buongiorno Osammà! Oggi è venerdì della terza settimana del mese! Che bella giornata!
-		when "SABATO_3":
-			Omar: Buongiorno Osammà! Oggi è sabato della terza settimana del mese! Che bella giornata!
-		when "DOMENICA_3":
-			Omar: Buongiorno Osammà! Oggi è domenica della terza settimana del mese! Che bella giornata!
-		when "LUNEDI_4":
-			Omar: Buongiorno Osammà! Finalmente ricomincia una nuova settimana, eh! Che bella giornata!
-		when "MARTEDI_4":
-			Omar: Buongiorno Osammà! Oggi è martedì della quarta settimana del mese! Che bella giornata!
-		when "MERCOLEDI_4":
-			Omar: Buongiorno Osammà! Oggi è mercoledì della quarta settimana del mese! Che bella giornata!
-		when "GIOVEDI_4":
-			Omar: Buongiorno Osammà! Oggi è giovedì della quarta settimana del mese! Che bella giornata!
-		when "VENERDI_4":
-			Omar: Buongiorno Osammà! Oggi è venerdì della quarta settimana del mese! Che bella giornata!
-		when "SABATO_4":
-			Omar: Buongiorno Osammà! Oggi è sabato della quarta settimana del mese! Che bella giornata!
-		when "DOMENICA_4":
-			Omar: Arrivederci amico mio, spero di essere stato di compagnia tutti questi giorni!
-	Omar: Hai sentito quello che ho detto?
-	- Sì, ho capito tutto.
-		Omar: Ottimo. Allora ci vediamo in giro!
-		set StatoGioco.personaggi_ascoltati_oggi.append("Omar")
-		=> END
-	- Puoi ripetere?
-		Omar: Va bene, va bene, allora te lo ripeto... ascolta bene stavolta!
-		#Dice al codice di saltare indietro all'etichetta sopra
-		=> loop_spiegazione_omar
-else
-	Omar: Ti ho già detto tutto per oggi Osammà! Concentrati sulla tua missione.
+match StatoGioco.ottieni_momento_attuale()
+	when "LUNEDI_1":
+		Omar: Mhh... sei una faccia nuova, non ti avevo mai visto da queste parti. Spero che ti piacerà questa città. È piccola, si, ma è tranquilla. Forse un po' tradizionalista e all'inizio non sarà facile, ma vedrai che in un men che non si dica ti abituerai pure tu! 
+	when "DOMENICA_4":
+		Omar: Arrivederci amico mio, spero di essere stato di compagnia tutti questi giorni!
+	else:
+		Omar: Buongiorno Osammà! Che bella giornata oggi, eh!
+
+Omar: Comunque, se ti interessa, nel mio tempo libero realizzo abiti su misura. Costano 100 euro l'uno. Attento però a non sperperare i tuoi fondi, ricordati che ti servono i soldi per gli ingredienti del sidro!
+- Visualizza negozio
+	do StatoGioco.apri_negozio_outfit()
 	=> END
+- Devo tornare al lavoro, alla prossima!
+	Omar: Certo, capisco. Grazie per esserti fermato, ci vediamo in giro!
+	do StatoGioco.segna_ascoltato("Omar")
+	=> END
+- Scusa, mi sono distratto, puoi ripetere?
+	Omar: Va bene, va bene, te lo ripeto... ma ascolta bene stavolta!
+	=> inizio_omar

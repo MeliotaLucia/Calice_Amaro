@@ -11,31 +11,10 @@ func _ready() -> void:
 	popup_blocco.process_mode = Node.PROCESS_MODE_ALWAYS
 	popup_blocco.theme = tema_personale
 	popup_blocco.get_ok_button().text = " OK "
-	popup_blocco.get_ok_button().add_theme_font_size_override("font_size", 16)
+	popup_blocco.get_ok_button().add_theme_font_size_override("font_size", 20)
 	popup_blocco.confirmed.connect(_sblocca_giocatore)
 	popup_blocco.canceled.connect(_sblocca_giocatore)
 	add_child(popup_blocco)
-	
-	popup_scelta = ConfirmationDialog.new()
-	popup_scelta.title = "Vai a dormire?"
-	popup_scelta.dialog_text = "Oggi non ho parlato con nessuno.\nDovrei già andare a dormire?"
-	var bottone_ok = popup_scelta.get_ok_button()
-	bottone_ok.text = " Sì, vai\n a dormire "
-	bottone_ok.add_theme_font_size_override("font_size", 16)
-	bottone_ok.custom_minimum_size = Vector2(120, 45)
-	if not bottone_ok.mouse_entered.is_connected(bottone_ok.grab_focus):
-		bottone_ok.mouse_entered.connect(bottone_ok.grab_focus)
-	var bottone_annulla = popup_scelta.get_cancel_button()
-	bottone_annulla.text = " No, faccio\n un altro giro "
-	bottone_annulla.add_theme_font_size_override("font_size", 16)
-	bottone_annulla.custom_minimum_size = Vector2(120, 45)
-	if bottone_annulla != null and not bottone_annulla.mouse_entered.is_connected(bottone_annulla.grab_focus):
-		bottone_annulla.mouse_entered.connect(bottone_annulla.grab_focus)
-	popup_scelta.process_mode = Node.PROCESS_MODE_ALWAYS
-	popup_scelta.theme = tema_personale
-	popup_scelta.confirmed.connect(_on_conferma_sonno)
-	popup_scelta.canceled.connect(_sblocca_giocatore)
-	add_child(popup_scelta)
 
 func interagisci() -> void:
 	var momento = StatoGioco.ottieni_momento_attuale()

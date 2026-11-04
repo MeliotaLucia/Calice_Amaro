@@ -1,9 +1,10 @@
 extends CanvasLayer
 
 @onready var testo_tutorial: RichTextLabel = $MargineFumetto/HBoxContainer/SfondoFumetto/TestoTutorial
-var fase_corrente: Fase = Fase.MOVIMENTO
+var fase_corrente: Fase = Fase.INTRO
 var timer_transizione: bool = false
 enum Fase {
+	INTRO,
 	MOVIMENTO,
 	CORSA,
 	USCITA,
@@ -25,6 +26,7 @@ enum Fase {
 }
 
 func _ready() -> void:
+	StatoGioco.interfaccia_bloccata = true
 	aggiorna_testo_tutorial()
 
 func get_tasto(azione: String) -> String:
@@ -76,8 +78,10 @@ func get_tasto(azione: String) -> String:
 
 func aggiorna_testo_tutorial() -> void:
 	match fase_corrente:
+		Fase.INTRO:
+			testo_tutorial.text = "Eccomi qui! Dovrei fare mente locale prima di proseguire: mi chiamo Osammà e mi sono appena trasferito in questo paese. Ho investito tutti i miei risparmi per acquistare una bancarella del sidro di mele e pagare le relative certificazioni... Ora mi rimangono solo 30 euro, giusti giusti per comprare gli ingredienti della prima settimana!\n(Premi " + get_tasto("interagisci") + " per iniziare)"
 		Fase.MOVIMENTO:
-			testo_tutorial.text = "Eccomi qui! Dovrei iniziare a familiarizzare con questa nuova casa. Posso muovermi usando " + get_tasto("muoversi") + "."
+			testo_tutorial.text = "Dovrei iniziare a familiarizzare con questa nuova casa. Posso muovermi usando " + get_tasto("muoversi") + "."
 		Fase.CORSA:
 			testo_tutorial.text = "Un po' di energia! Se clicco " + get_tasto("corsa") + ", posso correre e spostarmi più velocemente."
 		Fase.USCITA:
@@ -114,18 +118,26 @@ func aggiorna_testo_tutorial() -> void:
 func _input(event: InputEvent) -> void:
 	if timer_transizione:
 		return
+	if StatoGioco.negozio_aperto:
+		return
+	if fase_corrente == Fase.INTRO:
+		if event.is_action_pressed("interagisci"):
+			StatoGioco.interfaccia_bloccata = false
+			avanza_fase(Fase.MOVIMENTO,true)
+		return
 	if StatoGioco.interfaccia_bloccata:
-			return
+		return
 	match fase_corrente:
 		Fase.MOVIMENTO:
 			if event.is_action_pressed("sinistra") or event.is_action_pressed("destra") or event.is_action_pressed("sopra") or event.is_action_pressed("sotto") or event.is_action_pressed("corsa"):
 				avanza_fase(Fase.CORSA)
 		Fase.CORSA:
 			if event.is_action_pressed("corsa"): 
+				get_tree().call_group("MuriTutorial", "sblocca_uscita")
 				avanza_fase(Fase.USCITA)
 		Fase.USCITA:
 			if event.is_action_pressed("interagisci"):
-				avanza_fase(Fase.RIENTRO)
+				avanza_fase(Fase.RIENTRO,true)
 		Fase.RIENTRO:
 			if event.is_action_pressed("interagisci"):
 				avanza_fase(Fase.PARLARE)
@@ -152,24 +164,27 @@ func _input(event: InputEvent) -> void:
 				avanza_fase(Fase.RESILIENZA)
 		Fase.RESILIENZA:
 			if event.is_action_pressed("interagisci"):
-				avanza_fase(Fase.SALVATAGGIO)
+				avanza_fase(Fase.SALVATAGGIO,true)
 		Fase.SALVATAGGIO:
 			if event.is_action_pressed("interagisci"):
-				avanza_fase(Fase.BANCARELLA)
+				avanza_fase(Fase.BANCARELLA,true)
 		Fase.BANCARELLA:
 			if event.is_action_pressed("interagisci"):
-				avanza_fase(Fase.INFO)
+				avanza_fase(Fase.INFO,true)
 		Fase.INFO:
 			if event.is_action_pressed("interagisci"):
-				avanza_fase(Fase.MENU)
+				avanza_fase(Fase.MENU,true)
 		Fase.MENU:
 			if event.is_action_pressed("ui_cancel") or event.is_action_pressed("menu_pausa"): 
 				avanza_fase(Fase.FINETUT)
 		Fase.FINETUT:
 			if event.is_action_pressed("interagisci"):
+				StatoGioco.deve_fare_tutorial = false
 				queue_free()
 
-func avanza_fase(nuova_fase: Fase) -> void:
+func avanza_fase(nuova_fase: Fase, consuma_input: bool = false) -> void:
+	if consuma_input:
+		get_viewport().set_input_as_handled()
 	fase_corrente = nuova_fase
 	timer_transizione = true
 	aggiorna_testo_tutorial()

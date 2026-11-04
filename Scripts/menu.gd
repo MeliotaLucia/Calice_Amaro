@@ -15,6 +15,11 @@ var stiamo_creando_nuova_partita: bool = false
 var slot_in_attesa_di_conferma: int = 0
 
 func _ready() -> void:
+	popup_sovrascrivi.get_cancel_button().add_theme_font_size_override("font_size", 20)
+	popup_sovrascrivi.get_ok_button().add_theme_font_size_override("font_size", 20)
+	popup_reset.get_cancel_button().add_theme_font_size_override("font_size", 20)
+	popup_reset.get_ok_button().add_theme_font_size_override("font_size", 20)
+	
 	menu_bottoni.visible = true
 	if pannello_slot:
 		pannello_slot.visible = false

@@ -1,0 +1,194 @@
+[gd_scene load_steps=6 format=3 uid="uid://chlagc5bui1tm"]
+
+[ext_resource type="Theme" uid="uid://bm45p4vmb15sl" path="res://Assets/Themes/themeUniversal.tres" id="1_7i2pj"]
+[ext_resource type="Script" uid="uid://d25fbbq8td6r4" path="res://Scripts/negozio_outfit.gd" id="1_ksuuj"]
+[ext_resource type="Texture2D" uid="uid://bgj5y7e6xwvkl" path="res://Assets/Images/Characters/Osammà/frame0000.png" id="2_ksuuj"]
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_7sob1"]
+color = Color(1, 1, 1, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_1dy64"]
+
+[node name="NegozioOutfit" type="CanvasLayer"]
+process_mode = 3
+layer = 100
+script = ExtResource("1_ksuuj")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.588235)
+
+[node name="PanelContainer" type="PanelContainer" parent="."]
+custom_minimum_size = Vector2(1000, 500)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -500.0
+offset_top = -250.0
+offset_right = 500.0
+offset_bottom = 250.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_7i2pj")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer"]
+layout_mode = 2
+mouse_filter = 2
+alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/HBoxContainer"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Outfit1" type="TextureRect" parent="PanelContainer/HBoxContainer/VBoxContainer"]
+custom_minimum_size = Vector2(200, 400)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("2_ksuuj")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="HSeparator" type="HSeparator" parent="PanelContainer/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 14
+theme_override_styles/separator = SubResource("StyleBoxLine_7sob1")
+
+[node name="BtnOutfit1" type="Button" parent="PanelContainer/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+text = "ACQUISTA"
+
+[node name="VSeparator2" type="VSeparator" parent="PanelContainer/HBoxContainer"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 22
+theme_override_styles/separator = SubResource("StyleBoxEmpty_1dy64")
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="PanelContainer/HBoxContainer"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Outfit2" type="TextureRect" parent="PanelContainer/HBoxContainer/VBoxContainer2"]
+custom_minimum_size = Vector2(200, 400)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("2_ksuuj")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="HSeparator" type="HSeparator" parent="PanelContainer/HBoxContainer/VBoxContainer2"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 14
+theme_override_styles/separator = SubResource("StyleBoxLine_7sob1")
+
+[node name="BtnOutfit2" type="Button" parent="PanelContainer/HBoxContainer/VBoxContainer2"]
+layout_mode = 2
+text = "ACQUISTA"
+
+[node name="VSeparator" type="VSeparator" parent="PanelContainer/HBoxContainer"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 22
+theme_override_styles/separator = SubResource("StyleBoxEmpty_1dy64")
+
+[node name="VBoxContainer3" type="VBoxContainer" parent="PanelContainer/HBoxContainer"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Outfit3" type="TextureRect" parent="PanelContainer/HBoxContainer/VBoxContainer3"]
+custom_minimum_size = Vector2(200, 400)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("2_ksuuj")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="HSeparator" type="HSeparator" parent="PanelContainer/HBoxContainer/VBoxContainer3"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 14
+theme_override_styles/separator = SubResource("StyleBoxLine_7sob1")
+
+[node name="BtnOutfit3" type="Button" parent="PanelContainer/HBoxContainer/VBoxContainer3"]
+layout_mode = 2
+text = "ACQUISTA"
+
+[node name="VSeparator3" type="VSeparator" parent="PanelContainer/HBoxContainer"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 22
+theme_override_styles/separator = SubResource("StyleBoxEmpty_1dy64")
+
+[node name="VBoxContainer4" type="VBoxContainer" parent="PanelContainer/HBoxContainer"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Outfit4" type="TextureRect" parent="PanelContainer/HBoxContainer/VBoxContainer4"]
+custom_minimum_size = Vector2(200, 400)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("2_ksuuj")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="HSeparator" type="HSeparator" parent="PanelContainer/HBoxContainer/VBoxContainer4"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 14
+theme_override_styles/separator = SubResource("StyleBoxLine_7sob1")
+
+[node name="BtnOutfit4" type="Button" parent="PanelContainer/HBoxContainer/VBoxContainer4"]
+layout_mode = 2
+text = "ACQUISTA"
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="Indietro" type="Button" parent="PanelContainer/MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 8
+theme_override_font_sizes/font_size = 20
+text = "⬈"
+
+[node name="AttenzioneSoldi" type="AcceptDialog" parent="PanelContainer"]
+title = "Attenzione"
+size = Vector2i(247, 114)
+ok_button_text = " OK "
+dialog_text = "Non hai abbastanza soldi per
+comprare l'outfit"
+
+[node name="ConfermaAcquisto" type="ConfirmationDialog" parent="PanelContainer"]
+title = "Attenzione"
+size = Vector2i(279, 100)
+ok_button_text = " Si "
+dialog_text = "Sicuro di voler comprare l'outfit?"
+cancel_button_text = " No "
+
+[node name="GiaIndossato" type="AcceptDialog" parent="PanelContainer"]
+title = "Attenzione"
+size = Vector2i(286, 128)
+ok_button_text = " OK "
+dialog_text = "L'outfit selezionato attualmente è
+già indossato"
+
+[node name="ConfermaConfermaAcquisto" type="ConfirmationDialog" parent="PanelContainer"]
+auto_translate_mode = 1
+title = "Attenzione!"
+size = Vector2i(389, 186)
+ok_button_text = " Si "
+dialog_text = "Acquistando questo outfit, non hai abbastanza 
+soldi per comprare gli ingredienti per il sidro,
+conducendoti in BANCAROTTA. 
+Vuoi davvero proseguire? "
+cancel_button_text = " No "

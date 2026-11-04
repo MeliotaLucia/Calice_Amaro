@@ -28,15 +28,49 @@ func ferma_corsa() -> void:
 	SPEED = sta_correndo(correndo)
 
 #DA CANCELLARE ALLA FINE; SERVE SOLO PER AVERE LA POSIZIONE QUANDO CLICCO P e mo anche la n per sapere la resilienza è da togliere eh
-func _input(event: InputEvent) -> void:
+func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and event.keycode == KEY_P:
 		print("Coordinate attuali: Vector2", global_position)
 		print("Arrotondato: Vector2", global_position.round())
+	if event is InputEventKey and event.pressed and event.keycode == KEY_N:
+		print(StatoGioco.resilienza)
+		
 	if event.is_action_pressed("corsa"):
 		correndo = not correndo
 		SPEED = sta_correndo(correndo)
-	if event is InputEventKey and event.pressed and event.keycode == KEY_N:
-		print(StatoGioco.resilienza)
+
+	if event.is_action_pressed("chat"):
+		chat()
+		
+	if event.is_action_pressed("interagisci"):
+		if sta_parlando:
+			return
+		npc_vicini = npc_vicini.filter(func(npc): return is_instance_valid(npc))
+		objects = objects.filter(func(obj): return is_instance_valid(obj))
+		if objects.size() > 0:
+			var target = objects[0]
+			if target.has_method("interagisci"):
+				if StatoGioco.deve_fare_tutorial and target.name.to_lower().begins_with("bancarella"):
+					return 
+				ferma_corsa()
+				indicatore_tasto.hide()
+				target.interagisci()
+				return
+			for figlio in target.get_children():
+				if figlio.has_method("interagisci"):
+					if StatoGioco.deve_fare_tutorial and target.name.to_lower().begins_with("bancarella"):
+						return
+					ferma_corsa()
+					indicatore_tasto.hide()
+					figlio.interagisci()
+					return
+		var aree = chat_box.get_overlapping_areas()
+		for area in aree:
+			if area.has_method("interagisci"):
+				ferma_corsa()
+				indicatore_tasto.hide()
+				area.interagisci()
+				return
 
 func imposta_limiti_camera(mappa_tile: TileMapLayer) -> void:
 	if camera_2d and mappa_tile:
@@ -48,37 +82,29 @@ func imposta_limiti_camera(mappa_tile: TileMapLayer) -> void:
 		limite_max = offset_mappa + Vector2(rettangolo.end.x * dimensione_cella.x, rettangolo.end.y * dimensione_cella.y)
 
 func _ready() -> void:
+	indicatore_tasto.hide()
 	chatbox_offset = chat_box.position
 	chat_box.monitoring = true
 	DialogueManager.dialogue_started.connect(_on_dialogo_iniziato)
 	DialogueManager.dialogue_ended.connect(_on_dialogo_finito)
 	StatoGioco.player = self
+	aggiorna_outfit()
 
 func _physics_process(_delta: float) -> void:
-	if Input.is_action_just_pressed("chat"):
-		chat()
-	if Input.is_action_just_pressed("interagisci"):
-		if sta_parlando:
-			return
-		var aree = chat_box.get_overlapping_areas()
-		var corpi = chat_box.get_overlapping_bodies()
-		for area in aree:
-			if area.has_method("interagisci"):
-				ferma_corsa()
-				indicatore_tasto.hide()
-				area.interagisci()
-				return
-		for corpo in corpi:
-			if corpo.has_method("interagisci"):
-				ferma_corsa()
-				indicatore_tasto.hide()
-				corpo.interagisci()
-				return
 	if sta_parlando:
 		velocity = Vector2.ZERO
 		move_and_slide()
 		process_animation()
+		indicatore_tasto.hide()
 		return
+		
+	if StatoGioco.interfaccia_bloccata:
+		velocity = Vector2.ZERO
+		process_animation()
+		move_and_slide()
+		indicatore_tasto.hide()
+		return
+		
 	process_movement()
 	process_animation()
 	move_and_slide()
@@ -257,7 +283,7 @@ func avvia_crisi_emotiva() -> void:
 
 # Con indicatore intendo il tasto che il player deve cliccare quando sta interagendo 
 func gestisci_indicatore() -> void:
-	if sta_parlando:
+	if sta_parlando or StatoGioco.interfaccia_bloccata:
 		indicatore_tasto.hide()
 		return
 
@@ -317,3 +343,20 @@ func gestisci_indicatore() -> void:
 		indicatore_tasto.global_position = target.global_position + Vector2(centrezza_indicatore, offset_y)
 	else:
 		indicatore_tasto.hide()
+
+#func aggiorna_outfit() -> void:
+#	var percorso_frames = ""
+#	match StatoGioco.outfit_corrente:
+#		"uno": percorso_frames = "res://Resources/osamma_uno.tres"
+#		"due": percorso_frames = "res://Resources/osamma_due.tres"
+#		"tre": percorso_frames = "res://Resources/osamma_tre.tres"
+#		"quattro": percorso_frames = "res://Resources/osamma_quattro.tres"
+#	if ResourceLoader.exists(percorso_frames):
+#		animatedSprite2D.sprite_frames = load(percorso_frames)
+
+func aggiorna_outfit() -> void:
+	match StatoGioco.outfit_corrente:
+		"uno": animatedSprite2D.modulate = Color.WHITE
+		"due": animatedSprite2D.modulate = Color(0.5, 1.0, 0.5)
+		"tre": animatedSprite2D.modulate = Color(0.5, 0.5, 1.0)
+		"quattro": animatedSprite2D.modulate = Color(1.0, 0.5, 0.5)

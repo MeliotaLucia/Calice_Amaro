@@ -1,7 +1,7 @@
 [gd_scene load_steps=9 format=3 uid="uid://u4t6b7jv3q5j"]
 
 [ext_resource type="Script" uid="uid://becit64pok2qf" path="res://Scripts/riepilogo_settimana.gd" id="1_pw345"]
-[ext_resource type="Texture2D" uid="uid://csefhj4dlktxq" path="res://Assets/Images/Decorations/RiepilogoSettimana/post.png" id="2_o1sme"]
+[ext_resource type="Texture2D" uid="uid://b4w5mjmcdud6n" path="res://Assets/Images/Decorations/RiepilogoSettimana/post.png" id="2_o1sme"]
 [ext_resource type="FontFile" uid="uid://bxaa57fjs80cn" path="res://Assets/Fonts/Stylish-Regular.ttf" id="3_wcyth"]
 [ext_resource type="Texture2D" uid="uid://cwdusce3l7h76" path="res://Assets/Images/Decorations/RiepilogoSettimana/icon1.png" id="4_fnj2r"]
 [ext_resource type="Texture2D" uid="uid://b8csh8wymkaja" path="res://Assets/Images/Decorations/IconTaccuino/frecciaAvanti.png" id="5_2qyoy"]

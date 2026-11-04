@@ -92,7 +92,7 @@ grow_vertical = 2
 texture = ExtResource("1_5d51p")
 
 [node name="AnimatedOsamma" type="AnimatedSprite2D" parent="."]
-position = Vector2(552, 158)
+position = Vector2(564, 233)
 scale = Vector2(1.1, 1.1)
 sprite_frames = SubResource("SpriteFrames_wmo53")
 animation = &"idle"
@@ -101,7 +101,7 @@ frame = 6
 frame_progress = 0.623572
 
 [node name="Bancarella" type="Sprite2D" parent="."]
-position = Vector2(551, 158)
+position = Vector2(572, -106)
 texture = ExtResource("2_huk4p")
 
 [node name="UI" type="CanvasLayer" parent="."]
@@ -170,10 +170,10 @@ theme_override_font_sizes/font_size = 70
 text = "Momento di Vendita"
 
 [node name="PuntoSpawn" type="Marker2D" parent="."]
-position = Vector2(1181, 477)
+position = Vector2(1241, 606)
 
 [node name="PuntoVendita" type="Marker2D" parent="."]
-position = Vector2(559, 347)
+position = Vector2(568, 421)
 
 [node name="PuntoUscita" type="Marker2D" parent="."]
-position = Vector2(-41, 501)
+position = Vector2(-59, 602)

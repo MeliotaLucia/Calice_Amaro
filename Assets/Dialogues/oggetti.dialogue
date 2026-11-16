@@ -1,0 +1,110 @@
+~ frigo
+Tu: (Guarda la bandiera nigeriana incollata sullo sportello...)
+Tu: Un piccolo pezzo di casa. Mi dà la forza di alzarmi ogni mattina e continuare a lottare.
+=> END
+
+~ tavolo_casa
+Tu: Su questo tavolo c'è quello di cui ho bisogno per iniziare la vendita.
+Tu: Calcoli, fatture, le rate per aver comprato la bancarella, i moduli delle certificazioni... tutti questi documenti segnano il mio inizio.
+=> END
+
+~ libri_comodino
+Tu: Qualche buon libro per staccare la spina la sera. Se solo avessi l'energia per leggerli prima di crollare addormentato.
+=> END
+
+~ mensole_frutta
+Tu: Quanta varietà... Viola tiene la sua frutta in modo impeccabile, i colori sono bellissimi.
+=> END
+
+~ varieta_spezie
+Tu: Il profumo in questa stanza è incredibile. Ci sono spezie provenienti da ogni angolo del mondo.
+=> END
+
+~ tavolo_rotondo_spezie
+Tu: Oltre a queste spezie meravigliose, devo dire che questo tavolo rotondo è davvero un pezzo d'artigianato notevole. Ottimo gusto.
+=> END
+
+~ barili_zucchero
+Tu: Pieni fino all'orlo di zucchero grezzo e raffinato. Mario non scherza per niente con le scorte.
+=> END
+
+~ aiuola
+if StatoGioco.aiuola_innaffiata_oggi == false
+	Tu: Che bella aiuola... però la terra mi sembra un po' secca.
+	- Innaffia l'aiuola
+		set StatoGioco.aiuola_innaffiata_oggi = true
+		set StatoGioco.resilienza += 1
+		Tu: Ecco fatto! A volte basta davvero poco per ricordarsi che c'è anche della bellezza in queste strade.
+		Tu: Non so perché, ma dedicare un attimo a queste foglie mi fa sempre sentire più sereno.
+	- Non innaffiare
+		Tu: Magari ci penserà qualcun altro più tardi. Devo pensare al sidro.
+else
+	Tu: L'ho già innaffiata oggi. La terra è bella umida, le piante stanno bene.
+=> END
+
+~ albero_desideri
+Cartello: Questo è l'antico Albero dei Desideri. Confida le tue speranze al tronco e il vento le porterà lontano.
+if StatoGioco.desiderio_espresso_settimana == false
+	Tu: Mmh... forse dovrei fare un tentativo. Cosa desidero di più in questo momento?
+	- Voglio che gli affari prosperino.
+		Tu: Spero che le vendite del sidro decollino definitivamente. Mi serve stabilità.
+	- Voglio essere accettato.
+		Tu: Vorrei solo vivere in pace con la comunità, senza più quegli sguardi diffidenti addosso.
+	- Voglio solo essere lasciato in pace.
+		Tu: Che mi ignorino pure. Basta che smettano di mettermi i bastoni tra le ruote.
+	set StatoGioco.desiderio_espresso_settimana = true
+else
+	Tu: Ho già espresso il mio desiderio per questa settimana. Le cose richiedono tempo.
+=> END
+
+~ cartelli_citta
+Cartello: BENVENUTI IN PAESE. DIREZIONI:
+Cartello: Nord-Est -> Albero dei Desideri (Piazza Centrale).
+Cartello: Nord-Est -> Bottega delle Spezie.
+Cartello: Nord-Ovest -> Bottega dello Zucchero.
+Cartello: Est -> [...] (Luogo Misterioso).
+Cartello: Sud-Est -> Ortofrutta.
+=> END
+
+~ cespuglio
+if StatoGioco.cespugli_frugati_oggi.has(StatoGioco.cespuglio_corrente)
+	Tu: In questo cespuglio ho già cercato, non è rimasto niente. Devo provarne un altro.
+	=> END
+if StatoGioco.ricerche_cespuglio_oggi == 3
+	Tu: Ho già ravanato abbastanza tra le piante oggi. Se la gente mi vede continuare a infilare le mani in tutti i cespugli della città, penserà che sono un ladro o un pazzo.
+	Tu: Meglio mantenere un po' di contegno e concentrarsi sul lavoro.
+	=> END
+Tu: Un cespuglio bello folto.
+Tu: Chissà, forse tra le foglie c'è nascosto qualcosa...
+- Fruga tra i rami
+	do StatoGioco.cespugli_frugati_oggi.append(StatoGioco.cespuglio_corrente)
+	set StatoGioco.ricerche_cespuglio_oggi += 1
+	if StatoGioco.tenta_fortuna(5) == true
+		Tu: Incredibile! Ho trovato 1 euro incastrato tra i rami!
+		do GestoreAudio.riproduci_effetto(GestoreAudio.entrataMon)
+		set StatoGioco.monete += 1.0
+	else
+		Tu: Niente da fare, solo foglie secche, polvere e qualche insetto.
+- Lascia perdere
+	Tu: Meglio non sporcarsi le mani per niente.
+=> END
+
+~ outlet
+Tu: Ci sono dei completi davvero interessanti appesi qui. I tessuti sembrano di ottima fattura.
+Tu: Magari dovrei fare due chiacchiere con la ragazza affianco. Sono sicuro che potrà darmi qualche informazione in più.
+=> END
+
+~ cartello_bar
+Cartello: OPEN SOON!
+Tu: Pare che questo bar fosse aperto prima ma l'hanno chiuso per lavori di ristrutturazione. Tutto il paese è in hype per la riapertura, non vedo l'ora!
+=> END
+
+~ bacheca_eventi
+Tu: La bacheca comunale. C'è sempre un sacco di roba appesa.
+Tu: "Corso di ceramica", "Cercasi gatto smarrito", "Festa patronale in arrivo"... È una comunità viva, spero di farne parte.
+=> END
+
+~ supermercato
+Tu: Il supermercato del paese. Ci passo ogni settimana per fare rifornimento.
+Tu: L'unico posto dove riesco a trovare i calici di plastica biodegradabile a buon prezzo per servire il sidro.
+=> END

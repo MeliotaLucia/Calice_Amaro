@@ -1,7 +1,17 @@
 ~ npc_1
+match StatoGioco.scegli_variante_dialogo(3)
+	when 0:
+		=> npc_1_a
+	when 1:
+		=> npc_1_b
+	when 2:
+		=> npc_1_c
+=> END
+
+~ npc_1_a
 Cliente: Ciao! Volevo farti i complimenti: per essere un ragazzo delle tue parti, sei davvero pulito e ordinato. Bel banchetto!
 - Sorridi, incassa e ignora la frecciatina
-	Tu: Grazie mille. Il sidro viene {{prezzo_attuale}} euro.
+	Tu: Grazie mille. Il sidro viene {{"%.2f" % prezzo_attuale}} euro.
 	Cliente: Tieni, tieni pure il resto per il disturbo. Siete dei gran lavoratori, voi.
 	do StatoGioco.applica_esito_cliente(prezzo_attuale + 1.0, 0)
 - Fai notare il razzismo nella frase offendendoti
@@ -11,12 +21,44 @@ Cliente: Ciao! Volevo farti i complimenti: per essere un ragazzo delle tue parti
 	do StatoGioco.applica_esito_cliente(0, -10)
 => END
 
+~ npc_1_b
+Cliente: Ciao! Senti, ma tu... dove abiti? No, ma dico veramente, da dove vieni? Non di qui, immagino.
+- Rispondi pazientemente
+	Tu: Vivo in paese adesso, ma le mie origini sono nigeriane. Il sidro viene {{"%.2f" % prezzo_attuale}} euro.
+	Cliente: Ah, ecco, lo sapevo! Beh, benvenuto allora. Tieni, i soldi giusti.
+	do StatoGioco.applica_esito_cliente(prezzo_attuale, 0)
+- Rispondi con fastidio per l'invadenza
+	Tu: Vengo da casa mia, signore. E sono qui per vendere il sidro, non per fare l'albero genealogico. Compra o no?
+	Cliente: Ehi, calmati! Facevo solo un po' di conversazione. Siete sempre tutti così sulla difensiva... me ne vado!
+	do StatoGioco.applica_esito_cliente(0, -10)
+=> END
+
+~ npc_1_c
+Cliente: Ciao ragazzo. Guarda, te lo dico proprio con sincerità: non sei nemmeno così nero come gli altri, eh! Sembri uno a posto tu.
+- Fai buon viso a cattivo gioco per vendere
+	Tu: ...Grazie. Cerco di fare del mio meglio. Sono {{"%.2f" % prezzo_attuale}} euro.
+	Cliente: Ecco a te. Continua così che ti integri bene!
+	do StatoGioco.applica_esito_cliente(prezzo_attuale, -10)
+- Rifiuta la discriminazione "positiva"
+	Tu: Questo è un commento profondamente ignorante. Non è il colore della pelle a stabilire se una persona è "a posto".
+	Cliente: Madonna, era un complimento! Volevo farti un favore! Ma restate pure tra di voi se dovete trattare così la gente!
+	do StatoGioco.applica_esito_cliente(0, 0)
+=> END
+
 ~ npc_2
+match StatoGioco.scegli_variante_dialogo(2)
+	when 0:
+		=> npc_2_a
+	when 1:
+		=> npc_2_b
+=> END
+
+~ npc_2_a
 Cliente: [Guarda la bancarella con sospetto, stringendo la borsa a sé] 
 Cliente: Senti... ma tu hai tutte le certificazioni di igiene per vendere questa roba? Chi mi dice che l'hai preparata con le mani pulite?
 - Mantieni la calma e mostra professionalità
 	Tu: Assolutamente sì, signora. Tutto è preparato e imbottigliato seguendo rigorosamente le norme sanitarie.
-	Tu: Un bicchiere costa {{prezzo_attuale}} euro.
+	Tu: Un bicchiere costa {{"%.2f" % prezzo_attuale}} euro.
 	Cliente: Uhm... d'accordo. Ecco i soldi. Ma farò molta attenzione...
 	do StatoGioco.applica_esito_cliente(prezzo_attuale, 0)
 - Perdi la pazienza davanti al pregiudizio
@@ -25,11 +67,24 @@ Cliente: Senti... ma tu hai tutte le certificazioni di igiene per vendere questa
 	do StatoGioco.applica_esito_cliente(0, -15)
 => END
 
+~ npc_2_b
+Cliente: [Fissa i bicchieri con aria critica]
+Cliente: Ma tutti gli ingredienti vengono dall'Italia, sì? Perché te lo dico chiaramente: mica mi fido degli alimenti che vengono dai paesi vostri. Chissà che ci mettete dentro.
+- Rassicura la cliente con i fatti
+	Tu: Le mele sono della signora Viola e lo zucchero è del signor Mario, proprio qui in paese. Tutto rigorosamente locale. Il bicchiere viene {{"%.2f" % prezzo_attuale}} euro.
+	Cliente: Ah. Beh... se garantiscono loro, allora mi fido. Dammi un bicchiere, tieni.
+	do StatoGioco.applica_esito_cliente(prezzo_attuale, 0)
+- Fai notare l'ipocrisia con sarcasmo
+	Tu: Si preoccupa tanto del mio sidro locale, signora, quando l'etichetta del suo maglione dice chiaramente che viene da una fabbrica in Bangladesh?
+	Cliente: [Sgrana gli occhi indignata] Come osi?! Maleducato! È l'ultima volta che mi fermo a questa bancarella di disgraziati!
+	do StatoGioco.applica_esito_cliente(0, -15)
+=> END
+
 ~ npc_3
-Cliente: Ciao! Che bel progetto che hai messo su. So quanto è difficile avviare un'attività da zero, specialmente dovendo superare mille pregiudizi. 
+Cliente: Ciao! Che bel progetto che hai messo su. So quanto è difficile avviare un'attività da zero... posso solo immaginare quanto lo sia dovendo superare mille pregiudizi. 
 Cliente: Hai tutto il mio supporto. Vorrei un bicchiere, per favore.
 - Ringrazia con sincerità
-	Tu: Grazie, le tue parole significano davvero molto per me, specialmente oggi. Un bicchiere viene {{prezzo_attuale}} euro.
+	Tu: Grazie, le tue parole significano davvero molto per me, specialmente oggi. Un bicchiere viene {{"%.2f" % prezzo_attuale}} euro.
 	Cliente: Tieni! E non voglio il resto. Continua così, stai facendo un ottimo lavoro!
 	do StatoGioco.applica_esito_cliente(prezzo_attuale + 3.0, 10)
 - Stai sulla difensiva e rispondi sgarbamente
@@ -43,11 +98,11 @@ Cliente: Hai tutto il mio supporto. Vorrei un bicchiere, per favore.
 Cliente: Senti, il tuo sidro ha una bella faccia, ma facciamo che te lo pago la metà. 
 Cliente: Dai, fammi lo sconto. Tanto a voi queste cose costano poco e niente, ci fate la cresta sopra, no?
 - Abbassa la testa per non perdere la vendita
-	Tu: ...Va bene. Per questa volta glielo lascio a {{prezzo_attuale * 0.5}} euro.
+	Tu: ...Va bene. Per questa volta glielo lascio a {{"%.2f" % (prezzo_attuale * 0.5)}} euro.
 	Cliente: Visto? Sapevo che alla fine ci saremmo messi d'accordo.
 	do StatoGioco.applica_esito_cliente(prezzo_attuale * 0.5, -10)
 - Difendi il valore del tuo lavoro
-	Tu: Il prezzo è esposto sul cartello. Sono {{prezzo_attuale}} euro, niente sconti. È il frutto del mio duro lavoro.
+	Tu: Il prezzo è esposto sul cartello. Sono {{"%.2f" % prezzo_attuale}} euro, niente sconti. È il frutto del mio duro lavoro.
 	Cliente: Che tirchio! Tienitelo pure, me lo vado a comprare al supermercato che mi costa meno.
 	do StatoGioco.applica_esito_cliente(0, 0)
 - Insultalo per la tirchieria
@@ -63,10 +118,10 @@ Cliente: Capisco perfettamente quanto sia tosta doversi fare spazio in mezzo a q
 - Confidati e apri il tuo cuore
 	Tu: A dire il vero è dura. Certe volte, qualsiasi cosa io faccia, sembra non andare bene. Affronto sguardi strani tutto il giorno.
 	Cliente: Ti capisco al cento per cento, fratello. Ci sono passata anch'io. Tieni duro, non sei solo, il tuo lavoro vale.
-	Cliente: Dammi un bel bicchiere, ecco i tuoi {{prezzo_attuale}} euro!
-	do StatoGioco.applica_esito_cliente(prezzo_attuale, 20)
+	Cliente: Dammi un bel bicchiere, ecco i tuoi {{"%.2f" % prezzo_attuale}} euro!
+	do StatoGioco.applica_esito_cliente(prezzo_attuale, 15)
 - Resta sul professionale, mantenendo le distanze
-	Tu: Tutto bene, grazie. Si cerca di lavorare. Il sidro costa {{prezzo_attuale}} euro.
+	Tu: Tutto bene, grazie. Si cerca di lavorare. Il sidro costa {{"%.2f" % prezzo_attuale}} euro.
 	Cliente: Ah, ok. Certo, ti capisco, sei concentrato.
 	Cliente: Ecco a te i soldi. In bocca al lupo per l'attività!
 	do StatoGioco.applica_esito_cliente(prezzo_attuale, 0)
@@ -76,17 +131,17 @@ Cliente: Capisco perfettamente quanto sia tosta doversi fare spazio in mezzo a q
 Cliente: Ehi, ciao di nuovo! Come va la lotta quotidiana oggi?
 - Confidati
 	Tu: Oggi è un po' pesante, ma si va avanti. Fa davvero piacere vedere una faccia amica in mezzo alla folla, grazie.
-	Cliente: Sempre dalla tua parte! Un bicchiere del solito, tieni i tuoi {{prezzo_attuale}} euro. Non mollare!
-	do StatoGioco.applica_esito_cliente(prezzo_attuale, 20)
+	Cliente: Sempre dalla tua parte! Un bicchiere del solito, tieni i tuoi {{"%.2f" % prezzo_attuale}} euro. Non mollare!
+	do StatoGioco.applica_esito_cliente(prezzo_attuale, 15)
 - Resta professionale
-	Tu: Si lavora, si va avanti. Il solito bicchiere per {{prezzo_attuale}} euro?
+	Tu: Si lavora, si va avanti. Il solito bicchiere per {{"%.2f" % prezzo_attuale}} euro?
 	Cliente: Esatto, grazie mille. Alla prossima!
 	do StatoGioco.applica_esito_cliente(prezzo_attuale, 0)
 => END
 
 ~ npc_6
 Cliente: Salve, vorrei un bicchiere di sidro. Quant'è?
-Tu: Sono {{prezzo_attuale}} euro, grazie.
+Tu: Sono {{"%.2f" % prezzo_attuale}} euro, grazie.
 Cliente: Perfetto, ecco a lei. Buon lavoro!
 do StatoGioco.applica_esito_cliente(prezzo_attuale, 0)
 => END

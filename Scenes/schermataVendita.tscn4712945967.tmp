@@ -1,0 +1,298 @@
+[gd_scene load_steps=20 format=3 uid="uid://gsu5qwdl7c81"]
+
+[ext_resource type="Texture2D" uid="uid://crpb553lnlqaa" path="res://Assets/Images/Sfondi/vendita.png" id="1_5d51p"]
+[ext_resource type="Script" uid="uid://ct5sw1070qcnp" path="res://Scripts/schermata_vendita.gd" id="1_it1nm"]
+[ext_resource type="Texture2D" uid="uid://ducw6x31xwg4q" path="res://Assets/Images/Decorations/ElementiCitta/bancarella.png" id="2_huk4p"]
+[ext_resource type="Texture2D" uid="uid://ciqky7feihu0s" path="res://Assets/Images/Characters/Osammà/IdleFrontale_Osamma.png" id="3_ala5r"]
+[ext_resource type="FontFile" uid="uid://bxaa57fjs80cn" path="res://Assets/Fonts/Stylish-Regular.ttf" id="3_it1nm"]
+[ext_resource type="Theme" uid="uid://bm45p4vmb15sl" path="res://Assets/Themes/themeUniversal.tres" id="6_xn37u"]
+[ext_resource type="Texture2D" uid="uid://b8csh8wymkaja" path="res://Assets/Images/Decorations/IconTaccuino/frecciaAvanti.png" id="7_rx0pn"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xn37u"]
+atlas = ExtResource("3_ala5r")
+region = Rect2(0, 0, 254, 240)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rx0pn"]
+atlas = ExtResource("3_ala5r")
+region = Rect2(254, 0, 254, 240)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jsnt6"]
+atlas = ExtResource("3_ala5r")
+region = Rect2(508, 0, 254, 240)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5e88n"]
+atlas = ExtResource("3_ala5r")
+region = Rect2(762, 0, 254, 240)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_70e47"]
+atlas = ExtResource("3_ala5r")
+region = Rect2(1016, 0, 254, 240)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wmo53"]
+atlas = ExtResource("3_ala5r")
+region = Rect2(1270, 0, 254, 240)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m7him"]
+atlas = ExtResource("3_ala5r")
+region = Rect2(1524, 0, 254, 240)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w773y"]
+atlas = ExtResource("3_ala5r")
+region = Rect2(1778, 0, 254, 240)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tn3jh"]
+atlas = ExtResource("3_ala5r")
+region = Rect2(2032, 0, 254, 240)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_wmo53"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xn37u")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rx0pn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jsnt6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5e88n")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_70e47")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wmo53")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m7him")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w773y")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tn3jh")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[sub_resource type="FontVariation" id="FontVariation_eg1el"]
+base_font = ExtResource("3_it1nm")
+spacing_glyph = 5
+
+[sub_resource type="Theme" id="Theme_jsnt6"]
+default_font = SubResource("FontVariation_eg1el")
+default_font_size = 42
+
+[node name="SchermataVendita" type="Node2D"]
+script = ExtResource("1_it1nm")
+
+[node name="Sfondo" type="CanvasLayer" parent="."]
+layer = -1
+
+[node name="TextureRect" type="TextureRect" parent="Sfondo"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_5d51p")
+
+[node name="AnimatedOsamma" type="AnimatedSprite2D" parent="."]
+position = Vector2(564, 233)
+scale = Vector2(1.1, 1.1)
+sprite_frames = SubResource("SpriteFrames_wmo53")
+animation = &"idle"
+autoplay = "idle"
+frame = 6
+frame_progress = 0.623572
+
+[node name="Bancarella" type="Sprite2D" parent="."]
+position = Vector2(572, -106)
+texture = ExtResource("2_huk4p")
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="MarginContainer" type="MarginContainer" parent="UI"]
+custom_minimum_size = Vector2(250, 0)
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -250.0
+offset_bottom = 27.0
+grow_horizontal = 0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="UI/MarginContainer"]
+layout_mode = 2
+
+[node name="LabelMonete" type="Label" parent="UI/MarginContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 1
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_it1nm")
+theme_override_font_sizes/font_size = 26
+text = "Cassa: 0 euro"
+
+[node name="VSeparator" type="VSeparator" parent="UI/MarginContainer/HBoxContainer"]
+modulate = Color(0, 0, 0, 1)
+self_modulate = Color(0, 0, 0, 1)
+layout_mode = 2
+theme_override_constants/separation = 1
+
+[node name="LabelClienti" type="Label" parent="UI/MarginContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 8
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_it1nm")
+theme_override_font_sizes/font_size = 26
+text = "Clienti: 10"
+
+[node name="PannelloTransizione" type="ColorRect" parent="UI"]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 1, 1, 0.588235)
+
+[node name="LabelTitolo" type="Label" parent="UI/PannelloTransizione"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -277.0
+offset_top = -35.5
+offset_right = 277.0
+offset_bottom = 35.5
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(277, 35.5)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_it1nm")
+theme_override_font_sizes/font_size = 70
+text = "Momento di Vendita"
+
+[node name="PuntoSpawn" type="Marker2D" parent="."]
+position = Vector2(1241, 606)
+
+[node name="PuntoVendita" type="Marker2D" parent="."]
+position = Vector2(568, 421)
+
+[node name="PuntoUscita" type="Marker2D" parent="."]
+position = Vector2(-59, 602)
+
+[node name="Impostazioni" type="CanvasLayer" parent="."]
+
+[node name="MarginContainer" type="MarginContainer" parent="Impostazioni"]
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_constants/margin_left = 11
+theme_override_constants/margin_top = 11
+
+[node name="Opzioni" type="Button" parent="Impostazioni/MarginContainer"]
+process_mode = 3
+custom_minimum_size = Vector2(25, 25)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 2
+theme = ExtResource("6_xn37u")
+theme_override_font_sizes/font_size = 20
+text = " ⚙️ "
+
+[node name="PanelOpzioni" type="PanelContainer" parent="Impostazioni"]
+visible = false
+custom_minimum_size = Vector2(300, 500)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -150.0
+offset_top = -250.0
+offset_right = 150.0
+offset_bottom = 250.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("6_xn37u")
+
+[node name="MarginContainer" type="MarginContainer" parent="Impostazioni/PanelOpzioni"]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_right = 10
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Impostazioni/PanelOpzioni/MarginContainer"]
+layout_mode = 2
+
+[node name="Spazio3" type="Control" parent="Impostazioni/PanelOpzioni/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+
+[node name="Opzioni" type="Label" parent="Impostazioni/PanelOpzioni/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme = SubResource("Theme_jsnt6")
+theme_override_colors/font_color = Color(0.529412, 0.0392157, 0.0196078, 1)
+theme_override_constants/outline_size = 2
+text = "OPZIONI"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Spazio" type="Control" parent="Impostazioni/PanelOpzioni/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+
+[node name="Finestra" type="Label" parent="Impostazioni/PanelOpzioni/MarginContainer/VBoxContainer"]
+layout_mode = 2
+text = "Finestra di Gioco"
+
+[node name="Spazio2" type="Control" parent="Impostazioni/PanelOpzioni/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+
+[node name="Musica" type="Label" parent="Impostazioni/PanelOpzioni/MarginContainer/VBoxContainer"]
+layout_mode = 2
+text = "Musica"
+
+[node name="HSliderMusica" type="HSlider" parent="Impostazioni/PanelOpzioni/MarginContainer/VBoxContainer"]
+layout_mode = 2
+max_value = 1.0
+step = 0.01
+value = 1.0
+
+[node name="Spazio4" type="Control" parent="Impostazioni/PanelOpzioni/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+
+[node name="Effetti" type="Label" parent="Impostazioni/PanelOpzioni/MarginContainer/VBoxContainer"]
+layout_mode = 2
+text = "Effetti Sonori"
+
+[node name="HSliderEffetti" type="HSlider" parent="Impostazioni/PanelOpzioni/MarginContainer/VBoxContainer"]
+layout_mode = 2
+max_value = 1.0
+step = 0.01
+value = 1.0
+
+[node name="Spazio5" type="Control" parent="Impostazioni/PanelOpzioni/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+
+[node name="Indietro" type="TextureButton" parent="Impostazioni/PanelOpzioni/MarginContainer/VBoxContainer"]
+modulate = Color(0.707691, 0.068969, 0.0379852, 1)
+custom_minimum_size = Vector2(200, 70)
+layout_mode = 2
+texture_normal = ExtResource("7_rx0pn")
+ignore_texture_size = true
+stretch_mode = 5
+
+[connection signal="pressed" from="Impostazioni/MarginContainer/Opzioni" to="." method="_on_opzioni_pressed"]
+[connection signal="value_changed" from="Impostazioni/PanelOpzioni/MarginContainer/VBoxContainer/HSliderMusica" to="." method="_on_slider_musica_cambiato"]
+[connection signal="drag_ended" from="Impostazioni/PanelOpzioni/MarginContainer/VBoxContainer/HSliderEffetti" to="." method="_on_slider_effetti_rilasciato"]
+[connection signal="value_changed" from="Impostazioni/PanelOpzioni/MarginContainer/VBoxContainer/HSliderEffetti" to="." method="_on_slider_effetti_cambiato"]
+[connection signal="pressed" from="Impostazioni/PanelOpzioni/MarginContainer/VBoxContainer/Indietro" to="." method="_on_indietro_pressed"]

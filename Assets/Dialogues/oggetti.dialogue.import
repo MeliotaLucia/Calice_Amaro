@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=15
+type="Resource"
+uid="uid://fo4laxyygdmg"
+path="res://.godot/imported/oggetti.dialogue-ec91d9de01bcaad1c0ea075533e6c68d.tres"
+
+[deps]
+
+source_file="res://Assets/Dialogues/oggetti.dialogue"
+dest_files=["res://.godot/imported/oggetti.dialogue-ec91d9de01bcaad1c0ea075533e6c68d.tres"]
+
+[params]
+
+defaults=true

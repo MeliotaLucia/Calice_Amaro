@@ -1,20 +1,19 @@
-~ inizio_omar
+~ inizio_leti
 match StatoGioco.ottieni_momento_attuale()
 	when "LUNEDI_1":
-		Omar: Mhh... sei una faccia nuova, non ti avevo mai visto da queste parti. Spero che ti piacerà questa città. È piccola, si, ma è tranquilla. Forse un po' tradizionalista e all'inizio non sarà facile, ma vedrai che in un men che non si dica ti abituerai pure tu! 
+		Leti Out: Mhh... sei una faccia nuova, non ti avevo mai visto da queste parti. Mi chiamo Letizia ma tutti mi chiamano Leti! Spero che ti piacerà questa città. È piccola, si, ma è tranquilla. Forse un po' tradizionalista e all'inizio non sarà facile, ma vedrai che in un men che non si dica ti abituerai pure tu! 
 	when "DOMENICA_4":
-		Omar: Arrivederci amico mio, spero di essere stato di compagnia tutti questi giorni!
+		Leti Out: Arrivederci amico mio, spero di essere stato di compagnia tutti questi giorni!
 	else:
-		Omar: Buongiorno Osammà! Che bella giornata oggi, eh!
+		Leti Out: Buongiorno Osammà! Che bella giornata oggi, eh!
 
-Omar: Comunque, se ti interessa, nel mio tempo libero realizzo abiti su misura. Costano 100 euro l'uno. Attento però a non sperperare i tuoi fondi, ricordati che ti servono i soldi per gli ingredienti del sidro!
+Leti Out: Comunque, se ti interessa, nel mio tempo libero realizzo abiti su misura. Costano 100 euro l'uno. Attento però a non sperperare i tuoi fondi, ricordati che ti servono i soldi per gli ingredienti del sidro!
 - Visualizza negozio
 	do StatoGioco.apri_negozio_outfit()
 	=> END
 - Devo tornare al lavoro, alla prossima!
-	Omar: Certo, capisco. Grazie per esserti fermato, ci vediamo in giro!
-	do StatoGioco.segna_ascoltato("Omar")
+	Leti Out: Certo, capisco. Grazie per esserti fermato, ci vediamo in giro!
 	=> END
 - Scusa, mi sono distratto, puoi ripetere?
-	Omar: Va bene, va bene, te lo ripeto... ma ascolta bene stavolta!
-	=> inizio_omar
+	Leti Out: Va bene, va bene, te lo ripeto... ma ascolta bene stavolta!
+	=> inizio_leti

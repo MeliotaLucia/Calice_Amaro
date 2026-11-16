@@ -1,80 +1,25 @@
-[gd_scene load_steps=7 format=3 uid="uid://bnnyf0fkwsobm"]
+[gd_scene load_steps=4 format=3 uid="uid://bnnyf0fkwsobm"]
 
 [ext_resource type="Script" uid="uid://cr16giwdxiwte" path="res://Scripts/intro.gd" id="1_alxvg"]
-[ext_resource type="Texture2D" uid="uid://butnmk5i4twj7" path="res://Assets/Images/IntroMenu/intro.png" id="2_duh1u"]
+[ext_resource type="VideoStream" uid="uid://chte05nl7wins" path="res://Assets/Videos/intro.ogv" id="3_alxvg"]
+[ext_resource type="AudioStream" uid="uid://bdkwabmwclcmt" path="res://Assets/Audio/logo_music.mp3" id="3_geirw"]
 
-[sub_resource type="Animation" id="Animation_alxvg"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("ColorRect:color")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Color(0, 0, 0, 0)]
-}
-
-[sub_resource type="Animation" id="Animation_duh1u"]
-resource_name = "fade_in"
-length = 3.0
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("ColorRect:color")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 2),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Color(0, 0, 0, 1), Color(0, 0, 0, 0)]
-}
-
-[sub_resource type="Animation" id="Animation_geirw"]
-resource_name = "fade_out"
-length = 3.0
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("ColorRect:color")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(1, 3),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Color(0, 0, 0, 0), Color(0, 0, 0, 1)]
-}
-
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_hwjxs"]
-_data = {
-&"RESET": SubResource("Animation_alxvg"),
-&"fade_in": SubResource("Animation_duh1u"),
-&"fade_out": SubResource("Animation_geirw")
-}
-
-[node name="Node2D" type="Node2D"]
+[node name="Node2D" type="CanvasLayer"]
 script = ExtResource("1_alxvg")
 
-[node name="TextureRect" type="TextureRect" parent="."]
-custom_minimum_size = Vector2(1152, 648)
-offset_right = 1197.0
-offset_bottom = 648.0
-texture = ExtResource("2_duh1u")
-expand_mode = 1
+[node name="VideoStreamPlayer" type="VideoStreamPlayer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+audio_track = 1
+stream = ExtResource("3_alxvg")
+volume_db = -80.0
+autoplay = true
+expand = true
 
-[node name="ColorRect" type="ColorRect" parent="."]
-offset_left = -72.0
-offset_top = -81.0
-offset_right = 2086.0
-offset_bottom = 1213.0
-color = Color(0, 0, 0, 0)
-
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
-libraries = {
-&"": SubResource("AnimationLibrary_hwjxs")
-}
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("3_geirw")

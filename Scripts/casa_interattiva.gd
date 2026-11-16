@@ -5,6 +5,7 @@ extends Area2D
 @export var giorni_apertura: Array[String] = []
 @export var messaggio_chiuso: String = "È chiuso a quest'ora."
 @export var uscita_automatica: bool = false
+@export_enum("Nessuno", "Viola", "Gaia", "Mario") var suono_entrata: String = "Nessuno"
 const DIALOGO_PORTE = preload("res://Assets/Dialogues/porte.dialogue")
 
 func _ready() -> void:
@@ -16,7 +17,8 @@ func _on_body_entered(body: Node2D) -> void:
 
 func interagisci() -> void:
 	var momento = StatoGioco.ottieni_momento_attuale()
-	if giorni_apertura.size() > 0:
+	
+	if giorni_apertura.size() > 0 and giorni_apertura[0] != "":
 		if not giorni_apertura.has(momento) or (get_parent().name == "Bancarella" and StatoGioco.vendita_completata_oggi):
 			mostra_avviso_chiuso()
 			return
@@ -34,7 +36,15 @@ func interagisci() -> void:
 	if not scena_caricata:
 		printerr("Errore nel caricamento della scena: ", scena_destinazione)
 		return
-
+	
+	match suono_entrata:
+		"Viola":
+			GestoreAudio.riproduci_effetto(GestoreAudio.shopBell1)
+		"Gaia":
+			GestoreAudio.riproduci_effetto(GestoreAudio.shopBell2)
+		"Mario":
+			GestoreAudio.riproduci_effetto(GestoreAudio.shopBell3)
+	
 	get_tree().paused = true
 	
 	if get_parent().has_node("FadeAnimation"):

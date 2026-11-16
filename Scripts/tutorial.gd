@@ -7,6 +7,7 @@ enum Fase {
 	INTRO,
 	MOVIMENTO,
 	CORSA,
+	ESAMINA,
 	USCITA,
 	RIENTRO,
 	PARLARE,
@@ -34,8 +35,8 @@ func get_tasto(azione: String) -> String:
 	var xbox = (StatoGioco.input_corrente == StatoGioco.TipoInput.XBOX)
 	var ps = (StatoGioco.input_corrente == StatoGioco.TipoInput.PLAYSTATION)
 	var nintendo = (StatoGioco.input_corrente == StatoGioco.TipoInput.NINTENDO)
-	var colore = "[b][color=#000000]"
-	var chiudi = "[/color][/b]"
+	var colore = "[b][color=#000000][font_size=16]"
+	var chiudi = "[/font_size][/color][/b]"
 	match azione:
 		"muoversi":
 			if pc: return colore + "W A S D" + chiudi
@@ -84,10 +85,12 @@ func aggiorna_testo_tutorial() -> void:
 			testo_tutorial.text = "Dovrei iniziare a familiarizzare con questa nuova casa. Posso muovermi usando " + get_tasto("muoversi") + "."
 		Fase.CORSA:
 			testo_tutorial.text = "Un po' di energia! Se clicco " + get_tasto("corsa") + ", posso correre e spostarmi più velocemente."
+		Fase.ESAMINA:
+			testo_tutorial.text = "Avvicinandomi ad alcuni oggetti, come il mio tavolo qui a destra o altri elementi in città, posso esaminarli premendo " + get_tasto("interagisci") + " per schiarirmi le idee e fare utili riflessioni."
 		Fase.USCITA:
 			testo_tutorial.text = "Ho bisogno un po' di aria. Devo andare sul tappeto per uscire (il passaggio è automatico).\n(Premi " + get_tasto("interagisci") + " quando sei fuori)"
 		Fase.RIENTRO:
-			testo_tutorial.text = "Ah, aspetta! Ho scordato una cosa dentro... Avvicinandomi alla porta dall'esterno e premendo " + get_tasto("interagisci") + " posso interagire con gli edifici e oggetti."
+			testo_tutorial.text = "Ah, aspetta! Ho scordato una cosa dentro... Avvicinandomi alla porta dall'esterno e premendo " + get_tasto("interagisci") + " posso interagire con gli edifici per entrare."
 		Fase.PARLARE:
 			testo_tutorial.text = "Fatto! Ora esco di nuovo (sempre in automatico). Guarda, lì c'è qualcuno. Dovrei avvicinarmi e premere " + get_tasto("parlare") + " per fare due chiacchiere."
 		Fase.ZOOMINOUT:
@@ -103,7 +106,7 @@ func aggiorna_testo_tutorial() -> void:
 		Fase.CHIUSAMAPPA:
 			testo_tutorial.text = "La mia posizione è raffigurata dall'icona con il mio volto! Così non mi perderò. Per chiuderla, devo premere " + get_tasto("mappa") + "."
 		Fase.RESILIENZA:
-			testo_tutorial.text = "La mia [outline_size=2][outline_color=000000][color=#ffffff]Resilienza[/color][/outline_color][/outline_size] è ciò che mi porta avanti in questo paese in cui è tutto nuovo. Lo stress emotivo si combatte prendendomi cura di me stesso e mostrando rispetto verso gli altri.\n(Premi " + get_tasto("interagisci") + " per continuare)"
+			testo_tutorial.text = "La mia [outline_size=3][outline_color=black][font_size=20][color=white]Resilienza[/color][/font_size][/outline_color][/outline_size] è ciò che mi porta avanti in questo paese in cui è tutto nuovo. Lo stress emotivo si combatte prendendomi cura di me stesso e mostrando rispetto verso gli altri.\n(Premi " + get_tasto("interagisci") + " per continuare)"
 		Fase.SALVATAGGIO:
 			testo_tutorial.text = "I progressi si salvano in automatico alla fine della giornata, non appena vado a dormire nel mio letto.\n(Premi " + get_tasto("interagisci") + " per continuare)"
 		Fase.BANCARELLA:
@@ -133,6 +136,9 @@ func _input(event: InputEvent) -> void:
 				avanza_fase(Fase.CORSA)
 		Fase.CORSA:
 			if event.is_action_pressed("corsa"): 
+				avanza_fase(Fase.ESAMINA)
+		Fase.ESAMINA:
+			if event.is_action_pressed("interagisci"):
 				get_tree().call_group("MuriTutorial", "sblocca_uscita")
 				avanza_fase(Fase.USCITA)
 		Fase.USCITA:

@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3 uid="uid://wdgef77k7dku"]
+[gd_scene load_steps=14 format=3 uid="uid://wdgef77k7dku"]
 
 [ext_resource type="Script" uid="uid://cy2qe4uxqghkx" path="res://Scripts/minigioco_imbottigliamento.gd" id="1_8pusp"]
 [ext_resource type="Texture2D" uid="uid://c3gybpd5agbft" path="res://Assets/Images/Decorations/IconMinigiochi/calicevuoto.png" id="2_xct1x"]
@@ -8,9 +8,19 @@
 [ext_resource type="Texture2D" uid="uid://dx13x3cg48prs" path="res://Assets/Images/Decorations/IconMinigiochi/pentolone.png" id="4_0gb1b"]
 [ext_resource type="PackedScene" uid="uid://bsqacylqww52x" path="res://Scenes/cursoreVirtuale.tscn" id="7_0gb1b"]
 [ext_resource type="Theme" uid="uid://bm45p4vmb15sl" path="res://Assets/Themes/themeUniversal.tres" id="8_q2pr0"]
+[ext_resource type="Texture2D" uid="uid://b8csh8wymkaja" path="res://Assets/Images/Decorations/IconTaccuino/frecciaAvanti.png" id="9_45w8y"]
+[ext_resource type="VideoStream" uid="uid://bnl0qlhiebw6f" path="res://Assets/Videos/imbottiglia.ogv" id="9_twkam"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_q2pr0"]
-size = Vector2(167, 190)
+size = Vector2(214, 161)
+
+[sub_resource type="FontVariation" id="FontVariation_twkam"]
+base_font = ExtResource("3_xct1x")
+spacing_glyph = 5
+
+[sub_resource type="Theme" id="Theme_glnd5"]
+default_font = SubResource("FontVariation_twkam")
+default_font_size = 42
 
 [node name="MinigiocoImbottigliamento" type="Node2D"]
 script = ExtResource("1_8pusp")
@@ -27,6 +37,8 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("2_xdcgm")
+expand_mode = 1
+stretch_mode = 6
 
 [node name="TimerBonus" type="Timer" parent="."]
 one_shot = true
@@ -73,23 +85,23 @@ text = "Timer Bonus: 45"
 position = Vector2(471, 448)
 
 [node name="Pentolino" type="Area2D" parent="."]
-position = Vector2(242, 158)
+position = Vector2(315, 152)
 
 [node name="Sprite2D" type="Sprite2D" parent="Pentolino"]
-scale = Vector2(2, 2)
+scale = Vector2(1.25, 1.5)
 texture = ExtResource("4_0gb1b")
 flip_h = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Pentolino"]
-position = Vector2(73.5, 8)
+position = Vector2(27, 21.5)
 shape = SubResource("RectangleShape2D_q2pr0")
 
 [node name="FlussoSidro" type="ColorRect" parent="."]
-offset_left = 463.0
-offset_top = 253.0
-offset_right = 475.0
-offset_bottom = 403.0
-color = Color(0.798282, 0.522687, 0.255949, 1)
+offset_left = 468.0
+offset_top = 225.0
+offset_right = 473.0
+offset_bottom = 391.0
+color = Color(0.788235, 0.278431, 0, 1)
 
 [node name="CursoreVirtuale" parent="." instance=ExtResource("7_0gb1b")]
 z_index = 50
@@ -144,7 +156,12 @@ theme_override_constants/separation = 10
 [node name="VideoTutorial" type="VideoStreamPlayer" parent="TutorialLayer/TutorialPanel/MarginContainer/VBoxContainer/HBoxContainer"]
 custom_minimum_size = Vector2(250, 150)
 layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+stream = ExtResource("9_twkam")
+volume_db = -80.0
 autoplay = true
+expand = true
 loop = true
 
 [node name="TestoTutorial" type="Label" parent="TutorialLayer/TutorialPanel/MarginContainer/VBoxContainer/HBoxContainer"]
@@ -160,4 +177,109 @@ size_flags_horizontal = 8
 theme_override_font_sizes/font_size = 18
 text = " Inizia "
 
+[node name="Impostazioni" type="CanvasLayer" parent="."]
+visible = false
+
+[node name="MarginContainer" type="MarginContainer" parent="Impostazioni"]
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_constants/margin_left = 11
+theme_override_constants/margin_top = 11
+
+[node name="Opzioni" type="Button" parent="Impostazioni/MarginContainer"]
+process_mode = 3
+custom_minimum_size = Vector2(25, 25)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 2
+theme = ExtResource("8_q2pr0")
+theme_override_font_sizes/font_size = 20
+text = " ⚙️ "
+
+[node name="MarginContainer2" type="MarginContainer" parent="Impostazioni"]
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_constants/margin_left = 11
+theme_override_constants/margin_top = 11
+
+[node name="PanelOpzioni" type="PanelContainer" parent="Impostazioni/MarginContainer2"]
+visible = false
+custom_minimum_size = Vector2(300, 500)
+layout_mode = 2
+theme = ExtResource("8_q2pr0")
+
+[node name="MarginContainer" type="MarginContainer" parent="Impostazioni/MarginContainer2/PanelOpzioni"]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_right = 10
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Impostazioni/MarginContainer2/PanelOpzioni/MarginContainer"]
+layout_mode = 2
+
+[node name="Spazio3" type="Control" parent="Impostazioni/MarginContainer2/PanelOpzioni/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+
+[node name="Opzioni" type="Label" parent="Impostazioni/MarginContainer2/PanelOpzioni/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme = SubResource("Theme_glnd5")
+theme_override_colors/font_color = Color(0.529412, 0.0392157, 0.0196078, 1)
+theme_override_constants/outline_size = 2
+text = "OPZIONI"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Spazio" type="Control" parent="Impostazioni/MarginContainer2/PanelOpzioni/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+
+[node name="Finestra" type="Label" parent="Impostazioni/MarginContainer2/PanelOpzioni/MarginContainer/VBoxContainer"]
+layout_mode = 2
+text = "Finestra di Gioco"
+
+[node name="Spazio2" type="Control" parent="Impostazioni/MarginContainer2/PanelOpzioni/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+
+[node name="Musica" type="Label" parent="Impostazioni/MarginContainer2/PanelOpzioni/MarginContainer/VBoxContainer"]
+layout_mode = 2
+text = "Musica"
+
+[node name="HSliderMusica" type="HSlider" parent="Impostazioni/MarginContainer2/PanelOpzioni/MarginContainer/VBoxContainer"]
+layout_mode = 2
+max_value = 1.0
+step = 0.01
+value = 1.0
+
+[node name="Spazio4" type="Control" parent="Impostazioni/MarginContainer2/PanelOpzioni/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+
+[node name="Effetti" type="Label" parent="Impostazioni/MarginContainer2/PanelOpzioni/MarginContainer/VBoxContainer"]
+layout_mode = 2
+text = "Effetti Sonori"
+
+[node name="HSliderEffetti" type="HSlider" parent="Impostazioni/MarginContainer2/PanelOpzioni/MarginContainer/VBoxContainer"]
+layout_mode = 2
+max_value = 1.0
+step = 0.01
+value = 1.0
+
+[node name="Spazio5" type="Control" parent="Impostazioni/MarginContainer2/PanelOpzioni/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+
+[node name="Indietro" type="TextureButton" parent="Impostazioni/MarginContainer2/PanelOpzioni/MarginContainer/VBoxContainer"]
+modulate = Color(0.707691, 0.068969, 0.0379852, 1)
+custom_minimum_size = Vector2(200, 70)
+layout_mode = 2
+texture_normal = ExtResource("9_45w8y")
+ignore_texture_size = true
+stretch_mode = 5
+
 [connection signal="pressed" from="TutorialLayer/TutorialPanel/MarginContainer/VBoxContainer/Inizia" to="." method="_on_inizia_pressed"]
+[connection signal="pressed" from="Impostazioni/MarginContainer/Opzioni" to="." method="_on_opzioni_pressed"]
+[connection signal="value_changed" from="Impostazioni/MarginContainer2/PanelOpzioni/MarginContainer/VBoxContainer/HSliderMusica" to="." method="_on_slider_musica_cambiato"]
+[connection signal="drag_ended" from="Impostazioni/MarginContainer2/PanelOpzioni/MarginContainer/VBoxContainer/HSliderEffetti" to="." method="_on_slider_effetti_rilasciato"]
+[connection signal="value_changed" from="Impostazioni/MarginContainer2/PanelOpzioni/MarginContainer/VBoxContainer/HSliderEffetti" to="." method="_on_slider_effetti_cambiato"]
+[connection signal="pressed" from="Impostazioni/MarginContainer2/PanelOpzioni/MarginContainer/VBoxContainer/Indietro" to="." method="_on_indietro_pressed"]

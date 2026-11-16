@@ -13,7 +13,14 @@ extends Node2D
 @onready var video_tutorial: VideoStreamPlayer = $TutorialLayer/TutorialPanel/MarginContainer/VBoxContainer/HBoxContainer/VideoTutorial
 @onready var testo_tutorial: Label = $TutorialLayer/TutorialPanel/MarginContainer/VBoxContainer/HBoxContainer/TestoTutorial
 @onready var bottone_inizia: Button = $TutorialLayer/TutorialPanel/MarginContainer/VBoxContainer/Inizia
+@onready var pannello_opzioni: PanelContainer = $Impostazioni/MarginContainer2/PanelOpzioni
+@onready var indietro_opzioni: TextureButton = $Impostazioni/MarginContainer2/PanelOpzioni/MarginContainer/VBoxContainer/Indietro
+@onready var slider_musica: HSlider = $Impostazioni/MarginContainer2/PanelOpzioni/MarginContainer/VBoxContainer/HSliderMusica
+@onready var slider_effetti: HSlider = $Impostazioni/MarginContainer2/PanelOpzioni/MarginContainer/VBoxContainer/HSliderEffetti
+@onready var bottone_opzioni: Button = $Impostazioni/MarginContainer/Opzioni
 
+var bus_musica_id: int
+var bus_effetti_id: int
 var tutorial_attivo: bool = true
 var bicchieri_totali: int = 10
 var bicchieri_riempiti: int = 0
@@ -24,6 +31,12 @@ var velocita_riempimento: float = 1.2 # Più è alto, più riempie in fretta
 var tween_rotazione: Tween
 
 func _ready() -> void:
+	bus_musica_id = AudioServer.get_bus_index("Musica")
+	bus_effetti_id = AudioServer.get_bus_index("Effetti")
+	slider_musica.value = db_to_linear(AudioServer.get_bus_volume_db(bus_musica_id))
+	slider_effetti.value = db_to_linear(AudioServer.get_bus_volume_db(bus_effetti_id))
+	GestoreAudio.riproduci_musica(GestoreAudio.minigiochi)
+	bottone_opzioni.visible = true
 	aggiorna_testi_tutorial()
 	label_tempo.text = "In attesa..."
 	label_bicchieri.text = "Leggi il tutorial per iniziare"
@@ -40,17 +53,21 @@ func aggiorna_testi_tutorial() -> void:
 	if not testo_tutorial or not bottone_inizia:
 		return
 	if StatoGioco.input_corrente == StatoGioco.TipoInput.PC:
-		testo_tutorial.text = "Con il tasto sinistro del mouse, tieni premuto il pentolino per versare il succo nei calici. Una volta completato il calice, automaticamente passa a quello successivo."
+		testo_tutorial.text = "Con il tasto sinistro del mouse, tieni premuto il pentolino per versare il succo nei calici. Una volta completato il calice, automaticamente passa a quello successivo.\n\nNB. Completa tutti e 3 i minigiochi entro i rispettivi 15 secondi per ottenere un moltiplicatore bonus alle vendite."
 	else:
 		var tasto = "(A)"
 		if StatoGioco.input_corrente == StatoGioco.TipoInput.PLAYSTATION:
 			tasto = "(✖)"
 		elif StatoGioco.input_corrente == StatoGioco.TipoInput.NINTENDO:
 			tasto = "(B)"
-		testo_tutorial.text = "Usa la Levetta Sinistra per muovere il cursore e con il tasto " + tasto + " tieni premuto il pentolino per versare il succo nei calici. Una volta completato il calice, automaticamente passa a quello successivo."
+		testo_tutorial.text = "Usa la Levetta Sinistra per muovere il cursore e con il tasto " + tasto + " tieni premuto il pentolino per versare il succo nei calici. Una volta completato il calice, automaticamente passa a quello successivo.\n\nNB. Completa tutti e 3 i minigiochi entro i rispettivi 15 secondi per ottenere un moltiplicatore bonus alle vendite."
 
 func _on_inizia_pressed() -> void:
+	GestoreAudio.riproduci_effetto(GestoreAudio.click)
 	tutorial_attivo = false
+	bottone_opzioni.visible = false
+	pannello_opzioni.visible = false
+	indietro_opzioni.visible = false
 	if tutorial_layer:
 		tutorial_layer.visible = false
 	if video_tutorial:
@@ -151,4 +168,23 @@ func concludi_minigioco() -> void:
 	await get_tree().create_timer(0.7).timeout 
 	var scena_vendita = load("res://Scenes/schermataVendita.tscn")
 	StatoGioco.avvia_minigioco(scena_vendita)
-	
+
+func _on_slider_musica_cambiato(valore: float) -> void:
+	AudioServer.set_bus_volume_db(bus_musica_id, linear_to_db(valore))
+
+func _on_slider_effetti_cambiato(valore: float) -> void:
+	AudioServer.set_bus_volume_db(bus_effetti_id, linear_to_db(valore))
+
+func _on_slider_effetti_rilasciato(_valore_non_usato: bool) -> void:
+	GestoreAudio.riproduci_effetto(GestoreAudio.click)
+
+func _on_opzioni_pressed() -> void:
+	GestoreAudio.riproduci_effetto(GestoreAudio.click)
+	pannello_opzioni.visible = true
+	indietro_opzioni.visible = true
+	indietro_opzioni.grab_focus()
+
+func _on_indietro_pressed() -> void:
+	GestoreAudio.riproduci_effetto(GestoreAudio.click)
+	pannello_opzioni.visible = false
+	indietro_opzioni.visible = false

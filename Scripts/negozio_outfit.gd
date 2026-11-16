@@ -4,7 +4,7 @@ extends CanvasLayer
 @onready var btn_outfit_2: Button = $PanelContainer/HBoxContainer/VBoxContainer2/BtnOutfit2
 @onready var btn_outfit_3: Button = $PanelContainer/HBoxContainer/VBoxContainer3/BtnOutfit3
 @onready var btn_outfit_4: Button = $PanelContainer/HBoxContainer/VBoxContainer4/BtnOutfit4
-@onready var btn_indietro: Button = $PanelContainer/MarginContainer/Indietro
+@onready var btn_indietro: Button = $PanelContainer/HBoxContainer/MarginContainer/Indietro
 @onready var tex_outfit_1: TextureRect = $PanelContainer/HBoxContainer/VBoxContainer/Outfit1
 @onready var tex_outfit_2: TextureRect = $PanelContainer/HBoxContainer/VBoxContainer2/Outfit2
 @onready var tex_outfit_3: TextureRect = $PanelContainer/HBoxContainer/VBoxContainer3/Outfit3
@@ -53,40 +53,21 @@ func aggiorna_ui() -> void:
 	_imposta_stato_bottone(btn_outfit_3, tex_outfit_3, "tre")
 	_imposta_stato_bottone(btn_outfit_4, tex_outfit_4, "quattro")
 
-#func _imposta_stato_bottone(bottone: Button, texture: TextureRect, nome_outfit: String) -> void:
-#	if StatoGioco.outfit_sbloccati.has(nome_outfit):
-#		if StatoGioco.outfit_corrente == nome_outfit:
-#			bottone.text = "ATTUALE"
-#			texture.modulate.a = 1.0
-#		else:
-#			bottone.text = "INDOSSA"
-#			texture.modulate.a = 1.0
-#	else:
-#		bottone.text = "ACQUISTA"
-#		texture.modulate.a = 0.5
-
 func _imposta_stato_bottone(bottone: Button, texture: TextureRect, nome_outfit: String) -> void:
-	var colore_outfit: Color = Color.WHITE
-	match nome_outfit:
-		"uno": colore_outfit = Color.WHITE
-		"due": colore_outfit = Color(0.5, 1.0, 0.5)
-		"tre": colore_outfit = Color(0.5, 0.5, 1.0)
-		"quattro": colore_outfit = Color(1.0, 0.5, 0.5)
-	
+	texture.modulate = Color.WHITE
 	if StatoGioco.outfit_sbloccati.has(nome_outfit):
 		if StatoGioco.outfit_corrente == nome_outfit:
 			bottone.text = "ATTUALE"
-			colore_outfit.a = 1.0 
+			texture.modulate.a = 1.0
 		else:
 			bottone.text = "INDOSSA"
-			colore_outfit.a = 1.0 
+			texture.modulate.a = 1.0
 	else:
 		bottone.text = "ACQUISTA"
-		colore_outfit.a = 0.5 
-		
-	texture.modulate = colore_outfit
+		texture.modulate.a = 0.5
 
 func _gestisci_click_outfit(nome_outfit: String, bottone_premuto: Button) -> void:
+	GestoreAudio.riproduci_effetto(GestoreAudio.click)
 	ultimo_bottone_premuto = bottone_premuto
 	if StatoGioco.outfit_sbloccati.has(nome_outfit):
 		if StatoGioco.outfit_corrente == nome_outfit:
@@ -106,6 +87,7 @@ func _gestisci_click_outfit(nome_outfit: String, bottone_premuto: Button) -> voi
 			conferma_acquisto.popup_centered()
 
 func _esegui_acquisto() -> void:
+	GestoreAudio.riproduci_effetto(GestoreAudio.click)
 	if StatoGioco.spendi(100.0):
 		StatoGioco.outfit_sbloccati.append(outfit_in_sospeso)
 		StatoGioco.outfit_corrente = outfit_in_sospeso
@@ -117,12 +99,14 @@ func _esegui_acquisto() -> void:
 		attenzione_soldi.popup_centered()
 
 func _ridai_focus() -> void:
+	GestoreAudio.riproduci_effetto(GestoreAudio.click)
 	if is_instance_valid(ultimo_bottone_premuto):
 		ultimo_bottone_premuto.grab_focus()
 	else:
 		btn_outfit_1.grab_focus()
 
 func _chiudi_negozio() -> void:
+	GestoreAudio.riproduci_effetto(GestoreAudio.click)
 	StatoGioco.negozio_aperto = false
 	get_tree().paused = false
 	StatoGioco.interfaccia_bloccata = false

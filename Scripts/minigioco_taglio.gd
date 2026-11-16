@@ -15,7 +15,14 @@ extends Node2D
 @onready var video_tutorial: VideoStreamPlayer = $TutorialLayer/TutorialPanel/MarginContainer/VBoxContainer/HBoxContainer/VideoTutorial
 @onready var testo_tutorial: Label = $TutorialLayer/TutorialPanel/MarginContainer/VBoxContainer/HBoxContainer/TestoTutorial
 @onready var bottone_inizia: Button = $TutorialLayer/TutorialPanel/MarginContainer/VBoxContainer/Inizia
+@onready var pannello_opzioni: PanelContainer = $Impostazioni/MarginContainer2/PanelOpzioni
+@onready var indietro_opzioni: TextureButton = $Impostazioni/MarginContainer2/PanelOpzioni/MarginContainer/VBoxContainer/Indietro
+@onready var slider_musica: HSlider = $Impostazioni/MarginContainer2/PanelOpzioni/MarginContainer/VBoxContainer/HSliderMusica
+@onready var slider_effetti: HSlider = $Impostazioni/MarginContainer2/PanelOpzioni/MarginContainer/VBoxContainer/HSliderEffetti
+@onready var bottone_opzioni: Button = $Impostazioni/MarginContainer/Opzioni
 
+var bus_musica_id: int
+var bus_effetti_id: int
 var tutorial_attivo: bool = true
 var coda_frutta: Array[String] = []
 var frutta_tagliata: bool = false
@@ -25,6 +32,12 @@ var cursore_era_su_frutta: bool = false
 const VELOCITA_TAGLIO_MINIMA: float = 400.0
 
 func _ready() -> void:
+	bus_musica_id = AudioServer.get_bus_index("Musica")
+	bus_effetti_id = AudioServer.get_bus_index("Effetti")
+	slider_musica.value = db_to_linear(AudioServer.get_bus_volume_db(bus_musica_id))
+	slider_effetti.value = db_to_linear(AudioServer.get_bus_volume_db(bus_effetti_id))
+	GestoreAudio.riproduci_musica(GestoreAudio.minigiochi)
+	bottone_opzioni.visible = true
 	aggiorna_testi_tutorial()
 	label_tempo.text = "In attesa..."
 	label_frutta.text = "Leggi il tutorial per iniziare!"
@@ -43,17 +56,21 @@ func aggiorna_testi_tutorial() -> void:
 	if not testo_tutorial or not bottone_inizia:
 		return
 	if StatoGioco.input_corrente == StatoGioco.TipoInput.PC:
-		testo_tutorial.text = "Tieni premuto il tasto sinistro del mouse e scorri velocemente su e giù sul frutto per tagliare. Servono due tagli per ogni frutto. Appena uno è completato, apparirà il successivo"
+		testo_tutorial.text = "Tieni premuto il tasto sinistro del mouse e scorri velocemente su e giù sul frutto per tagliare. Servono due tagli per ogni frutto. Appena uno è completato, apparirà il successivo.\n\nNB. Completa tutti e 3 i minigiochi entro i rispettivi 15 secondi per ottenere un moltiplicatore bonus alle vendite."
 	else:
 		var tasto_taglio = "(LT)"
 		if StatoGioco.input_corrente == StatoGioco.TipoInput.PLAYSTATION:
 			tasto_taglio = "(L2)"
 		elif StatoGioco.input_corrente == StatoGioco.TipoInput.NINTENDO:
 			tasto_taglio = "(ZL)"
-		testo_tutorial.text = "Mantieni premuto " + tasto_taglio + " e usa la Levetta Sinistra su e giù sul frutto per tagliare. Servono due tagli per ogni frutto. Appena uno è completato, apparirà il successivo"
+		testo_tutorial.text = "Mantieni premuto " + tasto_taglio + " e usa la Levetta Sinistra su e giù sul frutto per tagliare. Servono due tagli per ogni frutto. Appena uno è completato, apparirà il successivo.\n\nNB. Completa tutti e 3 i minigiochi entro i rispettivi 15 secondi per ottenere un moltiplicatore bonus alle vendite."
 
 func _on_inizia_pressed() -> void:
+	GestoreAudio.riproduci_effetto(GestoreAudio.click)
 	tutorial_attivo = false
+	bottone_opzioni.visible = false
+	pannello_opzioni.visible = false
+	indietro_opzioni.visible = false
 	if tutorial_layer:
 		tutorial_layer.visible = false
 	if video_tutorial:
@@ -140,4 +157,23 @@ func concludi_minigioco() -> void:
 	await get_tree().create_timer(0.7).timeout 
 	var scena_cottura = load("res://Scenes/minigiocoCottura.tscn")
 	StatoGioco.avvia_minigioco(scena_cottura)
-	
+
+func _on_slider_musica_cambiato(valore: float) -> void:
+	AudioServer.set_bus_volume_db(bus_musica_id, linear_to_db(valore))
+
+func _on_slider_effetti_cambiato(valore: float) -> void:
+	AudioServer.set_bus_volume_db(bus_effetti_id, linear_to_db(valore))
+
+func _on_slider_effetti_rilasciato(_valore_non_usato: bool) -> void:
+	GestoreAudio.riproduci_effetto(GestoreAudio.click)
+
+func _on_opzioni_pressed() -> void:
+	GestoreAudio.riproduci_effetto(GestoreAudio.click)
+	pannello_opzioni.visible = true
+	indietro_opzioni.visible = true
+	indietro_opzioni.grab_focus()
+
+func _on_indietro_pressed() -> void:
+	GestoreAudio.riproduci_effetto(GestoreAudio.click)
+	pannello_opzioni.visible = false
+	indietro_opzioni.visible = false

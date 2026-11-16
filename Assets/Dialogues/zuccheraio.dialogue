@@ -48,7 +48,7 @@ if StatoGioco.spendi(0.90)
 	set StatoGioco.ha_zucchero = true
 else
 	Mario Zucche: Tsk... "lavorare onestamente", dicono tutti così all'inizio.
-	Mario Zucche: Non hai abbastanza soldi per lo zucchero.
+	Mario Zucche: Non hai abbastanza soldi per lo zucchero. Fila via.
 	set StatoGioco.prezzo_sidro = 1.50
 set StatoGioco.scelta_zuccheraio = "giovedi_1_benign"
 do StatoGioco.segna_ascoltato("Zuccheraio")
@@ -76,23 +76,39 @@ do StatoGioco.segna_ascoltato("Zuccheraio")
 => END
 
 ~ giovedi_1_malign_trattieni
-Tu: Ascolti signor Mario, martedì ho perso le staffe perché mi sono sentito insultato senza motivo. Sono qui solo per comprare lo zucchero e fare il mio lavoro in pace.
-set StatoGioco.prezzo_sidro = 3.0
-if StatoGioco.spendi(0.90)
-	Mario Zucche: Uhm... vedi di abbassare quella cresta allora. Noi qui siamo gente seria che lavora da generazioni. Se vuoi comprare martedì ti presenti coi soldi pronti, altrimenti la porta sai dov'è. Prendi sto zucchero e vattene.
-	set StatoGioco.ha_zucchero = true
+Tu: Ascolti signor Mario, martedì ho perso le staffe perché mi sono sentito insultato senza motivo. Sono qui solo per fare il mio lavoro in pace.
+if StatoGioco.ha_zucchero == false
+	Tu: ...E vorrei comprare lo zucchero, se mi dà un'altra occasione.
+	set StatoGioco.prezzo_sidro = 3.0
+	if StatoGioco.spendi(0.90)
+		Mario Zucche: Uhm... vedi di abbassare quella cresta allora. Noi qui siamo gente seria. Prendi sto zucchero e vattene, non farmi cambiare idea.
+		set StatoGioco.ha_zucchero = true
+	else
+		Mario Zucche: Uhm... vedi di abbassare quella cresta allora. Ma sei di nuovo senza soldi! Esci da qui!
+		set StatoGioco.prezzo_sidro = 1.50
 else
-	Mario Zucche: Uhm... vedi di abbassare quella cresta allora.
-	Mario Zucche: Non hai abbastanza soldi per lo zucchero.
-	set StatoGioco.prezzo_sidro = 1.50
+	Mario Zucche: Uhm... vedi di abbassare quella cresta allora. Noi qui siamo gente seria che lavora da generazioni. E lo zucchero te l'ho già dato, quindi smamma.
 set StatoGioco.scelta_zuccheraio = "martedi_2_giallo"
 do StatoGioco.segna_ascoltato("Zuccheraio")
 => END
 
 ~ giovedi_1_benign
-Mario Zucche: Che vuoi ancora? Lo zucchero te l'ho già dato martedì. Sei venuto a controllare se ti facevo lo sconto speciale per stranieri? Qui non si regala niente a nessuno, ficcatelo in testa.
-- Ignora la frecciata con classe => giovedi_1_benign_ignora
-- Provoca con sarcasmo => giovedi_1_benign_provoca
+if StatoGioco.ha_zucchero == true
+	Mario Zucche: Che vuoi ancora? Lo zucchero te l'ho già dato martedì. Sei venuto a controllare se ti facevo lo sconto speciale per stranieri? Qui non si regala niente a nessuno, ficcatelo in testa.
+	- Ignora la frecciata con classe => giovedi_1_benign_ignora
+	- Provoca con sarcasmo => giovedi_1_benign_provoca
+else
+	Mario Zucche: Sei tornato per lo zucchero in ritardo? Spero per te che stavolta tu abbia i contanti pronti.
+	set StatoGioco.prezzo_sidro = 3.0
+	if StatoGioco.spendi(0.90)
+		Mario Zucche: Alleluia. Tieni la tua roba e vedi di non fare confusione in piazza.
+		set StatoGioco.ha_zucchero = true
+	else
+		Mario Zucche: Ancora a mani vuote? Non si fa credito! Fuori di qua!
+		set StatoGioco.prezzo_sidro = 1.50
+	set StatoGioco.scelta_zuccheraio = "martedi_2_verde"
+	do StatoGioco.segna_ascoltato("Zuccheraio")
+	=> END
 
 ~ giovedi_1_benign_provoca
 Tu: Volevo solo vedere se anche oggi qualcuno ti ha messo il limone nel caffè, per quanto sei aspro.
@@ -142,7 +158,7 @@ if StatoGioco.spendi(0.90)
 	set StatoGioco.ha_zucchero = true
 else
 	Mario Zucche: Tsk, adesso fai la pecorella perché sei con l'acqua alla gola...
-	Mario Zucche: Non hai abbastanza soldi per lo zucchero.
+	Mario Zucche: Ma non hai abbastanza soldi! Sei inutile! Fuori!
 	set StatoGioco.prezzo_sidro = 1.50
 set StatoGioco.scelta_zuccheraio = "giovedi_2_centro_sinistra"
 do StatoGioco.segna_ascoltato("Zuccheraio")
@@ -171,7 +187,7 @@ if StatoGioco.spendi(0.90)
 	set StatoGioco.ha_zucchero = true
 else
 	Mario Zucche: Ecco, bravo, impara a stare al tuo posto... ma aspetta.
-	Mario Zucche: Non hai abbastanza soldi per lo zucchero.
+	Mario Zucche: Non hai abbastanza soldi per lo zucchero! Fammi il favore di uscire.
 	set StatoGioco.prezzo_sidro = 1.50
 set StatoGioco.scelta_zuccheraio = "giovedi_2_centro_destra"
 do StatoGioco.segna_ascoltato("Zuccheraio")
@@ -192,7 +208,7 @@ if StatoGioco.spendi(0.90)
 	set StatoGioco.ha_zucchero = true
 else
 	Mario Zucche: E chi ha detto che sei un selvaggio? Sempre con la coda di paglia...
-	Mario Zucche: Non hai abbastanza soldi per lo zucchero.
+	Mario Zucche: Non hai abbastanza soldi tra l'altro. Torna quando potrai pagare.
 	set StatoGioco.prezzo_sidro = 1.50
 set StatoGioco.scelta_zuccheraio = "giovedi_2_centro_destra"
 do StatoGioco.segna_ascoltato("Zuccheraio")
@@ -206,7 +222,7 @@ if StatoGioco.spendi(0.90)
 	set StatoGioco.ha_zucchero = true
 else
 	Mario Zucche: Meno male, almeno capisci come si campa... aspetta un momento.
-	Mario Zucche: Non hai abbastanza soldi per lo zucchero.
+	Mario Zucche: Non hai i soldi! Vabbè, torna quando li hai messi da parte.
 	set StatoGioco.prezzo_sidro = 1.50
 set StatoGioco.scelta_zuccheraio = "giovedi_2_destra"
 do StatoGioco.segna_ascoltato("Zuccheraio")
@@ -239,22 +255,38 @@ do StatoGioco.segna_ascoltato("Zuccheraio")
 
 ~ giovedi_2_sinistra_implora
 Tu: Signor Mario, la prego, senza zucchero la mia attività fallisce. Le chiedo scusa per i miei toni, mi dia un'ultima possibilità.
-set StatoGioco.prezzo_sidro = 3.0
-if StatoGioco.spendi(0.90)
-	Mario Zucche: Ah, adesso cali le braghe perché senza il mio lavoro non vali niente, eh? Tsk... Ti lascio comprare per stavolta solo perché mi fai pietà, ma martedì prossimo vedi di non fare passi falsi.
-	set StatoGioco.ha_zucchero = true
+if StatoGioco.ha_zucchero == false
+	Tu: ...Mi lasci comprare lo zucchero di cui ho disperatamente bisogno.
+	set StatoGioco.prezzo_sidro = 3.0
+	if StatoGioco.spendi(0.90)
+		Mario Zucche: Ah, adesso cali le braghe perché senza il mio lavoro non vali niente, eh? Tsk... Ti lascio comprare per stavolta solo perché mi fai pietà, ma martedì prossimo vedi di non fare passi falsi.
+		set StatoGioco.ha_zucchero = true
+	else
+		Mario Zucche: Ah, adesso cali le braghe... ma vedo che sei pure senza soldi! Sparisci, accattone!
+		set StatoGioco.prezzo_sidro = 1.50
 else
-	Mario Zucche: Ah, adesso cali le braghe perché senza il mio lavoro non vali niente...
-	Mario Zucche: Non hai abbastanza soldi per lo zucchero.
-	set StatoGioco.prezzo_sidro = 1.50
+	Mario Zucche: Ah, adesso cali le braghe eh? Tsk... Hai già avuto il tuo zucchero, ti tollero per stavolta, ma martedì prossimo vedi di non fare passi falsi.
 set StatoGioco.scelta_zuccheraio = "martedi_3_rosso"
 do StatoGioco.segna_ascoltato("Zuccheraio")
 => END
 
 ~ giovedi_2_centro_sinistra
-Mario Zucche: Che vuoi ancora? Non riesco proprio a inquadrarti: prima alzi la cresta e poi fai il santarellino per convenienza. Siete tutti fatti con lo stampino, furbi quando vi pare e vittime quando vi conviene.
-- Difendi la dignità con calma => giovedi_2_centro_sinistra_difendi
-- Attacca la chiusura mentale => giovedi_2_centro_sinistra_attacca
+if StatoGioco.ha_zucchero == true
+	Mario Zucche: Che vuoi ancora? Non riesco proprio a inquadrarti: prima alzi la cresta e poi fai il santarellino per convenienza. Siete tutti fatti con lo stampino, furbi quando vi pare e vittime quando vi conviene.
+	- Difendi la dignità con calma => giovedi_2_centro_sinistra_difendi
+	- Attacca la chiusura mentale => giovedi_2_centro_sinistra_attacca
+else
+	Mario Zucche: Sei tornato per elemosinare lo zucchero di martedì? Non riesco proprio a inquadrarti: prima alzi la cresta e poi fai il santarellino quando ti serve la merce.
+	set StatoGioco.prezzo_sidro = 3.0
+	if StatoGioco.spendi(0.90)
+		Mario Zucche: Almeno stavolta hai portato i contanti. Prendi sto sacco ed esci in silenzio.
+		set StatoGioco.ha_zucchero = true
+	else
+		Mario Zucche: E sei venuto di nuovo a mani vuote! Ma mi prendi in giro?! Fuori!
+		set StatoGioco.prezzo_sidro = 1.50
+	set StatoGioco.scelta_zuccheraio = "martedi_3_giallo"
+	do StatoGioco.segna_ascoltato("Zuccheraio")
+	=> END
 
 ~ giovedi_2_centro_sinistra_attacca
 Tu: Pensa quello che ti pare, con uno ottuso come te è inutile ragionare!
@@ -268,22 +300,28 @@ do StatoGioco.segna_ascoltato("Zuccheraio")
 
 ~ giovedi_2_centro_sinistra_difendi
 Tu: Non è convenienza, signor Mario. È solo che non è facile sentirsi sempre giudicati, ma voglio mantenere la pace.
-set StatoGioco.prezzo_sidro = 3.0
-if StatoGioco.spendi(0.90)
-	Mario Zucche: Mantenere la pace... Se vuoi la pace impara a farti andare bene come funzionano le cose da noi. Meno arie e più lavoro, prendi sto zucchero ed esci.
-	set StatoGioco.ha_zucchero = true
-else
-	Mario Zucche: Mantenere la pace... Se vuoi la pace impara a farti andare bene come funzionano le cose da noi.
-	Mario Zucche: Non hai abbastanza soldi per lo zucchero.
-	set StatoGioco.prezzo_sidro = 1.50
+Mario Zucche: Mantenere la pace... Se vuoi la pace impara a farti andare bene come funzionano le cose da noi. Meno arie e più lavoro, la porta è quella.
 set StatoGioco.scelta_zuccheraio = "martedi_3_giallo"
 do StatoGioco.segna_ascoltato("Zuccheraio")
 => END
 
 ~ giovedi_2_centro_destra
-Mario Zucche: Sai, ti ho visto l'altro giorno... ti vedo correre avanti e indietro da lunedì mattina col carretto. Ma non ti stanchi mai? Di solito quelli come te sono abituati a farsi mantenere con i sussidi dello Stato.
-- Dimostra umiltà => giovedi_2_centro_destra_umilta
-- Rinfaccia il sacrificio => giovedi_2_centro_destra_rinfaccia
+if StatoGioco.ha_zucchero == true
+	Mario Zucche: Sai, ti ho visto l'altro giorno... ti vedo correre avanti e indietro da lunedì mattina col carretto. Ma non ti stanchi mai? Di solito quelli come te sono abituati a farsi mantenere con i sussidi dello Stato.
+	- Dimostra umiltà => giovedi_2_centro_destra_umilta
+	- Rinfaccia il sacrificio => giovedi_2_centro_destra_rinfaccia
+else
+	Mario Zucche: Ti vedo correre avanti e indietro dal mercato... ti sei ricordato di prendere lo zucchero oggi, almeno?
+	set StatoGioco.prezzo_sidro = 3.0
+	if StatoGioco.spendi(0.90)
+		Mario Zucche: Va bene, i conti tornano. Continua a faticare e forse combinerai qualcosa.
+		set StatoGioco.ha_zucchero = true
+	else
+		Mario Zucche: Ancora senza spiccioli? Di solito quelli come te sono abituati a farsi mantenere con i sussidi. Torna quando hai da pagare!
+		set StatoGioco.prezzo_sidro = 1.50
+	set StatoGioco.scelta_zuccheraio = "martedi_3_giallo"
+	do StatoGioco.segna_ascoltato("Zuccheraio")
+	=> END
 
 ~ giovedi_2_centro_destra_rinfaccia
 Tu: Visto? Altro che rubare il lavoro, io fatico il doppio di te!
@@ -302,13 +340,26 @@ do StatoGioco.segna_ascoltato("Zuccheraio")
 => END
 
 ~ giovedi_2_destra
-Mario Zucche: Oh, sei tu. L'altro ieri un cliente in bottega mi ha detto che il tuo sidro non è niente male. Vedi di non montarti la testa adesso, eh, che per fare impresa seria ci vuole altro che una bancarella di passaggio.
-- Ringrazia con serietà => giovedi_2_destra_ringrazia
-- Sminuisci con sufficienza => giovedi_2_destra_sminuisci
+if StatoGioco.ha_zucchero == true
+	Mario Zucche: Oh, sei tu. L'altro ieri un cliente in bottega mi ha detto che il tuo sidro non è niente male. Vedi di non montarti la testa adesso, eh, che per fare impresa seria ci vuole altro che una bancarella di passaggio.
+	- Ringrazia con serietà => giovedi_2_destra_ringrazia
+	- Sminuisci con sufficienza => giovedi_2_destra_sminuisci
+else
+	Mario Zucche: Oh, sei tu. L'altro ieri un cliente in bottega mi ha detto che il tuo sidro non è niente male. Sei venuto a comprare lo zucchero per farne altro?
+	set StatoGioco.prezzo_sidro = 3.0
+	if StatoGioco.spendi(0.90)
+		Mario Zucche: Perfetto. L'umiltà di pagare il giusto è la prima cosa. Mettiti sotto per il fine settimana che domani voglio vedere se mantieni le aspettative.
+		set StatoGioco.ha_zucchero = true
+	else
+		Mario Zucche: Niente contanti neanche oggi? Per fare impresa seria ci vuole ben altro, ragazzo. Fuori.
+		set StatoGioco.prezzo_sidro = 1.50
+	set StatoGioco.scelta_zuccheraio = "martedi_3_verde"
+	do StatoGioco.segna_ascoltato("Zuccheraio")
+	=> END
 
 ~ giovedi_2_destra_sminuisci
 Tu: Figurati se mi monto la testa per due spiccioli in questo paesino!
-Mario Zucche: Due spiccioli?! Guarda che per questo paesino la gente ci ha sputato sangue per generazioni! Porta rispetto al posto che ti dà da mangiare, ragazzo. Prendi sto zucchero ed esci, bah.
+Mario Zucche: Due spiccioli?! Guarda che per questo paesino la gente ci ha sputato sangue per generazioni! Porta rispetto al posto che ti dà da mangiare, ragazzo. Esci subito, bah.
 set StatoGioco.scelta_zuccheraio = "martedi_3_giallo"
 do StatoGioco.segna_ascoltato("Zuccheraio")
 => END
@@ -350,7 +401,7 @@ if StatoGioco.spendi(0.90)
 	Mario Zucche: ... Metti i 90 centesimi sul bancone e prenditi il sacco senza fiatare. Faccio l'affare solo per i soldi, non certo per simpatia.
 	set StatoGioco.ha_zucchero = true
 else
-	Mario Zucche: Faccio l'affare solo per i soldi... che non hai, a quanto pare!
+	Mario Zucche: Faccio l'affare solo per i soldi... che non hai, a quanto pare! Fuori!
 	Mario Zucche: Non hai abbastanza soldi per lo zucchero.
 	set StatoGioco.prezzo_sidro = 1.50
 set StatoGioco.scelta_zuccheraio = "giovedi_3_sinistra"
@@ -379,7 +430,7 @@ if StatoGioco.spendi(0.90)
 	Mario Zucche: Mpf... Almeno mi dici le cose in faccia senza nasconderti. Se vuoi rispetto, impara a incassare senza fare scenate da ragazzino. Tieni lo zucchero e fila al banco.
 	set StatoGioco.ha_zucchero = true
 else
-	Mario Zucche: Mpf... Almeno mi dici le cose in faccia senza nasconderti. Se vuoi rispetto, impara a incassare senza fare scenate da ragazzino.
+	Mario Zucche: Mpf... Almeno mi dici le cose in faccia senza nasconderti. Ma vedo che ti nascondi quando si tratta di tirare fuori i soldi. Fila via!
 	Mario Zucche: Non hai abbastanza soldi per lo zucchero.
 	set StatoGioco.prezzo_sidro = 1.50
 set StatoGioco.scelta_zuccheraio = "giovedi_3_centro"
@@ -398,7 +449,7 @@ if StatoGioco.spendi(0.90)
 	Mario Zucche: Ah! Guarda che ti lascio senza zucchero se fai troppo il galletto, eh! Fila a preparare il sidro invece di fare battute col sottoscritto.
 	set StatoGioco.ha_zucchero = true
 else
-	Mario Zucche: Ah! Guarda che ti lascio senza zucchero se fai troppo il galletto, eh!
+	Mario Zucche: Ah! Fai il galletto e poi vieni senza soldi?! Niente credito, lo sai bene. Torna quando puoi pagare.
 	Mario Zucche: Non hai abbastanza soldi per lo zucchero.
 	set StatoGioco.prezzo_sidro = 1.50
 set StatoGioco.scelta_zuccheraio = "giovedi_3_destra"
@@ -412,7 +463,7 @@ if StatoGioco.spendi(0.90)
 	Mario Zucche: E di che, il mestiere è mestiere. Quando vedo uno che non si tira indietro e ci mette la testa, una dritta la do volentieri. Ci vediamo giovedì per il saluto di rito.
 	set StatoGioco.ha_zucchero = true
 else
-	Mario Zucche: E di che, il mestiere è mestiere. Quando vedo uno che non si tira indietro e ci mette la testa, una dritta la do volentieri.
+	Mario Zucche: E di che, il mestiere è mestiere... Peccato che tu non abbia i soldi per pagare questo mestiere oggi. Torna quando li hai.
 	Mario Zucche: Non hai abbastanza soldi per lo zucchero.
 	set StatoGioco.prezzo_sidro = 1.50
 set StatoGioco.scelta_zuccheraio = "giovedi_3_destra"
@@ -428,19 +479,60 @@ else
 	=> giovedi_3_destra
 
 ~ giovedi_3_sinistra
-Mario Zucche: ... Esci da questo negozio e tira dritto per la tua strada che è meglio per tutti e due.
-- Saluta comunque con educazione => giovedi_3_sinistra_benign
-- Rispondi a tono con rabbia => giovedi_3_sinistra_malign
+if StatoGioco.ha_zucchero == true
+	Mario Zucche: ... Esci da questo negozio e tira dritto per la tua strada che è meglio per tutti e due.
+	- Saluta comunque con educazione => giovedi_3_sinistra_benign
+	- Rispondi a tono con rabbia => giovedi_3_sinistra_malign
+else
+	Mario Zucche: Sei tornato per lo zucchero? Se hai i contanti paga e sparisci, altrimenti esci da questo negozio e tira dritto.
+	set StatoGioco.prezzo_sidro = 3.0
+	if StatoGioco.spendi(0.90)
+		Mario Zucche: Tieni il sacco. E ora tira dritto per la tua strada, è meglio per tutti e due.
+		set StatoGioco.ha_zucchero = true
+		set StatoGioco.scelta_zuccheraio = "martedi_4_rosso_fornitura"
+	else
+		Mario Zucche: Senza soldi? Tira dritto per la tua strada e non farti più vedere!
+		set StatoGioco.prezzo_sidro = 1.50
+		set StatoGioco.scelta_zuccheraio = "martedi_4_rosso_banned"
+	do StatoGioco.segna_ascoltato("Zuccheraio")
+	=> END
 
 ~ giovedi_3_centro
-Mario Zucche: Sei un tipo strano forte tu, hai due facce come le medaglie... prima calmo, poi mi guardi storto. Vabbè, basta che continui a pagare puntuale e che non pianti grane in piazza durante il mercato.
-- Rassicura con fermezza => giovedi_3_centro_rassicura
-- Accusa il pregiudizio => giovedi_3_centro_accusa
+if StatoGioco.ha_zucchero == true
+	Mario Zucche: Sei un tipo strano forte tu, hai due facce come le medaglie... prima calmo, poi mi guardi storto. Vabbè, basta che continui a pagare puntuale e che non pianti grane in piazza durante il mercato.
+	- Rassicura con fermezza => giovedi_3_centro_rassicura
+	- Accusa il pregiudizio => giovedi_3_centro_accusa
+else
+	Mario Zucche: Sei tornato a prendere lo zucchero? Sei un tipo strano forte tu... Spero tu abbia i soldi oggi.
+	set StatoGioco.prezzo_sidro = 3.0
+	if StatoGioco.spendi(0.90)
+		Mario Zucche: Mpf... I soldi ci sono. Basta che continui a pagare puntuale e non pianti grane in piazza durante il mercato.
+		set StatoGioco.ha_zucchero = true
+		set StatoGioco.scelta_zuccheraio = "martedi_4_verde"
+	else
+		Mario Zucche: Niente da fare, eh? Senza soldi non si va da nessuna parte. Arrangiati per questa settimana!
+		set StatoGioco.prezzo_sidro = 1.50
+		set StatoGioco.scelta_zuccheraio = "martedi_4_rosso_fornitura"
+	do StatoGioco.segna_ascoltato("Zuccheraio")
+	=> END
 
 ~ giovedi_3_destra
-Mario Zucche: Oh, vieni dentro un secondo! Tieni, assaggia questa zolletta caramellata, ricetta vecchia di mio nonno. Sai che ti dico? Se tutti i giovani d'oggi avessero la tua schiena dritta e la tua voglia di lavorare sodo, questo paese andrebbe molto meglio.
-- Accetta con orgoglio => giovedi_3_destra_accetta
-- Pungilo sul passato => giovedi_3_destra_pungilo
+if StatoGioco.ha_zucchero == true
+	Mario Zucche: Oh, vieni dentro un secondo! Tieni, assaggia questa zolletta caramellata, ricetta vecchia di mio nonno. Sai che ti dico? Se tutti i giovani d'oggi avessero la tua schiena dritta e la tua voglia di lavorare sodo, questo paese andrebbe molto meglio.
+	- Accetta con orgoglio => giovedi_3_destra_accetta
+	- Pungilo sul passato => giovedi_3_destra_pungilo
+else
+	Mario Zucche: Oh, vieni dentro! Immagino tu sia passato per recuperare lo zucchero di martedì.
+	set StatoGioco.prezzo_sidro = 3.0
+	if StatoGioco.spendi(0.90)
+		Mario Zucche: Perfetto. Sai, se tutti i giovani d'oggi avessero la tua schiena dritta e la tua voglia di lavorare sodo pagando il giusto, questo paese andrebbe molto meglio.
+		set StatoGioco.ha_zucchero = true
+	else
+		Mario Zucche: Ancora senza soldi? Mi deludi, ragazzo. Ci vuole schiena dritta per fare affari in questo paese.
+		set StatoGioco.prezzo_sidro = 1.50
+	set StatoGioco.scelta_zuccheraio = "martedi_4_verde"
+	do StatoGioco.segna_ascoltato("Zuccheraio")
+	=> END
 
 ~ giovedi_3_sinistra_malign
 Tu: Stanne certo, meno ti vedo e meglio sto!
@@ -502,7 +594,7 @@ Mario Zucche: Che ci fai ancora qui dentro? Ti ho già detto che per te lo zucch
 Tu: Non ho bisogno del tuo zucchero per fare un buon lavoro. Addio.
 Mario Zucche: Vedi di non creare problemi in piazza.
 set StatoGioco.prezzo_sidro = 1.50
-set StatoGioco.scelta_zuccheraio = "giovedi_4_rosso"
+set StatoGioco.scelta_zuccheraio = "giovedi_4_banned"
 do StatoGioco.segna_ascoltato("Zuccheraio")
 => END
 
@@ -518,7 +610,7 @@ if StatoGioco.spendi(0.90)
 	set StatoGioco.ha_zucchero = true
 	set StatoGioco.scelta_zuccheraio = "giovedi_4_rosso"
 else
-	Mario Zucche: Vedi di non creare problemi in piazza.
+	Mario Zucche: Vedi di non creare problemi in piazza. E visto che non hai i soldi, esci a mani vuote.
 	Mario Zucche: Non hai abbastanza soldi per lo zucchero.
 	set StatoGioco.prezzo_sidro = 1.50
 	set StatoGioco.scelta_zuccheraio = "giovedi_4_rosso"
@@ -537,7 +629,7 @@ if StatoGioco.spendi(0.90)
 	set StatoGioco.ha_zucchero = true
 	set StatoGioco.scelta_zuccheraio = "giovedi_4_verde"
 else
-	Mario Zucche: Grazie a te, Osammà! Sei un gran lavoratore e qui la gente seria è sempre benvenuta. A giovedì per il solito saluto!
+	Mario Zucche: Grazie a te, Osammà! Sei un gran lavoratore... ma vedo che oggi ti mancano i contanti. Non preoccuparti, torna giovedì per lo zucchero e per il saluto!
 	Mario Zucche: Non hai abbastanza soldi per lo zucchero.
 	set StatoGioco.prezzo_sidro = 1.50
 	set StatoGioco.scelta_zuccheraio = "giovedi_4_verde"
@@ -545,17 +637,43 @@ do StatoGioco.segna_ascoltato("Zuccheraio")
 => END
 
 ~ giovedi_4
-if StatoGioco.scelta_zuccheraio == "giovedi_4_rosso"
+if StatoGioco.scelta_zuccheraio == "giovedi_4_banned"
+	=> giovedi_4_banned
+elif StatoGioco.scelta_zuccheraio == "giovedi_4_rosso"
 	=> giovedi_4_rosso
 else
 	=> giovedi_4_verde
 
+~ giovedi_4_banned
+Mario Zucche: Ti avevo detto di non farti più vedere. Per te lo zucchero qui è finito, per sempre. Fuori dai piedi.
+do StatoGioco.segna_ascoltato("Zuccheraio")
+=> END
+
 ~ giovedi_4_rosso
-Mario Zucche: ... Sei passato a controllare se cambiavo idea? Te lo ripeto: io non cambio bandiera. Gente con la tua arroganza finisce sempre per rovinare i posti in cui mette radici. Pensa al tuo banco e non farti più vedere da queste parti.
+if StatoGioco.ha_zucchero == false
+	Mario Zucche: ... Sei passato per lo zucchero all'ultimo minuto? Te lo ripeto: io non faccio sconti e non cambio bandiera.
+	set StatoGioco.prezzo_sidro = 3.0
+	if StatoGioco.spendi(0.90)
+		Mario Zucche: Presi. Ora pensa al tuo banco e non farti più vedere da queste parti.
+		set StatoGioco.ha_zucchero = true
+	else
+		Mario Zucche: Non hai i soldi neanche oggi. Pensa al tuo banco e non farti più vedere.
+		set StatoGioco.prezzo_sidro = 1.50
+else
+	Mario Zucche: ... Sei passato a controllare se cambiavo idea? Te lo ripeto: io non cambio bandiera. Gente con la tua arroganza finisce sempre per rovinare i posti in cui mette radici. Pensa al tuo banco e non farti più vedere da queste parti.
 do StatoGioco.segna_ascoltato("Zuccheraio")
 => END
 
 ~ giovedi_4_verde
+if StatoGioco.ha_zucchero == false
+	Mario Zucche: Ragazzo! Sei venuto per prendere il sacco di zucchero in ritardo?
+	set StatoGioco.prezzo_sidro = 3.0
+	if StatoGioco.spendi(0.90)
+		Mario Zucche: Tutto in regola. Complimenti davvero per il lavoro a testa bassa.
+		set StatoGioco.ha_zucchero = true
+	else
+		Mario Zucche: Non hai i soldi? Mi spiace Osammà, gli affari sono affari. Ma ti rispetto lo stesso come lavoratore.
+		set StatoGioco.prezzo_sidro = 1.50
 if StatoGioco.trueGoodEndingMario == true
 	Mario Zucche: Sei sempre stato un signore con me, Osammà, anche quando ti ho trattato con pregiudizio e arroganza all'inizio. Mi hai dato una grande lezione di dignità e lavoro a testa bassa. Complimenti davvero, ragazzo, meriti tutto il successo che stai avendo!
 else

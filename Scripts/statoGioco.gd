@@ -36,6 +36,15 @@ var clienti_giornalieri: int = 10
 var messaggio_porta_chiusa: String = ""
 var in_crisi_emotiva: bool = false
 var personaggi_ascoltati_oggi: Array = []
+var aiuola_innaffiata_oggi: bool = false
+var ricerche_cespuglio_oggi: int = 0
+var cespugli_frugati_oggi: Array = []
+var cespuglio_corrente: String = ""
+var desiderio_espresso_settimana: bool = false
+var indovinello_ricci_iniziato: bool = false
+var indovinello_ricci_risolto: bool = false
+var indovinello_teschi_iniziato: bool = false
+var indovinello_teschi_risolto: bool = false
 # Tracciamento scelte del primo incontro e ultimo incontro
 var scelta_fruttaia: String = ""
 var scelta_zuccheraio: String = ""
@@ -62,6 +71,7 @@ var npc3_bannato_settimana: bool = false
 var npc4_bannato_settimana: bool = false
 var npc5_incontrato: bool = false     # Ricorda per sempre se lo hai già conosciuto
 var npc5_apparso_oggi: bool = false   # Limite di 1 al giorno
+var id_cliente_dialogo_corrente: int = 0
 var bonus_taglio_valido: bool = true
 var bonus_cottura_valido: bool = true
 var bonus_imbottigliamento_valido: bool = true
@@ -70,6 +80,7 @@ const SCENA_BANCAROTTA = preload("res://Scenes/bancarottaGameOver.tscn")
 # Informazioni sulla resilienza
 const RESILIENZA_MAX: int = 100
 const RESILIENZA_MIN: int = 0
+var resilienza_precedente: int = 100
 var resilienza: int = 100:
 	set(nuovo_valore):
 		resilienza = clampi(nuovo_valore, RESILIENZA_MIN, RESILIENZA_MAX)
@@ -77,6 +88,9 @@ var resilienza: int = 100:
 			in_crisi_emotiva = true
 const SCENA_CRISI = preload("res://Scenes/gameOver.tscn")
 const SCENA_FINALE = preload("res://Scenes/finale.tscn")
+
+func _ready() -> void:
+	randomize()
 
 # Gestione dei controller e tastiera
 signal input_cambiato(nuovo_tipo: TipoInput)
@@ -124,6 +138,9 @@ func ottieni_momento_attuale() -> String:
 
 func avanza_giorno() -> void:
 	npc5_apparso_oggi = false
+	aiuola_innaffiata_oggi = false
+	ricerche_cespuglio_oggi = 0
+	cespugli_frugati_oggi.clear()
 	if giorno_corrente >= Giorno.LUNEDI and giorno_corrente < Giorno.DOMENICA:
 		giorno_corrente = (giorno_corrente + 1) as Giorno
 	elif giorno_corrente == Giorno.DOMENICA:
@@ -133,6 +150,7 @@ func avanza_giorno() -> void:
 	personaggi_ascoltati_oggi.clear()
 
 func avanza_settimana() -> void:
+	desiderio_espresso_settimana = false
 	if settimana_corrente < Settimana.QUARTA:
 		settimana_corrente = (settimana_corrente + 1) as Settimana
 		reset_ingredienti_settimana()
@@ -152,6 +170,7 @@ func carica_mappa(nuova_mappa_scena: PackedScene, posizione_giocatore: Vector2) 
 		
 	if player.get_parent() != null:
 		player.get_parent().remove_child(player)
+	player.last_direction = Vector2.DOWN
 		
 	for figlio in mappa_attuale_container.get_children():
 		figlio.queue_free()
@@ -228,6 +247,9 @@ func banna_cliente_per_settimana(tipo_npc: int) -> void:
 	elif tipo_npc == 4:
 		npc4_bannato_settimana = true
 
+func scegli_variante_dialogo(massimo: int) -> int:
+	return randi() % massimo
+
 
 # FUNZIONI PER I DIALOGHI
 func segna_ascoltato(nome_npc: String) -> void:
@@ -246,12 +268,19 @@ func ottieni_valutazione_resilienza() -> String:
 func avvia_crisi_emotiva() -> void:
 	get_tree().paused = true
 	var crisi_istanza = SCENA_CRISI.instantiate()
+	GestoreAudio.ferma_musica()
 	get_tree().root.add_child(crisi_istanza)
 
-func avvia_finale_buono() -> void:
-	get_tree().paused = true
-	var finale_istanza = SCENA_FINALE.instantiate()
-	get_tree().root.add_child(finale_istanza)
+func avvia_finale() -> void:
+	GestoreAudio.ferma_musica()
+	get_tree().change_scene_to_packed(SCENA_FINALE)
+
+func _process(_delta: float) -> void:
+	if resilienza < resilienza_precedente:
+		GestoreAudio.riproduci_effetto(GestoreAudio.lowResilienza, 12.0)
+		resilienza_precedente = resilienza
+	elif resilienza > resilienza_precedente:
+		resilienza_precedente = resilienza
 
 
 # FUNZIONI SULLA GESTIONE ECONOMICA
@@ -262,10 +291,12 @@ func spendi(quantita: float) -> bool:
 	if puo_pagare(quantita):
 		monete -= quantita
 		spese_settimana += quantita
+		GestoreAudio.riproduci_effetto(GestoreAudio.uscitaMon)
 		return true
 	return false
 
 func guadagna(quantita: float) -> void:
+	GestoreAudio.riproduci_effetto(GestoreAudio.entrataMon)
 	monete += quantita
 	incassi_settimana += quantita
 
@@ -287,8 +318,11 @@ func ha_ingredienti_bancarotta() -> bool:
 func avvia_bancarotta() -> void:
 	get_tree().paused = true
 	var bancarotta_istanza = SCENA_BANCAROTTA.instantiate()
+	GestoreAudio.ferma_musica()
 	get_tree().root.add_child(bancarotta_istanza)
-	
+
+func tenta_fortuna(probabilita_percentuale: int) -> bool:
+	return randi_range(1, 100) <= probabilita_percentuale
 
 
 # FUNZIONI PER L'ACQUISTO DI OUTFIT
@@ -327,7 +361,15 @@ func ottieni_dizionario_salvataggio() -> Dictionary:
 		"npc5_incontrato": npc5_incontrato,
 		"npc5_apparso_oggi": npc5_apparso_oggi,
 		"outfit_sbloccati": outfit_sbloccati,
-		"outfit_corrente": outfit_corrente
+		"outfit_corrente": outfit_corrente,
+		"aiuola_innaffiata_oggi": aiuola_innaffiata_oggi,
+		"ricerche_cespuglio_oggi": ricerche_cespuglio_oggi,
+		"cespugli_frugati_oggi": cespugli_frugati_oggi,
+		"desiderio_espresso_settimana": desiderio_espresso_settimana,
+		"indovinello_ricci_iniziato": indovinello_ricci_iniziato,
+		"indovinello_ricci_risolto": indovinello_ricci_risolto,
+		"indovinello_teschi_iniziato": indovinello_teschi_iniziato,
+		"indovinello_teschi_risolto": indovinello_teschi_risolto
 	}
 	return dati
 
@@ -358,6 +400,14 @@ func applica_dati_salvataggio(dati: Dictionary) -> void:
 	npc5_apparso_oggi = dati.get("npc5_apparso_oggi", false)
 	outfit_sbloccati = dati.get("outfit_sbloccati", ["uno"])
 	outfit_corrente = dati.get("outfit_corrente", "uno")
+	aiuola_innaffiata_oggi = dati.get("aiuola_innaffiata_oggi", false)
+	ricerche_cespuglio_oggi = int(dati.get("ricerche_cespuglio_oggi", 0))
+	cespugli_frugati_oggi = dati.get("cespugli_frugati_oggi", [])
+	desiderio_espresso_settimana = dati.get("desiderio_espresso_settimana", false)
+	indovinello_ricci_iniziato = dati.get("indovinello_ricci_iniziato",false)
+	indovinello_ricci_risolto = dati.get("indovinello_ricci_risolto", false)
+	indovinello_teschi_iniziato = dati.get("indovinello_teschi_iniziato", false)
+	indovinello_teschi_risolto = dati.get("indovinello_teschi_risolto", false)
 
 func salva_partita(slot: int) -> void:
 	var dati = ottieni_dizionario_salvataggio()
@@ -437,6 +487,14 @@ func reset_totale_nuova_partita() -> void:
 	npc5_apparso_oggi = false
 	outfit_sbloccati = ["uno"]
 	outfit_corrente = "uno"
+	desiderio_espresso_settimana = false
+	aiuola_innaffiata_oggi = false
+	ricerche_cespuglio_oggi = 0
+	cespugli_frugati_oggi.clear()
+	indovinello_ricci_iniziato = false
+	indovinello_ricci_risolto = false
+	indovinello_teschi_iniziato = false
+	indovinello_teschi_risolto = false
 	timestamp_ultimo_salvataggio = int(Time.get_unix_time_from_system())
 
 func elimina_tutti_i_salvataggi() -> void:

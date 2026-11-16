@@ -61,6 +61,7 @@ func mostra_avviso() -> void:
 	)
 
 func apri() -> void:
+	GestoreAudio.riproduci_effetto(GestoreAudio.click)
 	get_tree().paused = true 
 	calcola_posizione_giocatore()
 	show()
@@ -81,6 +82,7 @@ func apri() -> void:
 	tween_animazione.tween_property(mappa_aperta, "position:x", 0.0, 0.5)
 
 func chiudi() -> void:
+	GestoreAudio.riproduci_effetto(GestoreAudio.click)
 	if tween_animazione and tween_animazione.is_valid():
 		tween_animazione.kill()
 	tween_animazione = create_tween().set_parallel(true).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)

@@ -1,0 +1,15 @@
+[gd_scene load_steps=2 format=3 uid="uid://cj7kr5fyder5w"]
+
+[ext_resource type="Script" uid="uid://bbmb46qx7jk2m" path="res://Scripts/gestore_audio.gd" id="1_kuah6"]
+
+[node name="GestoreAudio" type="Node"]
+process_mode = 3
+script = ExtResource("1_kuah6")
+
+[node name="PlayerMusica" type="AudioStreamPlayer" parent="."]
+process_mode = 3
+bus = &"Musica"
+
+[node name="PlayerEffetti" type="AudioStreamPlayer" parent="."]
+process_mode = 3
+bus = &"Effetti"

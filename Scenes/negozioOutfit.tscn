@@ -1,8 +1,11 @@
-[gd_scene load_steps=6 format=3 uid="uid://chlagc5bui1tm"]
+[gd_scene load_steps=9 format=3 uid="uid://chlagc5bui1tm"]
 
 [ext_resource type="Theme" uid="uid://bm45p4vmb15sl" path="res://Assets/Themes/themeUniversal.tres" id="1_7i2pj"]
 [ext_resource type="Script" uid="uid://d25fbbq8td6r4" path="res://Scripts/negozio_outfit.gd" id="1_ksuuj"]
 [ext_resource type="Texture2D" uid="uid://bgj5y7e6xwvkl" path="res://Assets/Images/Characters/Osammà/frame0000.png" id="2_ksuuj"]
+[ext_resource type="Texture2D" uid="uid://3mq15oxs0a2j" path="res://Assets/Images/Characters/Osammà/outfits/giallo/giallo_copertina.png" id="4_gnrsc"]
+[ext_resource type="Texture2D" uid="uid://cuv5q6xqovuft" path="res://Assets/Images/Characters/Osammà/outfits/nero/nero_copertina.png" id="5_ix1or"]
+[ext_resource type="Texture2D" uid="uid://cxc3j5wtwu0fw" path="res://Assets/Images/Characters/Osammà/outfits/rosa/rosa_copertina.png" id="6_i23hu"]
 
 [sub_resource type="StyleBoxLine" id="StyleBoxLine_7sob1"]
 color = Color(1, 1, 1, 1)
@@ -23,16 +26,16 @@ grow_vertical = 2
 color = Color(0, 0, 0, 0.588235)
 
 [node name="PanelContainer" type="PanelContainer" parent="."]
-custom_minimum_size = Vector2(1000, 500)
+custom_minimum_size = Vector2(900, 400)
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -500.0
-offset_top = -250.0
-offset_right = 500.0
-offset_bottom = 250.0
+offset_left = -475.0
+offset_top = -200.0
+offset_right = 475.0
+offset_bottom = 200.0
 grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("1_7i2pj")
@@ -42,16 +45,30 @@ layout_mode = 2
 mouse_filter = 2
 alignment = 1
 
+[node name="MarginContainer2" type="MarginContainer" parent="PanelContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 0
+mouse_filter = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="Control" type="Control" parent="PanelContainer/HBoxContainer/MarginContainer2"]
+custom_minimum_size = Vector2(25, 0)
+layout_mode = 2
+
 [node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/HBoxContainer"]
 layout_mode = 2
 mouse_filter = 2
+alignment = 1
 
 [node name="Outfit1" type="TextureRect" parent="PanelContainer/HBoxContainer/VBoxContainer"]
-custom_minimum_size = Vector2(200, 400)
+custom_minimum_size = Vector2(100, 300)
 layout_mode = 2
 mouse_filter = 2
 texture = ExtResource("2_ksuuj")
-expand_mode = 1
+expand_mode = 4
 stretch_mode = 6
 
 [node name="HSeparator" type="HSeparator" parent="PanelContainer/HBoxContainer/VBoxContainer"]
@@ -73,13 +90,14 @@ theme_override_styles/separator = SubResource("StyleBoxEmpty_1dy64")
 [node name="VBoxContainer2" type="VBoxContainer" parent="PanelContainer/HBoxContainer"]
 layout_mode = 2
 mouse_filter = 2
+alignment = 1
 
 [node name="Outfit2" type="TextureRect" parent="PanelContainer/HBoxContainer/VBoxContainer2"]
-custom_minimum_size = Vector2(200, 400)
+custom_minimum_size = Vector2(100, 300)
 layout_mode = 2
 mouse_filter = 2
-texture = ExtResource("2_ksuuj")
-expand_mode = 1
+texture = ExtResource("4_gnrsc")
+expand_mode = 4
 stretch_mode = 6
 
 [node name="HSeparator" type="HSeparator" parent="PanelContainer/HBoxContainer/VBoxContainer2"]
@@ -101,13 +119,14 @@ theme_override_styles/separator = SubResource("StyleBoxEmpty_1dy64")
 [node name="VBoxContainer3" type="VBoxContainer" parent="PanelContainer/HBoxContainer"]
 layout_mode = 2
 mouse_filter = 2
+alignment = 1
 
 [node name="Outfit3" type="TextureRect" parent="PanelContainer/HBoxContainer/VBoxContainer3"]
-custom_minimum_size = Vector2(200, 400)
+custom_minimum_size = Vector2(100, 300)
 layout_mode = 2
 mouse_filter = 2
-texture = ExtResource("2_ksuuj")
-expand_mode = 1
+texture = ExtResource("5_ix1or")
+expand_mode = 4
 stretch_mode = 6
 
 [node name="HSeparator" type="HSeparator" parent="PanelContainer/HBoxContainer/VBoxContainer3"]
@@ -129,13 +148,14 @@ theme_override_styles/separator = SubResource("StyleBoxEmpty_1dy64")
 [node name="VBoxContainer4" type="VBoxContainer" parent="PanelContainer/HBoxContainer"]
 layout_mode = 2
 mouse_filter = 2
+alignment = 1
 
 [node name="Outfit4" type="TextureRect" parent="PanelContainer/HBoxContainer/VBoxContainer4"]
-custom_minimum_size = Vector2(200, 400)
+custom_minimum_size = Vector2(100, 300)
 layout_mode = 2
 mouse_filter = 2
-texture = ExtResource("2_ksuuj")
-expand_mode = 1
+texture = ExtResource("6_i23hu")
+expand_mode = 4
 stretch_mode = 6
 
 [node name="HSeparator" type="HSeparator" parent="PanelContainer/HBoxContainer/VBoxContainer4"]
@@ -148,18 +168,21 @@ theme_override_styles/separator = SubResource("StyleBoxLine_7sob1")
 layout_mode = 2
 text = "ACQUISTA"
 
-[node name="MarginContainer" type="MarginContainer" parent="PanelContainer"]
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/HBoxContainer"]
 layout_mode = 2
+size_flags_vertical = 0
 mouse_filter = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
 theme_override_constants/margin_right = 10
 theme_override_constants/margin_bottom = 10
 
-[node name="Indietro" type="Button" parent="PanelContainer/MarginContainer"]
+[node name="Indietro" type="Button" parent="PanelContainer/HBoxContainer/MarginContainer"]
 layout_mode = 2
 size_flags_horizontal = 8
 size_flags_vertical = 8
 theme_override_font_sizes/font_size = 20
-text = "⬈"
+text = "⭠"
 
 [node name="AttenzioneSoldi" type="AcceptDialog" parent="PanelContainer"]
 title = "Attenzione"

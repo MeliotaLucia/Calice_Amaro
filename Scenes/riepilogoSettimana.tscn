@@ -1,10 +1,11 @@
-[gd_scene load_steps=9 format=3 uid="uid://u4t6b7jv3q5j"]
+[gd_scene load_steps=12 format=3 uid="uid://u4t6b7jv3q5j"]
 
 [ext_resource type="Script" uid="uid://becit64pok2qf" path="res://Scripts/riepilogo_settimana.gd" id="1_pw345"]
 [ext_resource type="Texture2D" uid="uid://b4w5mjmcdud6n" path="res://Assets/Images/Decorations/RiepilogoSettimana/post.png" id="2_o1sme"]
 [ext_resource type="FontFile" uid="uid://bxaa57fjs80cn" path="res://Assets/Fonts/Stylish-Regular.ttf" id="3_wcyth"]
 [ext_resource type="Texture2D" uid="uid://cwdusce3l7h76" path="res://Assets/Images/Decorations/RiepilogoSettimana/icon1.png" id="4_fnj2r"]
 [ext_resource type="Texture2D" uid="uid://b8csh8wymkaja" path="res://Assets/Images/Decorations/IconTaccuino/frecciaAvanti.png" id="5_2qyoy"]
+[ext_resource type="Theme" uid="uid://bm45p4vmb15sl" path="res://Assets/Themes/themeUniversal.tres" id="6_o1sme"]
 
 [sub_resource type="Gradient" id="Gradient_wcyth"]
 offsets = PackedFloat32Array(0, 0.516129, 0.941935, 0.980645, 1)
@@ -21,6 +22,14 @@ fill_to = Vector2(1, 1)
 [sub_resource type="StyleBoxLine" id="StyleBoxLine_a4jgr"]
 color = Color(0.529412, 0.0392157, 0.0196078, 1)
 thickness = 3
+
+[sub_resource type="FontVariation" id="FontVariation_o1sme"]
+base_font = ExtResource("3_wcyth")
+spacing_glyph = 5
+
+[sub_resource type="Theme" id="Theme_o1sme"]
+default_font = SubResource("FontVariation_o1sme")
+default_font_size = 42
 
 [node name="RiepilogoSettimana" type="Control"]
 layout_mode = 3
@@ -59,8 +68,7 @@ layout_mode = 2
 custom_minimum_size = Vector2(450, 400)
 layout_mode = 2
 texture = ExtResource("2_o1sme")
-expand_mode = 1
-stretch_mode = 6
+stretch_mode = 5
 
 [node name="Spazio" type="Control" parent="MarginContainer/HBoxContainer"]
 custom_minimum_size = Vector2(35, 0)
@@ -163,9 +171,121 @@ autowrap_mode = 2
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Continua" type="TextureButton" parent="MarginContainer/HBoxContainer/VBoxContainer"]
+[node name="VBoxContainer2" type="VBoxContainer" parent="MarginContainer/HBoxContainer"]
+layout_mode = 2
+
+[node name="Opzioni" type="Button" parent="MarginContainer/HBoxContainer/VBoxContainer2"]
+process_mode = 3
+custom_minimum_size = Vector2(25, 25)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 2
+theme = ExtResource("6_o1sme")
+theme_override_font_sizes/font_size = 20
+text = "⚙️"
+
+[node name="Continua" type="TextureButton" parent="MarginContainer/HBoxContainer/VBoxContainer2"]
+modulate = Color(0.705882, 0.0705882, 0.0392157, 1)
 layout_mode = 2
 size_flags_horizontal = 8
 texture_normal = ExtResource("5_2qyoy")
 
-[connection signal="pressed" from="MarginContainer/HBoxContainer/VBoxContainer/Continua" to="." method="_on_continua_pressed"]
+[node name="PanelOpzioni" type="PanelContainer" parent="."]
+visible = false
+custom_minimum_size = Vector2(300, 500)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -150.0
+offset_top = -250.0
+offset_right = 150.0
+offset_bottom = 250.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("6_o1sme")
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelOpzioni"]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_right = 10
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelOpzioni/MarginContainer"]
+layout_mode = 2
+
+[node name="Spazio3" type="Control" parent="PanelOpzioni/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+
+[node name="Opzioni" type="Label" parent="PanelOpzioni/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme = SubResource("Theme_o1sme")
+theme_override_colors/font_color = Color(0.529412, 0.0392157, 0.0196078, 1)
+theme_override_constants/outline_size = 2
+text = "OPZIONI"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Spazio" type="Control" parent="PanelOpzioni/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+
+[node name="Finestra" type="Label" parent="PanelOpzioni/MarginContainer/VBoxContainer"]
+layout_mode = 2
+text = "Finestra di Gioco"
+
+[node name="Spazio6" type="Control" parent="PanelOpzioni/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+
+[node name="OptionButton" type="OptionButton" parent="PanelOpzioni/MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="Spazio2" type="Control" parent="PanelOpzioni/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+
+[node name="Musica" type="Label" parent="PanelOpzioni/MarginContainer/VBoxContainer"]
+layout_mode = 2
+text = "Musica"
+
+[node name="HSliderMusica" type="HSlider" parent="PanelOpzioni/MarginContainer/VBoxContainer"]
+layout_mode = 2
+max_value = 1.0
+step = 0.01
+value = 1.0
+
+[node name="Spazio4" type="Control" parent="PanelOpzioni/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+
+[node name="Effetti" type="Label" parent="PanelOpzioni/MarginContainer/VBoxContainer"]
+layout_mode = 2
+text = "Effetti Sonori"
+
+[node name="HSliderEffetti" type="HSlider" parent="PanelOpzioni/MarginContainer/VBoxContainer"]
+layout_mode = 2
+max_value = 1.0
+step = 0.01
+value = 1.0
+
+[node name="Spazio5" type="Control" parent="PanelOpzioni/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+
+[node name="Indietro" type="TextureButton" parent="PanelOpzioni/MarginContainer/VBoxContainer"]
+modulate = Color(0.707691, 0.068969, 0.0379852, 1)
+custom_minimum_size = Vector2(200, 70)
+layout_mode = 2
+texture_normal = ExtResource("5_2qyoy")
+ignore_texture_size = true
+stretch_mode = 5
+
+[connection signal="pressed" from="MarginContainer/HBoxContainer/VBoxContainer2/Opzioni" to="." method="_on_opzioni_pressed"]
+[connection signal="pressed" from="MarginContainer/HBoxContainer/VBoxContainer2/Continua" to="." method="_on_continua_pressed"]
+[connection signal="value_changed" from="PanelOpzioni/MarginContainer/VBoxContainer/HSliderMusica" to="." method="_on_slider_musica_cambiato"]
+[connection signal="drag_ended" from="PanelOpzioni/MarginContainer/VBoxContainer/HSliderEffetti" to="." method="_on_slider_effetti_rilasciato"]
+[connection signal="value_changed" from="PanelOpzioni/MarginContainer/VBoxContainer/HSliderEffetti" to="." method="_on_slider_effetti_cambiato"]
+[connection signal="pressed" from="PanelOpzioni/MarginContainer/VBoxContainer/Indietro" to="." method="_on_indietro_pressed"]

@@ -8,6 +8,7 @@ extends CanvasLayer
 @onready var img_bancarella: TextureRect = $VBoxContainer/ImgBancarella
 
 func _ready() -> void:
+	StatoGioco.interfaccia_bloccata = true
 	sfondo.modulate.a = 0.0
 	label_pensiero.text = "... Ma aspetta ...\nNon ho gli ingredienti necessari per produrre il sidro, non posso vendere..."
 	label_pensiero.visible_ratio = 0.0
@@ -34,13 +35,16 @@ func avvia_sequenza() -> void:
 	tween.tween_callback(func(): vbox.visible = true)
 	tween.tween_property(label_titolo, "visible_ratio", 1.0, 2.5).set_trans(Tween.TRANS_BACK)
 	tween.tween_interval(0.5)
+	tween.tween_callback(func(): GestoreAudio.riproduci_musica(GestoreAudio.bancarotta))
 	tween.tween_property(img_bancarella, "modulate:a", 1.0, 1.0)
 	tween.tween_property(btn_menu, "modulate:a", 1.0, 1.0)
 	tween.tween_callback(func(): btn_menu.disabled = false)
 	btn_menu.grab_focus()
 
 func _on_btn_menu_pressed() -> void:
+	GestoreAudio.riproduci_effetto(GestoreAudio.click)
 	btn_menu.disabled = true
+	StatoGioco.interfaccia_bloccata = false
 	get_tree().paused = false
 	visible = false
 	var percorso = "user://salvataggio_slot_" + str(StatoGioco.slot_corrente) + ".json"

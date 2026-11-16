@@ -1,11 +1,22 @@
-[gd_scene load_steps=7 format=3 uid="uid://bl4xe670ty6yx"]
+[gd_scene load_steps=12 format=3 uid="uid://bl4xe670ty6yx"]
 
 [ext_resource type="Texture2D" uid="uid://dy6a5rpgpya10" path="res://Assets/Images/IntroMenu/menu.png" id="1_1rerr"]
 [ext_resource type="Script" uid="uid://bi1i8h110tbdt" path="res://Scripts/menu.gd" id="1_xhh6f"]
 [ext_resource type="Texture2D" uid="uid://8f4u88f6ngxp" path="res://Assets/Images/IntroMenu/titolo.png" id="3_q3rjx"]
+[ext_resource type="Texture2D" uid="uid://cow3sdmpp4txd" path="res://Assets/Images/lucia.jpg" id="7_6swd7"]
+[ext_resource type="Texture2D" uid="uid://cj2oqgmt3xumw" path="res://Assets/Images/nati.jpg" id="8_7qvly"]
+[ext_resource type="Texture2D" uid="uid://cm1opsqqdfl5j" path="res://Assets/Images/uniba-1.png" id="9_6swd7"]
 [ext_resource type="FontFile" uid="uid://bxaa57fjs80cn" path="res://Assets/Fonts/Stylish-Regular.ttf" id="9_7qvly"]
 [ext_resource type="Theme" uid="uid://bm45p4vmb15sl" path="res://Assets/Themes/themeUniversal.tres" id="10_g8i7c"]
 [ext_resource type="Texture2D" uid="uid://b8csh8wymkaja" path="res://Assets/Images/Decorations/IconTaccuino/frecciaAvanti.png" id="11_23t3j"]
+
+[sub_resource type="FontVariation" id="FontVariation_jsrd8"]
+base_font = ExtResource("9_7qvly")
+spacing_glyph = 5
+
+[sub_resource type="Theme" id="Theme_wbdvm"]
+default_font = SubResource("FontVariation_jsrd8")
+default_font_size = 42
 
 [node name="Menu" type="Control"]
 layout_mode = 3
@@ -22,7 +33,7 @@ layout_mode = 1
 offset_right = 2318.0
 offset_bottom = 651.0
 texture = ExtResource("1_1rerr")
-expand_mode = 1
+expand_mode = 3
 stretch_mode = 6
 
 [node name="MenuEffettivo" type="CanvasLayer" parent="."]
@@ -160,11 +171,236 @@ custom_minimum_size = Vector2(0, 40)
 layout_mode = 2
 
 [node name="BtnIndietro" type="TextureButton" parent="MenuEffettivo/PannelloSlot/VBoxContainer"]
+modulate = Color(0.707691, 0.068969, 0.0379852, 1)
 custom_minimum_size = Vector2(200, 70)
 layout_mode = 2
 texture_normal = ExtResource("11_23t3j")
 ignore_texture_size = true
 stretch_mode = 5
+
+[node name="PanelOpzioni" type="PanelContainer" parent="MenuEffettivo"]
+visible = false
+custom_minimum_size = Vector2(300, 500)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -150.0
+offset_top = -250.0
+offset_right = 150.0
+offset_bottom = 250.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("10_g8i7c")
+
+[node name="MarginContainer" type="MarginContainer" parent="MenuEffettivo/PanelOpzioni"]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_right = 10
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MenuEffettivo/PanelOpzioni/MarginContainer"]
+layout_mode = 2
+
+[node name="Spazio3" type="Control" parent="MenuEffettivo/PanelOpzioni/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+
+[node name="Opzioni" type="Label" parent="MenuEffettivo/PanelOpzioni/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme = SubResource("Theme_wbdvm")
+theme_override_colors/font_color = Color(0.529412, 0.0392157, 0.0196078, 1)
+theme_override_constants/outline_size = 2
+text = "OPZIONI"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Spazio" type="Control" parent="MenuEffettivo/PanelOpzioni/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+
+[node name="Finestra" type="Label" parent="MenuEffettivo/PanelOpzioni/MarginContainer/VBoxContainer"]
+layout_mode = 2
+text = "Finestra di Gioco"
+
+[node name="Spazio6" type="Control" parent="MenuEffettivo/PanelOpzioni/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+
+[node name="OptionRisoluzione" type="OptionButton" parent="MenuEffettivo/PanelOpzioni/MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="Spazio2" type="Control" parent="MenuEffettivo/PanelOpzioni/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+
+[node name="Musica" type="Label" parent="MenuEffettivo/PanelOpzioni/MarginContainer/VBoxContainer"]
+layout_mode = 2
+text = "Musica"
+
+[node name="HSliderMusica" type="HSlider" parent="MenuEffettivo/PanelOpzioni/MarginContainer/VBoxContainer"]
+layout_mode = 2
+max_value = 1.0
+step = 0.01
+value = 1.0
+
+[node name="Spazio4" type="Control" parent="MenuEffettivo/PanelOpzioni/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+
+[node name="Effetti" type="Label" parent="MenuEffettivo/PanelOpzioni/MarginContainer/VBoxContainer"]
+layout_mode = 2
+text = "Effetti Sonori"
+
+[node name="HSliderEffetti" type="HSlider" parent="MenuEffettivo/PanelOpzioni/MarginContainer/VBoxContainer"]
+layout_mode = 2
+max_value = 1.0
+step = 0.01
+value = 1.0
+
+[node name="Spazio5" type="Control" parent="MenuEffettivo/PanelOpzioni/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+
+[node name="Indietro" type="TextureButton" parent="MenuEffettivo/PanelOpzioni/MarginContainer/VBoxContainer"]
+modulate = Color(0.707691, 0.068969, 0.0379852, 1)
+custom_minimum_size = Vector2(200, 70)
+layout_mode = 2
+texture_normal = ExtResource("11_23t3j")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="PannelloCrediti" type="PanelContainer" parent="MenuEffettivo"]
+visible = false
+custom_minimum_size = Vector2(300, 500)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -175.0
+offset_top = -250.0
+offset_right = 175.0
+offset_bottom = 250.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("10_g8i7c")
+
+[node name="MarginContainer" type="MarginContainer" parent="MenuEffettivo/PannelloCrediti"]
+layout_mode = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MenuEffettivo/PannelloCrediti/MarginContainer"]
+layout_mode = 2
+alignment = 1
+
+[node name="Opzioni" type="Label" parent="MenuEffettivo/PannelloCrediti/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme = SubResource("Theme_wbdvm")
+theme_override_colors/font_color = Color(0.529412, 0.0392157, 0.0196078, 1)
+theme_override_constants/outline_size = 2
+text = "CREDITI"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Spazio" type="Control" parent="MenuEffettivo/PannelloCrediti/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MenuEffettivo/PannelloCrediti/MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="Img" type="TextureRect" parent="MenuEffettivo/PannelloCrediti/MarginContainer/VBoxContainer/HBoxContainer"]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+texture = ExtResource("7_6swd7")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="Spazio" type="Control" parent="MenuEffettivo/PannelloCrediti/MarginContainer/VBoxContainer/HBoxContainer"]
+custom_minimum_size = Vector2(10, 0)
+layout_mode = 2
+
+[node name="Lucia" type="RichTextLabel" parent="MenuEffettivo/PannelloCrediti/MarginContainer/VBoxContainer/HBoxContainer"]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+theme = ExtResource("10_g8i7c")
+bbcode_enabled = true
+text = "[b][color=black]Lucia Meliota:[/color][/b]
+Studentessa del Corso di Laurea di 
+Informatica, lead programmer,
+assistente della lead artist."
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+
+[node name="Spazio2" type="Control" parent="MenuEffettivo/PannelloCrediti/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="MenuEffettivo/PannelloCrediti/MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="Img" type="TextureRect" parent="MenuEffettivo/PannelloCrediti/MarginContainer/VBoxContainer/HBoxContainer2"]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+texture = ExtResource("8_7qvly")
+expand_mode = 2
+stretch_mode = 5
+
+[node name="Spazio" type="Control" parent="MenuEffettivo/PannelloCrediti/MarginContainer/VBoxContainer/HBoxContainer2"]
+custom_minimum_size = Vector2(10, 0)
+layout_mode = 2
+
+[node name="Natalia" type="RichTextLabel" parent="MenuEffettivo/PannelloCrediti/MarginContainer/VBoxContainer/HBoxContainer2"]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+theme = ExtResource("10_g8i7c")
+bbcode_enabled = true
+text = "[b][color=black]Natalia Meliota:[/color][/b]
+Lead artist, character designer e 
+consulente pedagogicoformativa 
+laureata in scienze della formazione 
+ed educazione."
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+
+[node name="Spazio3" type="Control" parent="MenuEffettivo/PannelloCrediti/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+
+[node name="Ringraziamento" type="Label" parent="MenuEffettivo/PannelloCrediti/MarginContainer/VBoxContainer"]
+layout_mode = 2
+text = "Grazie per il supporto!"
+horizontal_alignment = 1
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="MenuEffettivo/PannelloCrediti/MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="MenuEffettivo/PannelloCrediti/MarginContainer/VBoxContainer/HBoxContainer3"]
+custom_minimum_size = Vector2(100, 33)
+layout_mode = 2
+size_flags_vertical = 8
+texture = ExtResource("9_6swd7")
+expand_mode = 2
+stretch_mode = 5
+
+[node name="Spazio4" type="Control" parent="MenuEffettivo/PannelloCrediti/MarginContainer/VBoxContainer/HBoxContainer3"]
+custom_minimum_size = Vector2(175, 20)
+layout_mode = 2
+
+[node name="BtnIndietro" type="TextureButton" parent="MenuEffettivo/PannelloCrediti/MarginContainer/VBoxContainer/HBoxContainer3"]
+modulate = Color(0.707691, 0.068969, 0.0379852, 1)
+custom_minimum_size = Vector2(70, 50)
+layout_mode = 2
+size_flags_horizontal = 8
+texture_normal = ExtResource("11_23t3j")
+ignore_texture_size = true
+stretch_mode = 0
 
 [node name="PopupSovrascrivi" type="ConfirmationDialog" parent="MenuEffettivo"]
 title = "Attenzione"
@@ -180,12 +416,26 @@ theme = ExtResource("10_g8i7c")
 ok_button_text = " Si "
 cancel_button_text = " No "
 
+[node name="DatiCancellati" type="AcceptDialog" parent="MenuEffettivo"]
+title = "Info"
+size = Vector2i(382, 100)
+theme = ExtResource("10_g8i7c")
+dialog_text = "I salvataggi sono stati eliminati correttamente"
+
 [connection signal="pressed" from="MenuEffettivo/MenuBottoni/start" to="." method="_on_start_pressed"]
 [connection signal="pressed" from="MenuEffettivo/MenuBottoni/continua" to="." method="_on_continua_pressed"]
+[connection signal="pressed" from="MenuEffettivo/MenuBottoni/settings" to="." method="_on_settings_pressed"]
 [connection signal="pressed" from="MenuEffettivo/MenuBottoni/reset" to="." method="_on_reset_pressed"]
+[connection signal="pressed" from="MenuEffettivo/MenuBottoni/crediti" to="." method="_on_crediti_pressed"]
 [connection signal="pressed" from="MenuEffettivo/MenuBottoni/exit" to="." method="_on_exit_pressed"]
 [connection signal="pressed" from="MenuEffettivo/PannelloSlot/VBoxContainer/BtnSlot1" to="." method="_on_btn_slot_1_pressed"]
 [connection signal="pressed" from="MenuEffettivo/PannelloSlot/VBoxContainer/BtnSlot2" to="." method="_on_btn_slot_2_pressed"]
 [connection signal="pressed" from="MenuEffettivo/PannelloSlot/VBoxContainer/BtnIndietro" to="." method="_on_btn_indietro_pressed"]
+[connection signal="value_changed" from="MenuEffettivo/PanelOpzioni/MarginContainer/VBoxContainer/HSliderMusica" to="." method="_on_slider_musica_cambiato"]
+[connection signal="drag_ended" from="MenuEffettivo/PanelOpzioni/MarginContainer/VBoxContainer/HSliderEffetti" to="." method="_on_slider_effetti_rilasciato"]
+[connection signal="value_changed" from="MenuEffettivo/PanelOpzioni/MarginContainer/VBoxContainer/HSliderEffetti" to="." method="_on_slider_effetti_cambiato"]
+[connection signal="pressed" from="MenuEffettivo/PanelOpzioni/MarginContainer/VBoxContainer/Indietro" to="." method="_on_indietro_pressed"]
+[connection signal="pressed" from="MenuEffettivo/PannelloCrediti/MarginContainer/VBoxContainer/HBoxContainer3/BtnIndietro" to="." method="_on_btn_indietro_crediti_pressed"]
 [connection signal="confirmed" from="MenuEffettivo/PopupSovrascrivi" to="." method="_on_popup_sovrascrivi_confirmed"]
 [connection signal="confirmed" from="MenuEffettivo/PopupReset" to="." method="_on_popup_reset_confirmed"]
+[connection signal="confirmed" from="MenuEffettivo/DatiCancellati" to="." method="_on_dati_cancellati_confirmed"]

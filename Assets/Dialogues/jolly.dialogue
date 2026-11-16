@@ -1,0 +1,295 @@
+~ inizio
+match StatoGioco.ottieni_momento_attuale():
+	when "LUNEDI_1":
+		=> lunedi_1
+	when "MARTEDI_1":
+		=> martedi_1
+	when "MERCOLEDI_1":
+		=> mercoledi_1
+	when "GIOVEDI_1":
+		=> giovedi_1
+	when "VENERDI_1":
+		=> venerdi_1
+	when "SABATO_1":
+		=> sabato_1
+	when "DOMENICA_1":
+		=> domenica_1
+	when "LUNEDI_2":
+		=> lunedi_2
+	when "MARTEDI_2":
+		=> martedi_2
+	when "MERCOLEDI_2":
+		=> mercoledi_2
+	when "GIOVEDI_2":
+		=> giovedi_2
+	when "VENERDI_2":
+		=> venerdi_2
+	when "SABATO_2":
+		=> sabato_2
+	when "DOMENICA_2":
+		=> domenica_2
+	when "LUNEDI_3":
+		=> lunedi_3
+	when "MARTEDI_3":
+		=> martedi_3
+	when "MERCOLEDI_3":
+		=> mercoledi_3
+	when "GIOVEDI_3":
+		=> giovedi_3
+	when "VENERDI_3":
+		=> venerdi_3
+	when "SABATO_3":
+		=> sabato_3
+	when "DOMENICA_3":
+		=> domenica_3
+	when "LUNEDI_4":
+		=> lunedi_4
+	when "MARTEDI_4":
+		=> martedi_4
+	when "MERCOLEDI_4":
+		=> mercoledi_4
+	when "GIOVEDI_4":
+		=> giovedi_4
+	when "VENERDI_4":
+		=> venerdi_4
+	when "SABATO_4":
+		=> sabato_4
+	when "DOMENICA_4":
+		=> domenica_4
+	else:
+		Natalia: DA SCRIVERE
+		=> END
+
+# DIALOGHI SETTIMANA 1
+
+~ lunedi_1
+Natalia: Lucia, questa casa sarebbe potuta essere un po' più grande, non trovi? 
+Lucia: DA SCRIVERE
+=> END
+
+~ martedi_1
+Natalia: Questa stanza è un po’ un’accozzaglia di cose, huh? Chi cavolo l’ha arredata, un clown?
+Lucia: Allora: punto uno, è importante riciclare. Punto due… non provare a chiamarmi mai più clown.
+Natalia: Abbiamo il nostro colpevole, Osammà.
+=> END
+
+~ mercoledi_1
+Lucia: Ti va di fare una passeggiata?
+Natalia: Certo, e dove ce ne andiamo?
+Lucia: Passiamo davanti alla bottega di Gaia. Ogni volta che ci passiamo si sente un aroma buonissimo e particolare.
+=> END
+
+~ giovedi_1
+Natalia: Ehi, Osammà, Lucia stava dicendo che ha una canzone in testa da stamattina.
+Lucia: Sì, e temo che non se ne andrà tanto presto… Probabile che mi rimarrà in testa per settimane… 4 settimane.
+=> END
+
+~ venerdi_1
+Lucia: Secondo te dovremmo mangiare qualcosa di sano oggi?
+Natalia: Perché no. Che ne dici di una mela?
+Lucia: Ok… e poi?
+Natalia: Così su due piedi è difficile risponderti… non so… del sidro di mela?
+=> END
+
+~ sabato_1
+Natalia: Ho trovato un’euro affianco a un cespuglio mentre andavo dal fruttivendolo, che giornata fortunata.
+Lucia: La fortuna di uno è la sfortuna di un altro!
+=> END
+
+~ domenica_1
+Natalia: Ehi Osammà, Non so te, ma oggi sembra proprio una giornata per rimanere a casa.
+Lucia: Non l’ascoltarla, non siamo tutte pigre come te. Osammà ha da fare e nonostante tutto passa a salutare. Dovresti prendere esempio.
+Natalia: Urgh…
+=> END
+
+# DIALOGHI SETTIMANA 2
+
+~ lunedi_2
+Natalia: Dovremmo piantare qualche fiore fuori casa.
+Lucia: Perchè mai, siamo piene di aiuole fuori, quelle che ci sono non ti piacciono?
+Natalia: Certo che sì, ma sai cosa ne penso: non si hanno mai abbastanza aiuole!
+=> END
+
+~ martedi_2
+Natalia: Sono andata al bar e ho incontrato quello scorbutico dello zuccheraio, giornata rovinata.
+Lucia: Dai! Non ti ricordi quando ci ha aiutato a montare gli scaffali? Quando inizi a conoscerlo ti rendi conto che non è così male.
+Natalia: Forse! Ma è difficile sopportarlo a volte!
+=> END
+
+~ mercoledi_2
+Lucia: Andiamo da Leti più tardi? Mi piacerebbe una nuova maglietta.
+Natalia: Va bene, spero che abbia i soldi però. Sarà che sono fatti a mano, ma costicchiano.
+Lucia: Eh, tranquilla. Io non ho niente da perdere, ma forse altri dovrebbero stare attenti.
+Natalia: Oi… e l’affitto?
+=> END
+
+~ giovedi_2
+Natalia: Oi chi ha finito il latte?
+Lucia: Ah boh, non guardare me. Osammà chi pensi possa essere stato?
+Natalia: Sei letteralmente l’unica altra persona che vive qui.
+=> END
+
+~ venerdi_2
+Lucia: Osammà! Stavo pensando a un’idea incredibile. E se spostassi la tua bancarella a fianco casa nostra? Così non devo più arrivare fino a lì.
+Natalia: Ti prego… non ti piace neanche il sidro di mela, che problemi hai?
+=> END
+
+~ sabato_2
+Lucia: Hai mai bevuto del sidro senza zucchero?
+Natalia: No, e non voglio neanche immaginare quanto possa essere aspro o amaro senza.
+Lucia: Eh, ma a chi piace il gusto aspro si trova a risparmiare sullo zucchero, eh!
+Natalia: Già, e senza zucchero, per chi lo vende, è una grande perdita!
+=> END
+
+~ domenica_2
+Lucia: Hai sentito le ultime novità dai vicini?
+Natalia: No, ma immagino che me le stai per raccontare comunque. Grazie per essere passato Osammà, se vuoi vai. Sento che sarà lunga la cosa.
+=> END
+
+# DIALOGHI SETTIMANA 3
+
+~ lunedi_3
+Lucia: Stavo cercando della frutta al supermercato, ma non l’ho trovata. Meno male abbiamo Viola.
+Natalia: Verissimo. E hai imparato una lezione importante: se hai bisogno di frutta, vai direttamente da Viola.
+=> END
+
+~ martedi_3
+Lucia: Non scambierei questa casa per nessun motivo al mondo!
+Natalia: Neanche per un bel palazzo? Con dei bei mobili?
+=> END
+
+~ mercoledi_3
+if StatoGioco.indovinello_ricci_risolto == true
+	Lucia: I miei indovinelli sui ricci sono sempre i migliori!
+	Natalia: Certo...
+	=> END
+if StatoGioco.indovinello_ricci_iniziato == true
+	=> ripetizione
+
+set StatoGioco.indovinello_ricci_iniziato = true
+Lucia: È il momento di un piccolo indovinello!
+Natalia: Eh?
+Lucia: Quanti ricci ci sono in questa stanza?
+Natalia: Ovviamente lo so, sono...
+Lucia: No no no, l'indovinello non è per te, è per Osammà! Dai prova a indovinare!
+=> scelte_indovinello
+
+~ ripetizione
+Lucia: Allora? Sei pronto a darmi una risposta? Quanti ricci ci sono?
+=> scelte_indovinello
+
+~ scelte_indovinello
+- 3
+	=> risposta_sbagliata
+- 4
+	=> risposta_corretta
+- 5
+	=> risposta_sbagliata
+- Non lo so
+	Lucia: Ti lascio il tempo di contare, poi torna a parlarmi per provare a indovinare!
+	=> END
+~ risposta_corretta
+set StatoGioco.indovinello_ricci_risolto = true
+Lucia: Che occhio che hai, Osammà. È stato divertente, vero?
+Natalia: Perché dovrebbe essere divertente contare ricci in una stanza di 4 metri quadri?
+=> END
+~ risposta_sbagliata
+Lucia: Bzzzt bzzzt! Risposta sbagliata! Riprova e forse sarai più fortunato!
+Natalia: Bzzzt bzzzt?
+Lucia: Sì, è l'onomatopea di un buzzer, come quando sbagli nei quiz televisivi!
+Natalia: Capisco...
+=> END
+
+~ giovedi_3
+Natalia: Lucia, ma dove dormiamo noi? Io non vedo alcun letto.
+Lucia: Il letto è nell’altra camera, mica possiamo avere il letto nel soggiorno, ahah.
+Natalia: … io non vedo nessuna porta per un’altra stanza.
+=> END
+
+~ venerdi_3
+Natalia: Ma quanto costa ormai un bicchiere di sidro?
+Lucia: Beh, considerando tutto il lavoro che c’è dietro, direi che è giusto.
+Natalia: Stai cercando di convincermi o di convincere te stessa?
+=> END
+
+~ sabato_3
+Lucia: Sai, Osammà, mi hai ispirato e oggi ho provato a fare un mio bicchiere di sidro!
+Natalia: Continua la storia, digli come è andata dai.
+Lucia: Diciamo che ho imparato qualcosa… Ovvero che mi limiterò a comprarlo direttamente da te!
+=> END
+
+~ domenica_3
+Natalia: DA SCRIVERE
+Lucia: Seconto te riaprirà mai l'unico bar del paese? Un po' mi manca...
+Natalia: Secondo me no, e anche se fosse sicuramente non in queste settimane!
+=> END
+
+# DIALOGHI SETTIMANA 4
+
+~ lunedi_4
+Natalia: DA SCRIVERE
+=> END
+
+~ martedi_4
+if StatoGioco.indovinello_teschi_risolto == true
+	Lucia: Ma perché abbiamo così tanti ricci e teschi in questa stanza?
+	Natalia: Hai altre idee per decorare la stanza?
+	Lucia: Ehm...
+	Natalia: Appunto.
+	=> END
+
+if StatoGioco.indovinello_teschi_iniziato == true
+	=> ripetizioneteschi
+
+set StatoGioco.indovinello_teschi_iniziato = true
+Lucia: Ma secondo te i teschi si sono moltiplicati?
+Natalia: Naahh, sono i soliti... ehm, quanti ne sono di solito?
+=> scelte_indovinelloteschi
+
+~ ripetizioneteschi
+Natalia: Quindi quanti teschi ci sono in questa stanza?
+=> scelte_indovinelloteschi
+
+~ scelte_indovinelloteschi
+- 4
+	=> risposta_sbagliatateschi
+- 5
+	=> risposta_sbagliatateschi
+- 6
+	=> risposta_correttateschi
+- Non lo so
+	Natalia: Allora contali e fammi sapere.
+	=> END
+
+~ risposta_correttateschi
+set StatoGioco.indovinello_teschi_risolto = true
+Natalia: Giusto, giusto, sono sempre i soliti 6!
+Lucia: ... e non credi ne siano troppi?
+=> END
+
+~ risposta_sbagliatateschi
+Natalia: Non lo so, non mi sembra giusto questo numero. Dovresti riprovare a contarli.
+=> END
+
+~ mercoledi_4
+Lucia: Dovremmo risparmiare un po’...
+Natalia: Certo! Da domani… Forse dovremmo iniziare a vendere sidro!... Hai consigli impreditoriali per iniziare, Osammà?
+=> END
+
+~ giovedi_4
+Natalia: DA SCRIVERE
+=> END
+
+~ venerdi_4
+Natalia: DA SCRIVERE
+=> END
+
+~ sabato_4
+Natalia: DA SCRIVERE
+=> END
+
+~ domenica_4
+Lucia: Ne hai fatta di strada, eh! Qualsiasi scelta tu abbia fatto lungo questo cammino, posso solo dire che sono fiera di te!
+Lucia: Grazie per aver completato questo percorso.
+Natalia: DA SCRIVERE
+=> END

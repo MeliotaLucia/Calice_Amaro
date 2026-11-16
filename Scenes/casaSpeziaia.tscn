@@ -295,7 +295,7 @@ z_index = -1
 position = Vector2(128, 530)
 script = ExtResource("3_rrxkb")
 scena_destinazione = "uid://b150yn4bnqned"
-posizione_arrivo = Vector2(10538, -3023)
+posizione_arrivo = Vector2(10270, -3326)
 uscita_automatica = true
 
 [node name="Sprite2D" type="Sprite2D" parent="tappetoUscita"]

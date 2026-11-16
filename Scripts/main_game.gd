@@ -4,7 +4,6 @@ extends Node2D
 @export var dentro_casa: PackedScene = preload("res://Scenes/dentro_casa.tscn")
 @export var scena_tutorial: PackedScene = preload("res://Scenes/tutorial.tscn")
 @onready var mappa_attuale_container: Node2D = $MappaAttuale
-@onready var player: CharacterBody2D = $"Osammà"
 @onready var pannello_menu: PanelContainer = $InterfacciaUI/PulsanteMenu
 @onready var esci: ConfirmationDialog = $InterfacciaUI/PulsanteMenu/PopupEsci
 @onready var ritorno: ConfirmationDialog = $InterfacciaUI/PulsanteMenu/PopupRitorno
@@ -18,7 +17,7 @@ func _ready() -> void:
 	ritorno.get_ok_button().add_theme_font_size_override("font_size", 20)
 	StatoGioco.mappa_attuale_container = mappa_attuale_container
 	StatoGioco.nodo_main_game = self
-	StatoGioco.carica_mappa(dentro_casa, Vector2(511.0, 127.0))
+	StatoGioco.carica_mappa(dentro_casa, Vector2(136.0, 127.0))
 	pannello_menu.visible = false
 	if StatoGioco.deve_fare_tutorial:
 		var tutorial_istanza = scena_tutorial.instantiate()

@@ -70,7 +70,7 @@ Cartello: Sud-Est -> Ortofrutta.
 if StatoGioco.cespugli_frugati_oggi.has(StatoGioco.cespuglio_corrente)
 	Tu: In questo cespuglio ho già cercato, non è rimasto niente. Devo provarne un altro.
 	=> END
-if StatoGioco.ricerche_cespuglio_oggi == 3
+if StatoGioco.ricerche_cespuglio_oggi == 10
 	Tu: Ho già ravanato abbastanza tra le piante oggi. Se la gente mi vede continuare a infilare le mani in tutti i cespugli della città, penserà che sono un ladro o un pazzo.
 	Tu: Meglio mantenere un po' di contegno e concentrarsi sul lavoro.
 	=> END
@@ -79,7 +79,7 @@ Tu: Chissà, forse tra le foglie c'è nascosto qualcosa...
 - Fruga tra i rami
 	do StatoGioco.cespugli_frugati_oggi.append(StatoGioco.cespuglio_corrente)
 	set StatoGioco.ricerche_cespuglio_oggi += 1
-	if StatoGioco.tenta_fortuna(5) == true
+	if StatoGioco.tenta_fortuna(3) == true
 		Tu: Incredibile! Ho trovato 1 euro incastrato tra i rami!
 		do GestoreAudio.riproduci_effetto(GestoreAudio.entrataMon)
 		set StatoGioco.monete += 1.0

@@ -306,7 +306,7 @@ z_index = -1
 position = Vector2(-167, 627)
 script = ExtResource("3_h7uix")
 scena_destinazione = "uid://b150yn4bnqned"
-posizione_arrivo = Vector2(10455, 3852)
+posizione_arrivo = Vector2(10895, 3680)
 uscita_automatica = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="tappetoUscita"]

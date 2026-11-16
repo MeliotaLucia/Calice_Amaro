@@ -10,9 +10,10 @@ config_version=5
 
 [application]
 
-config/name="Calice_Amaro"
+config/name="Calice Amaro"
 run/main_scene="uid://bnnyf0fkwsobm"
 config/features=PackedStringArray("4.4", "Forward Plus")
+boot_splash/bg_color=Color(0.0768358, 0.0768358, 0.0768358, 1)
 config/icon="res://icon.svg"
 
 [autoload]
@@ -28,7 +29,7 @@ runtime/balloon_path="uid://dlbrpt6024vth"
 
 [display]
 
-window/size/mode=2
+window/size/mode=3
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 

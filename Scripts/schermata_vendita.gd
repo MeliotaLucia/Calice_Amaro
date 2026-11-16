@@ -191,7 +191,7 @@ func concludi_giornata_lavorativa() -> void:
 	GestoreAudio.riproduci_musica(GestoreAudio.gameplay)
 	var scena_citta = load("res://Scenes/citta.tscn")
 	StatoGioco.vendita_completata_oggi = true
-	var posizione_ritorno = Vector2(18, -2096)
+	var posizione_ritorno = Vector2(2, -2096)
 	StatoGioco.risveglia_giocatore_e_torna_in_citta(scena_citta, posizione_ritorno)
 
 func _on_slider_musica_cambiato(valore: float) -> void:

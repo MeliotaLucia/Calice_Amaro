@@ -30,14 +30,7 @@ func ferma_corsa() -> void:
 	correndo = false
 	SPEED = sta_correndo(correndo)
 
-#DA CANCELLARE ALLA FINE; SERVE SOLO PER AVERE LA POSIZIONE QUANDO CLICCO P e mo anche la n per sapere la resilienza è da togliere eh
 func _unhandled_input(event: InputEvent) -> void:
-	if event is InputEventKey and event.pressed and event.keycode == KEY_P:
-		print("Coordinate attuali: Vector2", global_position)
-		print("Arrotondato: Vector2", global_position.round())
-	if event is InputEventKey and event.pressed and event.keycode == KEY_N:
-		print(StatoGioco.resilienza)
-		
 	if event.is_action_pressed("corsa"):
 		correndo = not correndo
 		SPEED = sta_correndo(correndo)

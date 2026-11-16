@@ -189,7 +189,7 @@ title = "Attenzione"
 size = Vector2i(247, 114)
 ok_button_text = " OK "
 dialog_text = "Non hai abbastanza soldi per
-comprare l'outfit"
+comprare l'outfit."
 
 [node name="ConfermaAcquisto" type="ConfirmationDialog" parent="PanelContainer"]
 title = "Attenzione"
@@ -203,7 +203,7 @@ title = "Attenzione"
 size = Vector2i(286, 128)
 ok_button_text = " OK "
 dialog_text = "L'outfit selezionato attualmente è
-già indossato"
+già indossato."
 
 [node name="ConfermaConfermaAcquisto" type="ConfirmationDialog" parent="PanelContainer"]
 auto_translate_mode = 1

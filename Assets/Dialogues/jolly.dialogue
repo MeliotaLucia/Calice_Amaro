@@ -57,14 +57,18 @@ match StatoGioco.ottieni_momento_attuale():
 	when "DOMENICA_4":
 		=> domenica_4
 	else:
-		Natalia: DA SCRIVERE
+		Lucia: Oh no, perché leggi questo testo? Mi sa che qualcosa non è andato bene...
+		Natalia: Decisamente non è colpa mia, non guardare me!
 		=> END
 
 # DIALOGHI SETTIMANA 1
 
 ~ lunedi_1
-Natalia: Lucia, questa casa sarebbe potuta essere un po' più grande, non trovi? 
-Lucia: DA SCRIVERE
+Natalia: Oh, devi essere il nuovo arrivato!
+Lucia: Benvenuto! Spero ti troverai bene in questo paesino.
+Natalia: Beh, sicuramente sei il benvenuto in questa casa. Io e Lucia abbiamo tante cose da dire, quindi quando puoi, passa a trovarci!
+Lucia: Sisi, ogni giorno ti aspettiamo con chiacchiere varie o informazioni che potrebbero esserti utili!
+Natalia: Perché mi sento che saranno più chiacchiere inutili che altro?
 => END
 
 ~ martedi_1
@@ -124,41 +128,6 @@ Natalia: Oi… e l’affitto?
 => END
 
 ~ giovedi_2
-Natalia: Oi chi ha finito il latte?
-Lucia: Ah boh, non guardare me. Osammà chi pensi possa essere stato?
-Natalia: Sei letteralmente l’unica altra persona che vive qui.
-=> END
-
-~ venerdi_2
-Lucia: Osammà! Stavo pensando a un’idea incredibile. E se spostassi la tua bancarella a fianco casa nostra? Così non devo più arrivare fino a lì.
-Natalia: Ti prego… non ti piace neanche il sidro di mela, che problemi hai?
-=> END
-
-~ sabato_2
-Lucia: Hai mai bevuto del sidro senza zucchero?
-Natalia: No, e non voglio neanche immaginare quanto possa essere aspro o amaro senza.
-Lucia: Eh, ma a chi piace il gusto aspro si trova a risparmiare sullo zucchero, eh!
-Natalia: Già, e senza zucchero, per chi lo vende, è una grande perdita!
-=> END
-
-~ domenica_2
-Lucia: Hai sentito le ultime novità dai vicini?
-Natalia: No, ma immagino che me le stai per raccontare comunque. Grazie per essere passato Osammà, se vuoi vai. Sento che sarà lunga la cosa.
-=> END
-
-# DIALOGHI SETTIMANA 3
-
-~ lunedi_3
-Lucia: Stavo cercando della frutta al supermercato, ma non l’ho trovata. Meno male abbiamo Viola.
-Natalia: Verissimo. E hai imparato una lezione importante: se hai bisogno di frutta, vai direttamente da Viola.
-=> END
-
-~ martedi_3
-Lucia: Non scambierei questa casa per nessun motivo al mondo!
-Natalia: Neanche per un bel palazzo? Con dei bei mobili?
-=> END
-
-~ mercoledi_3
 if StatoGioco.indovinello_ricci_risolto == true
 	Lucia: I miei indovinelli sui ricci sono sempre i migliori!
 	Natalia: Certo...
@@ -200,37 +169,31 @@ Lucia: Sì, è l'onomatopea di un buzzer, come quando sbagli nei quiz televisivi
 Natalia: Capisco...
 => END
 
-~ giovedi_3
-Natalia: Lucia, ma dove dormiamo noi? Io non vedo alcun letto.
-Lucia: Il letto è nell’altra camera, mica possiamo avere il letto nel soggiorno, ahah.
-Natalia: … io non vedo nessuna porta per un’altra stanza.
+~ venerdi_2
+Lucia: Osammà! Stavo pensando a un’idea incredibile. E se spostassi la tua bancarella a fianco casa nostra? Così non devo più arrivare fino a lì.
+Natalia: Ti prego… non ti piace neanche il sidro di mela, che problemi hai?
 => END
 
-~ venerdi_3
-Natalia: Ma quanto costa ormai un bicchiere di sidro?
-Lucia: Beh, considerando tutto il lavoro che c’è dietro, direi che è giusto.
-Natalia: Stai cercando di convincermi o di convincere te stessa?
+~ sabato_2
+Lucia: Hai mai bevuto del sidro senza zucchero?
+Natalia: No, e non voglio neanche immaginare quanto possa essere aspro o amaro senza.
+Lucia: Eh, ma a chi piace il gusto aspro si trova a risparmiare sullo zucchero, eh!
+Natalia: Già, e senza zucchero, per chi lo vende, è una grande perdita!
 => END
 
-~ sabato_3
-Lucia: Sai, Osammà, mi hai ispirato e oggi ho provato a fare un mio bicchiere di sidro!
-Natalia: Continua la storia, digli come è andata dai.
-Lucia: Diciamo che ho imparato qualcosa… Ovvero che mi limiterò a comprarlo direttamente da te!
+~ domenica_2
+Lucia: Hai sentito le ultime novità dai vicini?
+Natalia: No, ma immagino che me le stai per raccontare comunque. Grazie per essere passato Osammà, se vuoi vai. Sento che sarà lunga la cosa.
 => END
 
-~ domenica_3
-Natalia: DA SCRIVERE
-Lucia: Seconto te riaprirà mai l'unico bar del paese? Un po' mi manca...
-Natalia: Secondo me no, e anche se fosse sicuramente non in queste settimane!
+# DIALOGHI SETTIMANA 3
+
+~ lunedi_3
+Lucia: Stavo cercando della frutta al supermercato, ma non l’ho trovata. Meno male abbiamo Viola.
+Natalia: Verissimo. E hai imparato una lezione importante: se hai bisogno di frutta, vai direttamente da Viola.
 => END
 
-# DIALOGHI SETTIMANA 4
-
-~ lunedi_4
-Natalia: DA SCRIVERE
-=> END
-
-~ martedi_4
+~ martedi_3
 if StatoGioco.indovinello_teschi_risolto == true
 	Lucia: Ma perché abbiamo così tanti ricci e teschi in questa stanza?
 	Natalia: Hai altre idee per decorare la stanza?
@@ -271,25 +234,79 @@ Lucia: ... e non credi ne siano troppi?
 Natalia: Non lo so, non mi sembra giusto questo numero. Dovresti riprovare a contarli.
 => END
 
-~ mercoledi_4
+~ mercoledi_3
+Lucia: Non scambierei questa casa per nessun motivo al mondo!
+Natalia: Neanche per un bel palazzo? Con dei bei mobili?
+=> END
+
+~ giovedi_3
+Natalia: Lucia, ma dove dormiamo noi? Io non vedo alcun letto.
+Lucia: Il letto è nell’altra camera, mica possiamo avere il letto nel soggiorno, ahah.
+Natalia: … io non vedo nessuna porta per un’altra stanza.
+=> END
+
+~ venerdi_3
+Natalia: Ma quanto costa ormai un bicchiere di sidro?
+Lucia: Beh, considerando tutto il lavoro che c’è dietro, direi che è giusto.
+Natalia: Stai cercando di convincermi o di convincere te stessa?
+=> END
+
+~ sabato_3
+Lucia: Sai, Osammà, mi hai ispirato e oggi ho provato a fare un mio bicchiere di sidro!
+Natalia: Continua la storia, digli come è andata dai.
+Lucia: Diciamo che ho imparato qualcosa… Ovvero che mi limiterò a comprarlo direttamente da te!
+=> END
+
+~ domenica_3
+Lucia: Seconto te riaprirà mai l'unico bar del paese? Un po' mi manca...
+Natalia: Secondo me no, e anche se fosse sicuramente non in queste settimane!
+=> END
+
+# DIALOGHI SETTIMANA 4
+
+~ lunedi_4
 Lucia: Dovremmo risparmiare un po’...
 Natalia: Certo! Da domani… Forse dovremmo iniziare a vendere sidro!... Hai consigli impreditoriali per iniziare, Osammà?
 => END
 
+~ martedi_4
+Natalia: Oi chi ha finito il latte?
+Lucia: Ah boh, non guardare me. Osammà chi pensi possa essere stato?
+Natalia: Sei letteralmente l’unica altra persona che vive qui.
+=> END
+
+~ mercoledi_4
+Natalia: Eh Osammà, ormai sono passati molti giorni da quando ti sei trasferito. Ormai sai muoverti in città meglio di noi!
+Lucia: È verissimo, io tutt'ora non riesco mai a trovare la bottega di Gaia!
+Natalia: Tu sei un caso perso Lucia...
+=> END
+
 ~ giovedi_4
-Natalia: DA SCRIVERE
+Natalia: Hai presente Gaia, l'amica di Leti, la donna che ha la bottega di spezie? 
+Lucia: Si, l'ho vista sempre molto in ansia quando ero nei paraggi.
+Natalia: Chissà se lo fa con tutti. Magari lei è più tranquilla con persone che conosce da più tempo.
+Lucia: Forse puoi dirci di più tu Osammà!
 => END
 
 ~ venerdi_4
-Natalia: DA SCRIVERE
+Natalia: Tu compri lo zucchero da Mario, no? Mi chiedo quale sia la tua relazione con un tipo del genere.
+Lucia: Secondo me Osamma è stato tanto gentile e tanto carino. Sono sicura che sia super tollerante e abbia un'ottima relazione con Mario!
+Natalia: Eh ma è difficile sopportarlo, quindi posso anche capire se la relazione facesse schifo.
+Lucia: Non hai tutti i torti...
 => END
 
 ~ sabato_4
-Natalia: DA SCRIVERE
+Lucia: Viola è sempre gentile con tutti, non è vero?
+Natalia: Verissimo, non l'ho mai vista trattare male qualcuno. Tratta tutti come i suoi nipoti.
+Lucia: È impossibile non avere un rapporto amichevole con lei! Spero sei sempre stato gentile con lei, Osammà.
 => END
 
 ~ domenica_4
-Lucia: Ne hai fatta di strada, eh! Qualsiasi scelta tu abbia fatto lungo questo cammino, posso solo dire che sono fiera di te!
+Lucia: Ormai siamo alla fine, eh! Qualsiasi scelta tu abbia fatto lungo questo cammino, posso solo dire che sono fiera di te!
 Lucia: Grazie per aver completato questo percorso.
-Natalia: DA SCRIVERE
+Natalia: Spero che fino a questo punto tu abbia trovato almeno 5 euro dai cespugli e che ti sia comprato la mia felpa preferita: quella gialla!
+Natalia: Questo è tutto ciò che ti auguro.
+Lucia: Ma serio? È l'ultimo giorno!
+Natalia: Proprio perché è l'ultimo giorno! Vai Osammà!
+Lucia e Natalia: Ciao ciao, alla prossima!
 => END

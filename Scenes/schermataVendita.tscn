@@ -1,10 +1,123 @@
-[gd_scene load_steps=16 format=3 uid="uid://gsu5qwdl7c81"]
+[gd_scene load_steps=50 format=3 uid="uid://gsu5qwdl7c81"]
 
 [ext_resource type="Texture2D" uid="uid://crpb553lnlqaa" path="res://Assets/Images/Sfondi/vendita.png" id="1_5d51p"]
 [ext_resource type="Script" uid="uid://ct5sw1070qcnp" path="res://Scripts/schermata_vendita.gd" id="1_it1nm"]
 [ext_resource type="Texture2D" uid="uid://ducw6x31xwg4q" path="res://Assets/Images/Decorations/ElementiCitta/bancarella.png" id="2_huk4p"]
+[ext_resource type="Texture2D" uid="uid://bm810fx4xv7m2" path="res://Assets/Images/Characters/Osammà/outfits/giallo/giallo_idlefront.png" id="3_5e88n"]
 [ext_resource type="Texture2D" uid="uid://ciqky7feihu0s" path="res://Assets/Images/Characters/Osammà/IdleFrontale_Osamma.png" id="3_ala5r"]
 [ext_resource type="FontFile" uid="uid://bxaa57fjs80cn" path="res://Assets/Fonts/Stylish-Regular.ttf" id="3_it1nm"]
+[ext_resource type="Texture2D" uid="uid://b1blnaqcj17cn" path="res://Assets/Images/Characters/Osammà/outfits/rosa/rosa_idlefrontale.png" id="4_70e47"]
+[ext_resource type="Texture2D" uid="uid://ornbhyypf511" path="res://Assets/Images/Characters/Osammà/outfits/nero/nero_idlefrontale.png" id="5_wmo53"]
+[ext_resource type="Theme" uid="uid://bm45p4vmb15sl" path="res://Assets/Themes/themeUniversal.tres" id="6_xn37u"]
+[ext_resource type="Texture2D" uid="uid://b8csh8wymkaja" path="res://Assets/Images/Decorations/IconTaccuino/frecciaAvanti.png" id="7_rx0pn"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xj2r0"]
+atlas = ExtResource("3_5e88n")
+region = Rect2(0, 0, 254, 240)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_twflk"]
+atlas = ExtResource("3_5e88n")
+region = Rect2(254, 0, 254, 240)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5rcec"]
+atlas = ExtResource("3_5e88n")
+region = Rect2(508, 0, 254, 240)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7g4yf"]
+atlas = ExtResource("3_5e88n")
+region = Rect2(762, 0, 254, 240)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gqwgg"]
+atlas = ExtResource("3_5e88n")
+region = Rect2(1016, 0, 254, 240)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3uhdp"]
+atlas = ExtResource("3_5e88n")
+region = Rect2(1270, 0, 254, 240)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r84bt"]
+atlas = ExtResource("3_5e88n")
+region = Rect2(1524, 0, 254, 240)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_udnwg"]
+atlas = ExtResource("3_5e88n")
+region = Rect2(1778, 0, 254, 240)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0thob"]
+atlas = ExtResource("3_5e88n")
+region = Rect2(2032, 0, 254, 240)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eosqx"]
+atlas = ExtResource("4_70e47")
+region = Rect2(0, 0, 254, 240)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k5f41"]
+atlas = ExtResource("4_70e47")
+region = Rect2(254, 0, 254, 240)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rjq4e"]
+atlas = ExtResource("4_70e47")
+region = Rect2(508, 0, 254, 240)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y7ma5"]
+atlas = ExtResource("4_70e47")
+region = Rect2(762, 0, 254, 240)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ya6uv"]
+atlas = ExtResource("4_70e47")
+region = Rect2(1016, 0, 254, 240)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sv0gt"]
+atlas = ExtResource("4_70e47")
+region = Rect2(1270, 0, 254, 240)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kqqc7"]
+atlas = ExtResource("4_70e47")
+region = Rect2(1524, 0, 254, 240)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y401a"]
+atlas = ExtResource("4_70e47")
+region = Rect2(1778, 0, 254, 240)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ohsoa"]
+atlas = ExtResource("4_70e47")
+region = Rect2(2032, 0, 254, 240)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7lrwc"]
+atlas = ExtResource("5_wmo53")
+region = Rect2(0, 0, 254, 240)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4t0wn"]
+atlas = ExtResource("5_wmo53")
+region = Rect2(254, 0, 254, 240)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wvw23"]
+atlas = ExtResource("5_wmo53")
+region = Rect2(508, 0, 254, 240)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2y4p8"]
+atlas = ExtResource("5_wmo53")
+region = Rect2(762, 0, 254, 240)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ukx7m"]
+atlas = ExtResource("5_wmo53")
+region = Rect2(1016, 0, 254, 240)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hwnp6"]
+atlas = ExtResource("5_wmo53")
+region = Rect2(1270, 0, 254, 240)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1ol5x"]
+atlas = ExtResource("5_wmo53")
+region = Rect2(1524, 0, 254, 240)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7vevt"]
+atlas = ExtResource("5_wmo53")
+region = Rect2(1778, 0, 254, 240)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tnkos"]
+atlas = ExtResource("5_wmo53")
+region = Rect2(2032, 0, 254, 240)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_xn37u"]
 atlas = ExtResource("3_ala5r")
@@ -46,6 +159,102 @@ region = Rect2(2032, 0, 254, 240)
 animations = [{
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_xj2r0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_twflk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5rcec")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7g4yf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gqwgg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3uhdp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r84bt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_udnwg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0thob")
+}],
+"loop": true,
+"name": &"idle_due",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_eosqx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k5f41")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rjq4e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y7ma5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ya6uv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sv0gt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kqqc7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y401a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ohsoa")
+}],
+"loop": true,
+"name": &"idle_quattro",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7lrwc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4t0wn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wvw23")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2y4p8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ukx7m")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hwnp6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1ol5x")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7vevt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tnkos")
+}],
+"loop": true,
+"name": &"idle_tre",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_xn37u")
 }, {
 "duration": 1.0,
@@ -73,9 +282,17 @@ animations = [{
 "texture": SubResource("AtlasTexture_tn3jh")
 }],
 "loop": true,
-"name": &"idle",
+"name": &"idle_uno",
 "speed": 5.0
 }]
+
+[sub_resource type="FontVariation" id="FontVariation_eg1el"]
+base_font = ExtResource("3_it1nm")
+spacing_glyph = 5
+
+[sub_resource type="Theme" id="Theme_jsnt6"]
+default_font = SubResource("FontVariation_eg1el")
+default_font_size = 42
 
 [node name="SchermataVendita" type="Node2D"]
 script = ExtResource("1_it1nm")
@@ -95,10 +312,8 @@ texture = ExtResource("1_5d51p")
 position = Vector2(564, 233)
 scale = Vector2(1.1, 1.1)
 sprite_frames = SubResource("SpriteFrames_wmo53")
-animation = &"idle"
-autoplay = "idle"
-frame = 6
-frame_progress = 0.623572
+animation = &"idle_quattro"
+autoplay = "idle_uno"
 
 [node name="Bancarella" type="Sprite2D" parent="."]
 position = Vector2(572, -106)
@@ -177,3 +392,113 @@ position = Vector2(568, 421)
 
 [node name="PuntoUscita" type="Marker2D" parent="."]
 position = Vector2(-59, 602)
+
+[node name="Impostazioni" type="CanvasLayer" parent="."]
+visible = false
+
+[node name="MarginContainer" type="MarginContainer" parent="Impostazioni"]
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_constants/margin_left = 11
+theme_override_constants/margin_top = 11
+
+[node name="Opzioni" type="Button" parent="Impostazioni/MarginContainer"]
+process_mode = 3
+custom_minimum_size = Vector2(25, 25)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 2
+theme = ExtResource("6_xn37u")
+theme_override_font_sizes/font_size = 20
+text = " ⚙️ "
+
+[node name="PanelOpzioni" type="PanelContainer" parent="Impostazioni"]
+visible = false
+custom_minimum_size = Vector2(300, 500)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -150.0
+offset_top = -250.0
+offset_right = 150.0
+offset_bottom = 250.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("6_xn37u")
+
+[node name="MarginContainer" type="MarginContainer" parent="Impostazioni/PanelOpzioni"]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_right = 10
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Impostazioni/PanelOpzioni/MarginContainer"]
+layout_mode = 2
+
+[node name="Spazio3" type="Control" parent="Impostazioni/PanelOpzioni/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+
+[node name="Opzioni" type="Label" parent="Impostazioni/PanelOpzioni/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme = SubResource("Theme_jsnt6")
+theme_override_colors/font_color = Color(0.529412, 0.0392157, 0.0196078, 1)
+theme_override_constants/outline_size = 2
+text = "OPZIONI"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Spazio" type="Control" parent="Impostazioni/PanelOpzioni/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+
+[node name="Finestra" type="Label" parent="Impostazioni/PanelOpzioni/MarginContainer/VBoxContainer"]
+layout_mode = 2
+text = "Finestra di Gioco"
+
+[node name="Spazio2" type="Control" parent="Impostazioni/PanelOpzioni/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+
+[node name="Musica" type="Label" parent="Impostazioni/PanelOpzioni/MarginContainer/VBoxContainer"]
+layout_mode = 2
+text = "Musica"
+
+[node name="HSliderMusica" type="HSlider" parent="Impostazioni/PanelOpzioni/MarginContainer/VBoxContainer"]
+layout_mode = 2
+max_value = 1.0
+step = 0.01
+value = 1.0
+
+[node name="Spazio4" type="Control" parent="Impostazioni/PanelOpzioni/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+
+[node name="Effetti" type="Label" parent="Impostazioni/PanelOpzioni/MarginContainer/VBoxContainer"]
+layout_mode = 2
+text = "Effetti Sonori"
+
+[node name="HSliderEffetti" type="HSlider" parent="Impostazioni/PanelOpzioni/MarginContainer/VBoxContainer"]
+layout_mode = 2
+max_value = 1.0
+step = 0.01
+value = 1.0
+
+[node name="Spazio5" type="Control" parent="Impostazioni/PanelOpzioni/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+
+[node name="Indietro" type="TextureButton" parent="Impostazioni/PanelOpzioni/MarginContainer/VBoxContainer"]
+modulate = Color(0.707691, 0.068969, 0.0379852, 1)
+custom_minimum_size = Vector2(200, 70)
+layout_mode = 2
+texture_normal = ExtResource("7_rx0pn")
+ignore_texture_size = true
+stretch_mode = 5
+
+[connection signal="pressed" from="Impostazioni/MarginContainer/Opzioni" to="." method="_on_opzioni_pressed"]
+[connection signal="value_changed" from="Impostazioni/PanelOpzioni/MarginContainer/VBoxContainer/HSliderMusica" to="." method="_on_slider_musica_cambiato"]
+[connection signal="drag_ended" from="Impostazioni/PanelOpzioni/MarginContainer/VBoxContainer/HSliderEffetti" to="." method="_on_slider_effetti_rilasciato"]
+[connection signal="value_changed" from="Impostazioni/PanelOpzioni/MarginContainer/VBoxContainer/HSliderEffetti" to="." method="_on_slider_effetti_cambiato"]
+[connection signal="pressed" from="Impostazioni/PanelOpzioni/MarginContainer/VBoxContainer/Indietro" to="." method="_on_indietro_pressed"]

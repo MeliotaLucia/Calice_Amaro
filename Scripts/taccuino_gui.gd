@@ -24,6 +24,7 @@ func _unhandled_input(event: InputEvent) -> void:
 				alterna_taccuino()
 
 func alterna_taccuino() -> void:
+	GestoreAudio.riproduci_effetto(GestoreAudio.click)
 	visible = !visible
 	if visible:
 		taccuino_aperto = true
@@ -47,7 +48,7 @@ func aggiorna_dati() -> void:
 	else:
 		spezie_label.text = "❌"
 	
-	soldi_label.text = "€ %.2f" % StatoGioco.monete
+	soldi_label.text = "%.2f" % StatoGioco.monete
 	var momento_grezzo = StatoGioco.ottieni_momento_attuale()
 	giorno_label.text = formatta_nome_giorno(momento_grezzo)
 

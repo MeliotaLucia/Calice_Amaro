@@ -1,8 +1,8 @@
-[gd_scene load_steps=13 format=3 uid="uid://4obbh6kdtr85"]
+[gd_scene load_steps=17 format=3 uid="uid://4obbh6kdtr85"]
 
 [ext_resource type="Script" uid="uid://ct37v8dpk8w4b" path="res://Scripts/minigioco_taglio.gd" id="1_fxpmy"]
 [ext_resource type="Texture2D" uid="uid://ebamlha1jqa1" path="res://Assets/Images/Sfondi/minigameFrutta.png" id="1_vxj1h"]
-[ext_resource type="Texture2D" uid="uid://ds1fxhet4vh3y" path="res://Assets/Images/Decorations/IconMinigiochi/mela.png" id="2_tcsvd"]
+[ext_resource type="Texture2D" uid="uid://cd5ravhbq4inh" path="res://Assets/Images/Decorations/IconMinigiochi/mela.png" id="2_tcsvd"]
 [ext_resource type="Texture2D" uid="uid://brcj7yqkcgs2v" path="res://Assets/Images/Decorations/IconMinigiochi/melatagliata.png" id="3_0h2i8"]
 [ext_resource type="FontFile" uid="uid://bxaa57fjs80cn" path="res://Assets/Fonts/Stylish-Regular.ttf" id="4_07074"]
 [ext_resource type="Texture2D" uid="uid://dekjk4n1ti80j" path="res://Assets/Images/Decorations/IconMinigiochi/aranciatagliata.png" id="5_lefnc"]
@@ -11,9 +11,19 @@
 [ext_resource type="Texture2D" uid="uid://dw1654grf5oau" path="res://Assets/Images/Decorations/IconMinigiochi/arancia.png" id="9_qahhr"]
 [ext_resource type="PackedScene" uid="uid://bsqacylqww52x" path="res://Scenes/cursoreVirtuale.tscn" id="10_qahhr"]
 [ext_resource type="Theme" uid="uid://bm45p4vmb15sl" path="res://Assets/Themes/themeUniversal.tres" id="11_lefnc"]
+[ext_resource type="Texture2D" uid="uid://b8csh8wymkaja" path="res://Assets/Images/Decorations/IconTaccuino/frecciaAvanti.png" id="12_eg1el"]
+[ext_resource type="VideoStream" uid="uid://cr6t7crfo25ho" path="res://Assets/Videos/taglio.ogv" id="12_o4ylg"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_tcsvd"]
-size = Vector2(330, 269)
+size = Vector2(228, 178)
+
+[sub_resource type="FontVariation" id="FontVariation_eg1el"]
+base_font = ExtResource("4_07074")
+spacing_glyph = 5
+
+[sub_resource type="Theme" id="Theme_o4ylg"]
+default_font = SubResource("FontVariation_eg1el")
+default_font_size = 42
 
 [node name="MinigiocoTaglio" type="Node2D"]
 script = ExtResource("1_fxpmy")
@@ -34,18 +44,20 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("1_vxj1h")
+expand_mode = 1
+stretch_mode = 6
 
 [node name="SpriteFrutta" type="Sprite2D" parent="."]
-position = Vector2(397, 234)
-scale = Vector2(1.77727, 1.72105)
-texture = ExtResource("9_qahhr")
+position = Vector2(218, -19)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("2_tcsvd")
 centered = false
 
 [node name="AreaTaglio" type="Area2D" parent="."]
-position = Vector2(592, 405)
+position = Vector2(592, 370)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="AreaTaglio"]
-position = Vector2(9, -5.5)
+position = Vector2(-2, -2)
 shape = SubResource("RectangleShape2D_tcsvd")
 
 [node name="TimerBonus" type="Timer" parent="."]
@@ -142,7 +154,12 @@ theme_override_constants/separation = 10
 [node name="VideoTutorial" type="VideoStreamPlayer" parent="TutorialLayer/TutorialPanel/MarginContainer/VBoxContainer/HBoxContainer"]
 custom_minimum_size = Vector2(250, 150)
 layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+stream = ExtResource("12_o4ylg")
+volume_db = -80.0
 autoplay = true
+expand = true
 loop = true
 
 [node name="TestoTutorial" type="Label" parent="TutorialLayer/TutorialPanel/MarginContainer/VBoxContainer/HBoxContainer"]
@@ -158,4 +175,109 @@ size_flags_horizontal = 8
 theme_override_font_sizes/font_size = 18
 text = " Inizia "
 
+[node name="Impostazioni" type="CanvasLayer" parent="."]
+visible = false
+
+[node name="MarginContainer" type="MarginContainer" parent="Impostazioni"]
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_constants/margin_left = 11
+theme_override_constants/margin_top = 11
+
+[node name="Opzioni" type="Button" parent="Impostazioni/MarginContainer"]
+process_mode = 3
+custom_minimum_size = Vector2(25, 25)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 2
+theme = ExtResource("11_lefnc")
+theme_override_font_sizes/font_size = 20
+text = " ⚙️ "
+
+[node name="MarginContainer2" type="MarginContainer" parent="Impostazioni"]
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_constants/margin_left = 11
+theme_override_constants/margin_top = 11
+
+[node name="PanelOpzioni" type="PanelContainer" parent="Impostazioni/MarginContainer2"]
+visible = false
+custom_minimum_size = Vector2(300, 500)
+layout_mode = 2
+theme = ExtResource("11_lefnc")
+
+[node name="MarginContainer" type="MarginContainer" parent="Impostazioni/MarginContainer2/PanelOpzioni"]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_right = 10
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Impostazioni/MarginContainer2/PanelOpzioni/MarginContainer"]
+layout_mode = 2
+
+[node name="Spazio3" type="Control" parent="Impostazioni/MarginContainer2/PanelOpzioni/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+
+[node name="Opzioni" type="Label" parent="Impostazioni/MarginContainer2/PanelOpzioni/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme = SubResource("Theme_o4ylg")
+theme_override_colors/font_color = Color(0.529412, 0.0392157, 0.0196078, 1)
+theme_override_constants/outline_size = 2
+text = "OPZIONI"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Spazio" type="Control" parent="Impostazioni/MarginContainer2/PanelOpzioni/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+
+[node name="Finestra" type="Label" parent="Impostazioni/MarginContainer2/PanelOpzioni/MarginContainer/VBoxContainer"]
+layout_mode = 2
+text = "Finestra di Gioco"
+
+[node name="Spazio2" type="Control" parent="Impostazioni/MarginContainer2/PanelOpzioni/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+
+[node name="Musica" type="Label" parent="Impostazioni/MarginContainer2/PanelOpzioni/MarginContainer/VBoxContainer"]
+layout_mode = 2
+text = "Musica"
+
+[node name="HSliderMusica" type="HSlider" parent="Impostazioni/MarginContainer2/PanelOpzioni/MarginContainer/VBoxContainer"]
+layout_mode = 2
+max_value = 1.0
+step = 0.01
+value = 1.0
+
+[node name="Spazio4" type="Control" parent="Impostazioni/MarginContainer2/PanelOpzioni/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+
+[node name="Effetti" type="Label" parent="Impostazioni/MarginContainer2/PanelOpzioni/MarginContainer/VBoxContainer"]
+layout_mode = 2
+text = "Effetti Sonori"
+
+[node name="HSliderEffetti" type="HSlider" parent="Impostazioni/MarginContainer2/PanelOpzioni/MarginContainer/VBoxContainer"]
+layout_mode = 2
+max_value = 1.0
+step = 0.01
+value = 1.0
+
+[node name="Spazio5" type="Control" parent="Impostazioni/MarginContainer2/PanelOpzioni/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+
+[node name="Indietro" type="TextureButton" parent="Impostazioni/MarginContainer2/PanelOpzioni/MarginContainer/VBoxContainer"]
+modulate = Color(0.707691, 0.068969, 0.0379852, 1)
+custom_minimum_size = Vector2(200, 70)
+layout_mode = 2
+texture_normal = ExtResource("12_eg1el")
+ignore_texture_size = true
+stretch_mode = 5
+
 [connection signal="pressed" from="TutorialLayer/TutorialPanel/MarginContainer/VBoxContainer/Inizia" to="." method="_on_inizia_pressed"]
+[connection signal="pressed" from="Impostazioni/MarginContainer/Opzioni" to="." method="_on_opzioni_pressed"]
+[connection signal="value_changed" from="Impostazioni/MarginContainer2/PanelOpzioni/MarginContainer/VBoxContainer/HSliderMusica" to="." method="_on_slider_musica_cambiato"]
+[connection signal="drag_ended" from="Impostazioni/MarginContainer2/PanelOpzioni/MarginContainer/VBoxContainer/HSliderEffetti" to="." method="_on_slider_effetti_rilasciato"]
+[connection signal="value_changed" from="Impostazioni/MarginContainer2/PanelOpzioni/MarginContainer/VBoxContainer/HSliderEffetti" to="." method="_on_slider_effetti_cambiato"]
+[connection signal="pressed" from="Impostazioni/MarginContainer2/PanelOpzioni/MarginContainer/VBoxContainer/Indietro" to="." method="_on_indietro_pressed"]

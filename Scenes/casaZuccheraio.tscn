@@ -1,35 +1,234 @@
-[gd_scene load_steps=14 format=4 uid="uid://bp5evxiv6r5p6"]
+[gd_scene load_steps=50 format=4 uid="uid://bp5evxiv6r5p6"]
 
-[ext_resource type="Texture2D" uid="uid://do0gvj3x5see" path="res://Assets/Images/Tiles/Interni/ParquetW.jpg" id="1_yleyd"]
+[ext_resource type="Texture2D" uid="uid://db36j6wvbb2do" path="res://Assets/Images/Tiles/Interni/mario/mattonella.jpg" id="1_g5j77"]
+[ext_resource type="Texture2D" uid="uid://cjakadexxq8ev" path="res://Assets/Images/Tiles/Interni/mario/mattonelladx.jpg" id="2_ni5a3"]
+[ext_resource type="Texture2D" uid="uid://ddfxqbbjrjhq4" path="res://Assets/Images/Tiles/Interni/mario/mattonellasotto.jpg" id="3_1r42n"]
 [ext_resource type="Script" uid="uid://dlosubghnjsk8" path="res://Scripts/casa_interattiva.gd" id="3_c7a8u"]
-[ext_resource type="Texture2D" uid="uid://bo2wwrt4tasjp" path="res://Assets/Images/Characters/NPC/Mario Zucche/MarioZucche.png" id="3_yleyd"]
+[ext_resource type="Texture2D" uid="uid://ct6ctaf57qqh4" path="res://Assets/Images/Tiles/Interni/mario/mattonellasottodx.jpg" id="4_stkep"]
+[ext_resource type="Texture2D" uid="uid://bi7qawuxqgcwd" path="res://Assets/Images/Tiles/Interni/mario/mattonellasottosx.jpg" id="5_66trd"]
 [ext_resource type="PackedScene" uid="uid://d3m5u4vcnx3lu" path="res://Scenes/fadeAnimation.tscn" id="5_c7a8u"]
+[ext_resource type="Texture2D" uid="uid://ctusnejeibdw8" path="res://Assets/Images/Decorations/Arredamento/mario/gruppomobilimariosotto.png" id="5_csjxo"]
 [ext_resource type="PackedScene" uid="uid://dojkoueujfgeo" path="res://Scenes/npc.tscn" id="6_eyqym"]
+[ext_resource type="Texture2D" uid="uid://bxuoofoa6hi4o" path="res://Assets/Images/Tiles/Interni/mario/mattonellasx.jpg" id="6_n7yiu"]
+[ext_resource type="Texture2D" uid="uid://b4dhh6nrc7esd" path="res://Assets/Images/Tiles/Interni/mario/PareteMario.jpg" id="7_0wyy4"]
 [ext_resource type="Resource" uid="uid://cm67cdtiuwi36" path="res://Assets/Dialogues/zuccheraio.dialogue" id="7_c7a8u"]
-[ext_resource type="Texture2D" uid="uid://jd0up218sepj" path="res://Assets/Images/Decorations/ElementiCitta/Interni/tappetouscita.png" id="7_csjxo"]
+[ext_resource type="Texture2D" uid="uid://cwsnkj844bwyd" path="res://Assets/Images/Decorations/Arredamento/mario/gruppomobilimariosopra.png" id="9_e7gqj"]
+[ext_resource type="Texture2D" uid="uid://qp25m2bly5yt" path="res://Assets/Images/Decorations/Arredamento/mario/tappeto.png" id="9_g5j77"]
+[ext_resource type="Texture2D" uid="uid://bb8lclqpeo4lv" path="res://Assets/Images/Decorations/Arredamento/mario/barile.png" id="10_e7gqj"]
+[ext_resource type="Texture2D" uid="uid://blrqknest0nv8" path="res://Assets/Images/Characters/NPC/Mario Zucche/marioidle.png" id="13_1r42n"]
+[ext_resource type="Texture2D" uid="uid://c253yb1yyqx2m" path="res://Assets/Images/Decorations/Arredamento/mario/scaffali.png" id="17_ni5a3"]
+[ext_resource type="Script" uid="uid://bo04mi104046n" path="res://Scripts/oggetto_interattivo.gd" id="18_1r42n"]
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_c7a8u"]
-texture = ExtResource("1_yleyd")
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_5wc8j"]
+texture = ExtResource("1_g5j77")
 texture_region_size = Vector2i(125, 125)
 0:0/0 = 0
+0:0/0/custom_data_0 = "mattonella"
+1:0/0 = 0
+1:0/0/custom_data_0 = "mattonella"
+0:1/0 = 0
+0:1/0/custom_data_0 = "mattonella"
+1:1/0 = 0
+1:1/0/custom_data_0 = "mattonella"
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ukpvh"]
+texture = ExtResource("2_ni5a3")
+texture_region_size = Vector2i(125, 125)
+0:0/0 = 0
+0:0/0/custom_data_0 = "mattonella"
+1:0/0 = 0
+1:0/0/custom_data_0 = "mattonella"
+0:1/0 = 0
+0:1/0/custom_data_0 = "mattonella"
+1:1/0 = 0
+1:1/0/custom_data_0 = "mattonella"
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_gffwp"]
+texture = ExtResource("3_1r42n")
+texture_region_size = Vector2i(125, 125)
+0:0/0 = 0
+0:0/0/custom_data_0 = "mattonella"
+1:0/0 = 0
+1:0/0/custom_data_0 = "mattonella"
+0:1/0 = 0
+0:1/0/custom_data_0 = "mattonella"
+1:1/0 = 0
+1:1/0/custom_data_0 = "mattonella"
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_www0u"]
+texture = ExtResource("4_stkep")
+texture_region_size = Vector2i(125, 125)
+0:0/0 = 0
+0:0/0/custom_data_0 = "mattonella"
+1:0/0 = 0
+1:0/0/custom_data_0 = "mattonella"
+0:1/0 = 0
+0:1/0/custom_data_0 = "mattonella"
+1:1/0 = 0
+1:1/0/custom_data_0 = "mattonella"
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_d2ac8"]
+texture = ExtResource("5_66trd")
+texture_region_size = Vector2i(125, 125)
+0:0/0 = 0
+0:0/0/custom_data_0 = "mattonella"
+1:0/0 = 0
+1:0/0/custom_data_0 = "mattonella"
+0:1/0 = 0
+0:1/0/custom_data_0 = "mattonella"
+1:1/0 = 0
+1:1/0/custom_data_0 = "mattonella"
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_clr5q"]
+texture = ExtResource("6_n7yiu")
+texture_region_size = Vector2i(125, 125)
+0:0/0 = 0
+0:0/0/custom_data_0 = "mattonella"
+1:0/0 = 0
+1:0/0/custom_data_0 = "mattonella"
+0:1/0 = 0
+0:1/0/custom_data_0 = "mattonella"
+1:1/0 = 0
+1:1/0/custom_data_0 = "mattonella"
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_r18c7"]
+texture = ExtResource("7_0wyy4")
+texture_region_size = Vector2i(125, 125)
+0:0/0 = 0
+0:0/0/custom_data_0 = "parete"
+1:0/0 = 0
+1:0/0/custom_data_0 = "parete"
+2:0/0 = 0
+2:0/0/custom_data_0 = "parete"
+0:1/0 = 0
+0:1/0/custom_data_0 = "parete"
+1:1/0 = 0
+1:1/0/custom_data_0 = "parete"
+2:1/0 = 0
+2:1/0/custom_data_0 = "parete"
+0:2/0 = 0
+0:2/0/custom_data_0 = "parete"
+1:2/0 = 0
+1:2/0/custom_data_0 = "parete"
+2:2/0 = 0
+2:2/0/custom_data_0 = "parete"
 
 [sub_resource type="TileSet" id="TileSet_n2ldf"]
 tile_size = Vector2i(125, 125)
-sources/2 = SubResource("TileSetAtlasSource_c7a8u")
+custom_data_layer_0/name = "tipo_pavimento"
+custom_data_layer_0/type = 4
+sources/0 = SubResource("TileSetAtlasSource_5wc8j")
+sources/1 = SubResource("TileSetAtlasSource_ukpvh")
+sources/2 = SubResource("TileSetAtlasSource_gffwp")
+sources/3 = SubResource("TileSetAtlasSource_www0u")
+sources/4 = SubResource("TileSetAtlasSource_d2ac8")
+sources/5 = SubResource("TileSetAtlasSource_clr5q")
+sources/6 = SubResource("TileSetAtlasSource_r18c7")
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_c7a8u"]
-atlas = ExtResource("3_yleyd")
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pqenh"]
+size = Vector2(435, 279.701)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1r42n"]
+atlas = ExtResource("13_1r42n")
 region = Rect2(0, 0, 254, 240)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_csjxo"]
-atlas = ExtResource("3_yleyd")
+[sub_resource type="AtlasTexture" id="AtlasTexture_stkep"]
+atlas = ExtResource("13_1r42n")
+region = Rect2(254, 0, 254, 240)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_66trd"]
+atlas = ExtResource("13_1r42n")
+region = Rect2(508, 0, 254, 240)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n7yiu"]
+atlas = ExtResource("13_1r42n")
+region = Rect2(762, 0, 254, 240)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0wyy4"]
+atlas = ExtResource("13_1r42n")
+region = Rect2(1016, 0, 254, 240)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5wc8j"]
+atlas = ExtResource("13_1r42n")
+region = Rect2(1270, 0, 254, 240)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ukpvh"]
+atlas = ExtResource("13_1r42n")
+region = Rect2(1524, 0, 254, 240)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gffwp"]
+atlas = ExtResource("13_1r42n")
+region = Rect2(1778, 0, 254, 240)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_www0u"]
+atlas = ExtResource("13_1r42n")
+region = Rect2(2032, 0, 254, 240)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d2ac8"]
+atlas = ExtResource("13_1r42n")
 region = Rect2(0, 0, 254, 240)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_clr5q"]
+atlas = ExtResource("13_1r42n")
+region = Rect2(254, 0, 254, 240)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r18c7"]
+atlas = ExtResource("13_1r42n")
+region = Rect2(508, 0, 254, 240)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6xx6n"]
+atlas = ExtResource("13_1r42n")
+region = Rect2(762, 0, 254, 240)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4efox"]
+atlas = ExtResource("13_1r42n")
+region = Rect2(1016, 0, 254, 240)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8q41v"]
+atlas = ExtResource("13_1r42n")
+region = Rect2(1270, 0, 254, 240)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mfq7c"]
+atlas = ExtResource("13_1r42n")
+region = Rect2(1524, 0, 254, 240)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hem1l"]
+atlas = ExtResource("13_1r42n")
+region = Rect2(1778, 0, 254, 240)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_detrb"]
+atlas = ExtResource("13_1r42n")
+region = Rect2(2032, 0, 254, 240)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_eb35g"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_c7a8u")
+"texture": SubResource("AtlasTexture_1r42n")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_stkep")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_66trd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n7yiu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0wyy4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5wc8j")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ukpvh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gffwp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_www0u")
 }],
 "loop": true,
 "name": &"idle",
@@ -37,34 +236,61 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_csjxo")
+"texture": SubResource("AtlasTexture_d2ac8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_clr5q")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r18c7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6xx6n")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4efox")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8q41v")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mfq7c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hem1l")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_detrb")
 }],
 "loop": true,
 "name": &"talk",
 "speed": 5.0
 }]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_pqenh"]
-size = Vector2(435, 279.701)
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_nxjwt"]
+radius = 62.0
+height = 124.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_eyqym"]
+radius = 37.5
+height = 126.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_eb35g"]
+radius = 26.0
+height = 115.0
 
 [node name="CasaZuccheraia" type="Node2D"]
 y_sort_enabled = true
 
 [node name="TileMapLayer" type="TileMapLayer" parent="."]
 z_index = -2
-tile_map_data = PackedByteArray("AAAAAAAAAgAAAAAAAAD8//r/AgAAAAAAAAD8//v/AgAAAAAAAAD8//z/AgAAAAAAAAD8//3/AgAAAAAAAAD8//7/AgAAAAAAAAD8////AgAAAAAAAAD8/wAAAgAAAAAAAAD8/wEAAgAAAAAAAAD8/wIAAgAAAAAAAAD9/wIAAgAAAAAAAAD9/wMAAgAAAAAAAAD9/wQAAgAAAAAAAAD+/wQAAgAAAAAAAAD//wQAAgAAAAAAAAD//wUAAgAAAAAAAAAAAAUAAgAAAAAAAAABAAUAAgAAAAAAAAACAAUAAgAAAAAAAAACAAYAAgAAAAAAAAADAAYAAgAAAAAAAAAEAAYAAgAAAAAAAAAFAAYAAgAAAAAAAAAGAAYAAgAAAAAAAAAHAAYAAgAAAAAAAAAMAAYAAgAAAAAAAAANAAYAAgAAAAAAAAANAPf/AgAAAAAAAAAMAPf/AgAAAAAAAAALAPf/AgAAAAAAAAAKAPf/AgAAAAAAAAAJAPf/AgAAAAAAAAAIAPf/AgAAAAAAAAAHAPf/AgAAAAAAAAAGAPf/AgAAAAAAAAAFAPf/AgAAAAAAAAAEAPf/AgAAAAAAAAADAPf/AgAAAAAAAAACAPf/AgAAAAAAAAABAPf/AgAAAAAAAAAAAPf/AgAAAAAAAAD///f/AgAAAAAAAAD+//f/AgAAAAAAAAD+//j/AgAAAAAAAAD9//j/AgAAAAAAAAD8//j/AgAAAAAAAAD8//n/AgAAAAAAAAALAP7/AgAAAAAAAAALAP3/AgAAAAAAAAALAPz/AgAAAAAAAAALAPv/AgAAAAAAAAALAPr/AgAAAAAAAAALAPn/AgAAAAAAAAALAPj/AgAAAAAAAAAKAPj/AgAAAAAAAAAJAPj/AgAAAAAAAAAIAPj/AgAAAAAAAAAHAPj/AgAAAAAAAAAGAPj/AgAAAAAAAAAFAPj/AgAAAAAAAAAEAPj/AgAAAAAAAAADAPj/AgAAAAAAAAACAPj/AgAAAAAAAAABAPj/AgAAAAAAAAAAAPj/AgAAAAAAAAD///j/AgAAAAAAAAD///n/AgAAAAAAAAD+//n/AgAAAAAAAAD9//n/AgAAAAAAAAD9//r/AgAAAAAAAAD9//v/AgAAAAAAAAD9//z/AgAAAAAAAAD9//3/AgAAAAAAAAD9//7/AgAAAAAAAAD9////AgAAAAAAAAD9/wAAAgAAAAAAAAD9/wEAAgAAAAAAAAD+/wEAAgAAAAAAAAD+/wAAAgAAAAAAAAD+////AgAAAAAAAAD+//7/AgAAAAAAAAD+//3/AgAAAAAAAAD+//z/AgAAAAAAAAD+//v/AgAAAAAAAAD+//r/AgAAAAAAAAD///r/AgAAAAAAAAD///v/AgAAAAAAAAD///z/AgAAAAAAAAD///3/AgAAAAAAAAD///7/AgAAAAAAAAD/////AgAAAAAAAAD//wAAAgAAAAAAAAD//wEAAgAAAAAAAAD//wIAAgAAAAAAAAD+/wIAAgAAAAAAAAD+/wMAAgAAAAAAAAD//wMAAgAAAAAAAAAAAAMAAgAAAAAAAAAAAAIAAgAAAAAAAAAAAAEAAgAAAAAAAAABAAEAAgAAAAAAAAABAAAAAgAAAAAAAAABAP//AgAAAAAAAAABAP7/AgAAAAAAAAABAP3/AgAAAAAAAAABAPz/AgAAAAAAAAABAPv/AgAAAAAAAAABAPr/AgAAAAAAAAABAPn/AgAAAAAAAAAAAPn/AgAAAAAAAAAAAPr/AgAAAAAAAAAAAPv/AgAAAAAAAAAAAPz/AgAAAAAAAAAAAP3/AgAAAAAAAAAAAP7/AgAAAAAAAAAAAP//AgAAAAAAAAACAPn/AgAAAAAAAAACAPr/AgAAAAAAAAACAPv/AgAAAAAAAAACAPz/AgAAAAAAAAACAP3/AgAAAAAAAAACAP7/AgAAAAAAAAACAP//AgAAAAAAAAACAAAAAgAAAAAAAAACAAEAAgAAAAAAAAACAAIAAgAAAAAAAAABAAIAAgAAAAAAAAABAAMAAgAAAAAAAAABAAQAAgAAAAAAAAAAAAQAAgAAAAAAAAACAAQAAgAAAAAAAAACAAMAAgAAAAAAAAADAAMAAgAAAAAAAAADAAIAAgAAAAAAAAADAAEAAgAAAAAAAAADAAAAAgAAAAAAAAADAP//AgAAAAAAAAADAP7/AgAAAAAAAAADAP3/AgAAAAAAAAADAPz/AgAAAAAAAAADAPv/AgAAAAAAAAADAPr/AgAAAAAAAAADAPn/AgAAAAAAAAAEAPn/AgAAAAAAAAAEAPr/AgAAAAAAAAAEAPv/AgAAAAAAAAAEAPz/AgAAAAAAAAAEAP3/AgAAAAAAAAAEAP7/AgAAAAAAAAAEAP//AgAAAAAAAAAEAAAAAgAAAAAAAAAEAAEAAgAAAAAAAAAEAAIAAgAAAAAAAAAEAAMAAgAAAAAAAAAEAAQAAgAAAAAAAAADAAQAAgAAAAAAAAADAAUAAgAAAAAAAAAEAAUAAgAAAAAAAAAFAAUAAgAAAAAAAAAFAAQAAgAAAAAAAAAFAAMAAgAAAAAAAAAFAAIAAgAAAAAAAAAFAAEAAgAAAAAAAAAFAAAAAgAAAAAAAAAFAP//AgAAAAAAAAAFAP7/AgAAAAAAAAAFAP3/AgAAAAAAAAAFAPz/AgAAAAAAAAAFAPv/AgAAAAAAAAAFAPr/AgAAAAAAAAAFAPn/AgAAAAAAAAAGAPn/AgAAAAAAAAAGAPr/AgAAAAAAAAAGAPv/AgAAAAAAAAAGAPz/AgAAAAAAAAAGAP3/AgAAAAAAAAAGAP7/AgAAAAAAAAAGAP//AgAAAAAAAAAGAAAAAgAAAAAAAAAGAAEAAgAAAAAAAAAGAAIAAgAAAAAAAAAGAAMAAgAAAAAAAAAGAAQAAgAAAAAAAAAGAAUAAgAAAAAAAAAHAAUAAgAAAAAAAAAHAAQAAgAAAAAAAAAHAAMAAgAAAAAAAAAHAAIAAgAAAAAAAAAHAAEAAgAAAAAAAAAHAAAAAgAAAAAAAAAHAP//AgAAAAAAAAAHAP7/AgAAAAAAAAAHAP3/AgAAAAAAAAAHAPz/AgAAAAAAAAAHAPv/AgAAAAAAAAAHAPr/AgAAAAAAAAAHAPn/AgAAAAAAAAAIAPn/AgAAAAAAAAAIAPr/AgAAAAAAAAAIAPv/AgAAAAAAAAAIAPz/AgAAAAAAAAAIAP3/AgAAAAAAAAAIAP7/AgAAAAAAAAAIAP//AgAAAAAAAAAIAAAAAgAAAAAAAAAIAAEAAgAAAAAAAAAIAAIAAgAAAAAAAAAIAAMAAgAAAAAAAAAIAAQAAgAAAAAAAAAIAAUAAgAAAAAAAAAIAAYAAgAAAAAAAAAJAAYAAgAAAAAAAAAJAAUAAgAAAAAAAAAJAAQAAgAAAAAAAAAJAAMAAgAAAAAAAAAJAAIAAgAAAAAAAAAJAAEAAgAAAAAAAAAJAAAAAgAAAAAAAAAJAP//AgAAAAAAAAAJAP7/AgAAAAAAAAAJAP3/AgAAAAAAAAAJAPz/AgAAAAAAAAAJAPv/AgAAAAAAAAAJAPr/AgAAAAAAAAAJAPn/AgAAAAAAAAAKAPn/AgAAAAAAAAAKAPr/AgAAAAAAAAAKAPv/AgAAAAAAAAAKAPz/AgAAAAAAAAAKAP3/AgAAAAAAAAAKAP7/AgAAAAAAAAAKAP//AgAAAAAAAAAKAAAAAgAAAAAAAAAKAAEAAgAAAAAAAAAKAAIAAgAAAAAAAAAKAAMAAgAAAAAAAAAKAAQAAgAAAAAAAAAKAAUAAgAAAAAAAAAKAAYAAgAAAAAAAAALAAYAAgAAAAAAAAALAAUAAgAAAAAAAAALAAQAAgAAAAAAAAALAAMAAgAAAAAAAAALAAIAAgAAAAAAAAALAAEAAgAAAAAAAAALAAAAAgAAAAAAAAALAP//AgAAAAAAAAAMAP//AgAAAAAAAAAMAP7/AgAAAAAAAAAMAP3/AgAAAAAAAAAMAPz/AgAAAAAAAAAMAPv/AgAAAAAAAAAMAPr/AgAAAAAAAAAMAPn/AgAAAAAAAAAMAPj/AgAAAAAAAAANAPj/AgAAAAAAAAANAPn/AgAAAAAAAAANAPr/AgAAAAAAAAANAPv/AgAAAAAAAAANAPz/AgAAAAAAAAANAP3/AgAAAAAAAAANAP7/AgAAAAAAAAANAP//AgAAAAAAAAANAAAAAgAAAAAAAAAMAAAAAgAAAAAAAAAMAAEAAgAAAAAAAAAMAAIAAgAAAAAAAAAMAAMAAgAAAAAAAAAMAAQAAgAAAAAAAAAMAAUAAgAAAAAAAAANAAUAAgAAAAAAAAANAAQAAgAAAAAAAAANAAMAAgAAAAAAAAANAAIAAgAAAAAAAAANAAEAAgAAAAAAAAD8//T/AgAAAAAAAAD8//X/AgAAAAAAAAD8//b/AgAAAAAAAAD8//f/AgAAAAAAAAD8/wMAAgAAAAAAAAD9//T/AgAAAAAAAAD9//X/AgAAAAAAAAD9//b/AgAAAAAAAAD9//f/AgAAAAAAAAD+//T/AgAAAAAAAAD+//X/AgAAAAAAAAD+//b/AgAAAAAAAAD+/wUAAgAAAAAAAAD///T/AgAAAAAAAAD///X/AgAAAAAAAAD///b/AgAAAAAAAAD//wYAAgAAAAAAAAAAAPT/AgAAAAAAAAAAAPX/AgAAAAAAAAAAAPb/AgAAAAAAAAAAAAYAAgAAAAAAAAABAPT/AgAAAAAAAAABAPX/AgAAAAAAAAABAPb/AgAAAAAAAAABAAYAAgAAAAAAAAACAPT/AgAAAAAAAAACAPX/AgAAAAAAAAACAPb/AgAAAAAAAAADAPT/AgAAAAAAAAADAPX/AgAAAAAAAAADAPb/AgAAAAAAAAAEAPT/AgAAAAAAAAAEAPX/AgAAAAAAAAAEAPb/AgAAAAAAAAAFAPT/AgAAAAAAAAAFAPX/AgAAAAAAAAAFAPb/AgAAAAAAAAAGAPT/AgAAAAAAAAAGAPX/AgAAAAAAAAAGAPb/AgAAAAAAAAAHAPT/AgAAAAAAAAAHAPX/AgAAAAAAAAAHAPb/AgAAAAAAAAAIAPT/AgAAAAAAAAAIAPX/AgAAAAAAAAAIAPb/AgAAAAAAAAAJAPT/AgAAAAAAAAAJAPX/AgAAAAAAAAAJAPb/AgAAAAAAAAAKAPT/AgAAAAAAAAAKAPX/AgAAAAAAAAAKAPb/AgAAAAAAAAALAPT/AgAAAAAAAAALAPX/AgAAAAAAAAALAPb/AgAAAAAAAAAMAPT/AgAAAAAAAAAMAPX/AgAAAAAAAAAMAPb/AgAAAAAAAAANAPT/AgAAAAAAAAANAPX/AgAAAAAAAAANAPb/AgAAAAAAAAA=")
+tile_map_data = PackedByteArray("AAAAAAAAAAAAAAAAAAD8//r/BgAAAAEAAAD8//v/BgAAAAIAAAD8//z/BQAAAAAAAAD8//3/BQAAAAEAAAD8//7/BQAAAAAAAAD8////BQAAAAEAAAD8/wAABQAAAAAAAAD8/wEABQAAAAEAAAD8/wIABQAAAAAAAAD9/wIABQABAAAAAAD9/wMABQABAAEAAAD9/wQABQABAAAAAAD+/wQAAAAAAAAAAAD//wQAAAABAAAAAAD//wUAAAABAAEAAAAAAAUAAAAAAAEAAAABAAUAAAABAAEAAAACAAUAAAAAAAEAAAAJAPf/BgACAAEAAAAIAPf/BgABAAEAAAAHAPf/BgABAAEAAAAGAPf/BgABAAEAAAAFAPf/BgABAAEAAAAEAPf/BgABAAEAAAADAPf/BgABAAEAAAACAPf/BgABAAEAAAABAPf/BgABAAEAAAAAAPf/BgABAAEAAAD///f/BgABAAEAAAD+//f/BgABAAEAAAD+//j/BgABAAEAAAD9//j/BgABAAEAAAD8//j/BgAAAAEAAAD8//n/BgAAAAEAAAAJAPj/BgACAAEAAAAIAPj/BgABAAEAAAAHAPj/BgABAAEAAAAGAPj/BgABAAEAAAAFAPj/BgABAAEAAAAEAPj/BgABAAEAAAADAPj/BgABAAEAAAACAPj/BgABAAEAAAABAPj/BgABAAEAAAAAAPj/BgABAAEAAAD///j/BgABAAEAAAD///n/BgABAAEAAAD+//n/BgABAAEAAAD9//n/BgABAAEAAAD9//r/BgABAAEAAAD9//v/BgABAAIAAAD9//z/BQABAAAAAAD9//3/BQABAAEAAAD9//7/BQABAAAAAAD9////BQABAAEAAAD9/wAABQABAAAAAAD9/wEABQABAAEAAAD+/wEAAAAAAAEAAAD+/wAAAAAAAAAAAAD+////AAAAAAEAAAD+//7/AAAAAAAAAAD+//3/AAAAAAEAAAD+//z/AAAAAAAAAAD+//v/BgABAAIAAAD+//r/BgABAAEAAAD///r/BgABAAEAAAD///v/BgABAAIAAAD///z/AAABAAAAAAD///3/AAABAAEAAAD///7/AAABAAAAAAD/////AAABAAEAAAD//wAAAAABAAAAAAD//wEAAAABAAEAAAD//wIAAAABAAAAAAD+/wIAAAAAAAAAAAD+/wMAAAAAAAEAAAD//wMAAAABAAEAAAAAAAMAAAAAAAEAAAAAAAIAAAAAAAAAAAAAAAEAAAAAAAEAAAABAAEAAAABAAEAAAABAAAAAAABAAAAAAABAP//AAABAAEAAAABAP7/AAABAAAAAAABAP3/AAABAAEAAAABAPz/AAABAAAAAAABAPv/BgABAAIAAAABAPr/BgABAAEAAAABAPn/BgABAAEAAAAAAPn/BgABAAEAAAAAAPr/BgABAAEAAAAAAPv/BgABAAIAAAAAAPz/AAAAAAAAAAAAAP3/AAAAAAEAAAAAAP7/AAAAAAAAAAAAAP//AAAAAAEAAAACAPn/BgABAAEAAAACAPr/BgABAAEAAAACAPv/BgABAAIAAAACAPz/AAAAAAAAAAACAP3/AAAAAAEAAAACAP7/AAAAAAAAAAACAP//AAAAAAEAAAACAAAAAAAAAAAAAAACAAEAAAAAAAEAAAACAAIAAAAAAAAAAAABAAIAAAABAAAAAAABAAMAAAABAAEAAAABAAQAAAABAAAAAAAAAAQAAAAAAAAAAAACAAQAAAAAAAAAAAACAAMAAAAAAAEAAAADAAMAAAABAAEAAAADAAIAAAABAAAAAAADAAEAAAABAAEAAAADAAAAAAABAAAAAAADAP//AAABAAEAAAADAP7/AAABAAAAAAADAPz/AAABAAAAAAADAPv/BgABAAIAAAADAPr/BgABAAEAAAADAPn/BgABAAEAAAAEAPn/BgABAAEAAAAEAPr/BgABAAEAAAAEAPv/BgABAAIAAAAEAPz/AAAAAAAAAAAEAP3/AAAAAAEAAAAEAP7/AAAAAAAAAAAEAP//AAAAAAEAAAAEAAAAAAAAAAAAAAAEAAEAAAAAAAEAAAAEAAIAAAAAAAAAAAAEAAMAAAAAAAEAAAAEAAQAAAAAAAAAAAADAAQAAAABAAAAAAADAAUAAAABAAEAAAAEAAUAAAAAAAEAAAAFAAUAAAABAAEAAAAFAAQAAAABAAAAAAAFAAMAAAABAAEAAAAFAAIAAAABAAAAAAAFAAEAAAABAAEAAAAFAAAAAAABAAAAAAAFAP//AAABAAEAAAAFAP7/AAABAAAAAAAFAP3/AAABAAEAAAAFAPz/AAABAAAAAAAFAPv/BgABAAIAAAAFAPr/BgABAAEAAAAFAPn/BgABAAEAAAAGAPn/BgABAAEAAAAGAPr/BgABAAEAAAAGAPv/BgABAAIAAAAGAPz/AAAAAAAAAAAGAP3/AAAAAAEAAAAGAP7/AAAAAAAAAAAGAP//AAAAAAEAAAAGAAAAAAAAAAAAAAAGAAEAAAAAAAEAAAAGAAIAAAAAAAAAAAAGAAQAAAAAAAAAAAAGAAUAAAAAAAEAAAAHAAUAAAABAAEAAAAHAAQAAAABAAAAAAAHAAMAAAABAAEAAAAHAAIAAAABAAAAAAAHAAEAAAABAAEAAAAHAAAAAAABAAAAAAAHAP//AAABAAEAAAAHAP7/AAABAAAAAAAHAP3/AAABAAEAAAAHAPz/AAABAAAAAAAHAPv/BgABAAIAAAAHAPr/BgABAAEAAAAHAPn/BgABAAEAAAAIAPn/BgABAAEAAAAIAPr/BgABAAEAAAAIAPv/BgABAAIAAAAIAPz/AQAAAAAAAAAIAP3/AQAAAAEAAAAIAP7/AQAAAAAAAAAIAP//AQAAAAEAAAAIAAAAAQAAAAAAAAAIAAEAAQAAAAEAAAAIAAIAAQAAAAAAAAAIAAMAAQAAAAEAAAAIAAQAAQAAAAAAAAAJAAUAAQABAAEAAAAJAAQAAQABAAAAAAAJAAMAAQABAAEAAAAJAAIAAQABAAAAAAAJAAEAAQABAAEAAAAJAAAAAQABAAAAAAAJAP//AQABAAEAAAAJAP7/AQABAAAAAAAJAP3/AQABAAEAAAAJAPz/AQABAAAAAAAJAPv/BgACAAIAAAAJAPr/BgACAAEAAAAJAPn/BgACAAEAAAD8//T/BgAAAAAAAAD8//X/BgAAAAEAAAD8//b/BgAAAAEAAAD8//f/BgAAAAEAAAD8/wMABQAAAAEAAAD9//T/BgABAAAAAAD9//X/BgABAAEAAAD9//b/BgABAAEAAAD9//f/BgABAAEAAAD+//T/BgABAAAAAAD+//X/BgABAAEAAAD+//b/BgABAAEAAAD+/wUAAAAAAAEAAAD///T/BgABAAAAAAD///X/BgABAAEAAAD///b/BgABAAEAAAAAAPT/BgABAAAAAAAAAPX/BgABAAEAAAAAAPb/BgABAAEAAAABAPT/BgABAAAAAAABAPX/BgABAAEAAAABAPb/BgABAAEAAAACAPT/BgABAAAAAAACAPX/BgABAAEAAAACAPb/BgABAAEAAAADAPT/BgABAAAAAAADAPX/BgABAAEAAAADAPb/BgABAAEAAAAEAPT/BgABAAAAAAAEAPX/BgABAAEAAAAEAPb/BgABAAEAAAAFAPT/BgABAAAAAAAFAPX/BgABAAEAAAAFAPb/BgABAAEAAAAGAPT/BgABAAAAAAAGAPX/BgABAAEAAAAGAPb/BgABAAEAAAAHAPT/BgABAAAAAAAHAPX/BgABAAEAAAAHAPb/BgABAAEAAAAIAPT/BgABAAAAAAAIAPX/BgABAAEAAAAIAPb/BgABAAEAAAAJAPT/BgACAAAAAAAJAPX/BgACAAEAAAAJAPb/BgACAAEAAAADAP3/AAABAAEAAAAGAAMAAAAAAAEAAAAIAAUAAQAAAAEAAAAIAAYAAwAAAAAAAAAIAAcAAwAAAAEAAAAJAAYAAwABAAAAAAAJAAcAAwABAAEAAAAGAAYAAgAAAAAAAAAGAAcAAgAAAAEAAAAHAAYAAgABAAAAAAAHAAcAAgABAAEAAAAEAAYAAgAAAAAAAAAEAAcAAgAAAAEAAAAFAAYAAgABAAAAAAAFAAcAAgABAAEAAAACAAYAAgAAAAAAAAACAAcAAgAAAAEAAAADAAYAAgABAAAAAAADAAcAAgABAAEAAAAAAAYAAgAAAAAAAAAAAAcAAgAAAAEAAAABAAYAAgABAAAAAAABAAcAAgABAAEAAAD+/wYAAgAAAAAAAAD+/wcAAgAAAAEAAAD//wYAAgABAAAAAAD//wcAAgABAAEAAAD9/wcABAABAAEAAAD8/wYABAAAAAAAAAD8/wUABQAAAAEAAAD9/wUABQABAAEAAAD9/wYABAABAAAAAAD8/wQABQAAAAAAAAD8/wcABAAAAAEAAAA=")
 tile_set = SubResource("TileSet_n2ldf")
-
-[node name="npcZuccheraio" parent="." instance=ExtResource("6_eyqym")]
-position = Vector2(439, -741)
-scale = Vector2(2, 2)
-nome_personaggio = "Mario Zucche"
-animazioni_personalizzate = SubResource("SpriteFrames_eb35g")
-risorsa_dialogo = ExtResource("7_c7a8u")
 
 [node name="tappetoUscita" type="Area2D" parent="."]
 z_index = -1
-position = Vector2(-161, 565)
+position = Vector2(-209, 783)
+rotation = 1.5708
 script = ExtResource("3_c7a8u")
 scena_destinazione = "uid://b150yn4bnqned"
 posizione_arrivo = Vector2(-9932, -3454)
@@ -72,13 +298,95 @@ uscita_automatica = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="tappetoUscita"]
 position = Vector2(43, -28)
-rotation = 0.907571
+rotation = 1.5708
 shape = SubResource("RectangleShape2D_pqenh")
 
 [node name="Sprite2D" type="Sprite2D" parent="tappetoUscita"]
 position = Vector2(48, -22)
-rotation = 0.907571
-scale = Vector2(0.682676, 0.914832)
-texture = ExtResource("7_csjxo")
+rotation = 1.5708
+scale = Vector2(2.15, 2.15)
+texture = ExtResource("9_g5j77")
 
 [node name="FadeAnimation" parent="." instance=ExtResource("5_c7a8u")]
+
+[node name="mobiliMario" type="StaticBody2D" parent="."]
+position = Vector2(231, -521)
+
+[node name="primameta" type="Sprite2D" parent="mobiliMario"]
+position = Vector2(129, 130)
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("5_csjxo")
+
+[node name="npcZuccheraio" parent="mobiliMario" instance=ExtResource("6_eyqym")]
+position = Vector2(25, 362)
+scale = Vector2(2, 2)
+collision_layer = 3
+nome_personaggio = "Mario Zucche"
+animazioni_personalizzate = SubResource("SpriteFrames_eb35g")
+risorsa_dialogo = ExtResource("7_c7a8u")
+
+[node name="secondameta" type="Sprite2D" parent="mobiliMario"]
+position = Vector2(131, 147)
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("9_e7gqj")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="mobiliMario"]
+polygon = PackedVector2Array(595, 107, 601, 524, -595, 532, -597, 371, -642, 375, -646, -178, 361, -178, 361, -266, 514, -263, 514, -182, 599, -180, 608, -486, 896, -489, 931, -480, 929, 175, 613, 179, -347, 169, -349, 217, 227, 214, 230, 104)
+
+[node name="zonaCollisioni" type="StaticBody2D" parent="."]
+visible = false
+
+[node name="CollisionShape2D" type="CollisionPolygon2D" parent="zonaCollisioni"]
+polygon = PackedVector2Array(-456, -498, -498, -502, -498, 1000, 1254, 1000, 1251, -501, 1092, -501, 1098, 951, -375, 948, -376, -564, -495, -559, -498, -525, 1245, -528, 1250, -1501, -501, -1503, -498, -559, -498, -525, -499, -502)
+
+[node name="scaffali" type="Sprite2D" parent="."]
+position = Vector2(403, -851)
+scale = Vector2(2, 2)
+texture = ExtResource("17_ni5a3")
+
+[node name="OggettoBarili" type="Area2D" parent="."]
+position = Vector2(964, 432)
+collision_layer = 2
+script = ExtResource("18_1r42n")
+id_dialogo = "barili_zucchero"
+metadata/_custom_type_script = "uid://bo04mi104046n"
+
+[node name="barile3" type="StaticBody2D" parent="OggettoBarili"]
+position = Vector2(-7, 64)
+scale = Vector2(2, 2)
+
+[node name="Sprite2D" type="Sprite2D" parent="OggettoBarili/barile3"]
+position = Vector2(-42, 1.5)
+texture = ExtResource("10_e7gqj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="OggettoBarili/barile3"]
+position = Vector2(4.5, 31.5)
+shape = SubResource("CapsuleShape2D_nxjwt")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="OggettoBarili"]
+position = Vector2(6.5, 158.5)
+shape = SubResource("CapsuleShape2D_nxjwt")
+
+[node name="barile" type="StaticBody2D" parent="OggettoBarili"]
+position = Vector2(145, 68)
+scale = Vector2(2, 2)
+
+[node name="Sprite2D" type="Sprite2D" parent="OggettoBarili/barile"]
+position = Vector2(-26, 0.5)
+texture = ExtResource("10_e7gqj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="OggettoBarili/barile"]
+position = Vector2(-17, 41)
+shape = SubResource("CapsuleShape2D_eyqym")
+
+[node name="barile2" type="StaticBody2D" parent="OggettoBarili"]
+position = Vector2(145, 68)
+scale = Vector2(2, 2)
+
+[node name="Sprite2D" type="Sprite2D" parent="OggettoBarili/barile2"]
+position = Vector2(-71, 17)
+texture = ExtResource("10_e7gqj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="OggettoBarili/barile2"]
+position = Vector2(-139, 30.5)
+shape = SubResource("CapsuleShape2D_eb35g")

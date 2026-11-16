@@ -34,6 +34,7 @@ Viola Frutta: Ciao caro, benvenuto! Come va? Ho sentito che stai aprendo la banc
 ~ lunedi_1_freddo
 Tu: Risparmiati le chiacchiere, dammi solo la frutta che devo lavorare e non ho tempo da perdere.
 set StatoGioco.resilienza -= 20
+
 set StatoGioco.trueGoodEndingViola = false
 if StatoGioco.spendi(17.70)
 	Viola Frutta: Oh... scusami tanto, figliolo. Volevo soltanto farti sentire il benvenuto... Ti peso subito le cassette, ecco qui. Buona giornata e buon lavoro per la tua bancarella.
@@ -56,6 +57,10 @@ do StatoGioco.segna_ascoltato("Fruttaia")
 => END
 
 ~ giovedi_1
+if StatoGioco.ha_mele == false
+	Viola Frutta: Oh, figliolo... sei tornato a trovarmi. Mi dispiace tanto che lunedì tu non sia riuscito a prendere la frutta. Se non trovi un'alternativa per domani, il tuo banco al mercato resterà vuoto...
+	do StatoGioco.segna_ascoltato("Fruttaia")
+	=> END
 if StatoGioco.scelta_fruttaia == "giovedi_1_malign"
 	=> giovedi_1_malign
 else
@@ -69,6 +74,7 @@ Viola Frutta: Oh ciao... ti sei calmato un po' rispetto a lunedì, figliolo? So 
 ~ giovedi_1_malign_rifiuta
 Tu: Fatti gli affari tuoi, non ho bisogno della tua pietà né delle tue prediche.
 set StatoGioco.resilienza -= 25
+
 set StatoGioco.trueGoodEndingViola = false
 Viola Frutta: Non era affatto pietà, credimi... volevo solo tenderti una mano. Mi piange il cuore vederti così pieno di rabbia. Non ti disturberò più, promesso.
 set StatoGioco.scelta_fruttaia = "lunedi_2_rosso"
@@ -90,6 +96,7 @@ Viola Frutta: Ciao caro! Che bello rivederti! Sei passato a fare due chiacchiere
 ~ giovedi_1_benign_respingi
 Tu: Non allargarti troppo vecchia, sono passato solo a controllare i prezzi, non siamo amici.
 set StatoGioco.resilienza -= 20
+
 set StatoGioco.trueGoodEndingViola = false
 Viola Frutta: Vecchia?... Mi dispiace, credevo che fossimo in sintonia l'altro giorno. Non volevo sembrarti invadente, stavo solo cercando di essere gentile.
 set StatoGioco.scelta_fruttaia = "lunedi_2_giallo"
@@ -119,6 +126,7 @@ Viola Frutta: Buongiorno... Ecco le tue cassette per questa settimana. Sono 17 e
 ~ lunedi_2_rosso_umilia
 Tu: Muoviti a darmi il resto, sei lenta e mi fai perdere solo tempo prezioso.
 set StatoGioco.resilienza -= 25
+
 set StatoGioco.trueGoodEndingViola = false
 if StatoGioco.spendi(17.70)
 	Viola Frutta: Faccio... faccio subito, perdonami. Le mani alla mia età non sono più quelle di una volta... Ecco a te, scusa ancora.
@@ -148,6 +156,7 @@ Viola Frutta: Buongiorno ragazzo mio. Ti ho messo da parte la frutta per il sidr
 ~ lunedi_2_giallo_attacca
 Tu: Potevano andare meglio se in questo paese non foste tutti così impiccioni. Dammi la roba.
 set StatoGioco.resilienza -= 20
+
 set StatoGioco.trueGoodEndingViola = false
 if StatoGioco.spendi(17.70)
 	Viola Frutta: Mi dispiace tanto che tu veda solo cattiveria attorno a te... Io ti ho solo chiesto come andava. Ecco la tua frutta, spero che le cose migliorino.
@@ -177,6 +186,7 @@ Viola Frutta: Buongiorno caro! Ho sentito un profumino meraviglioso provenire da
 ~ lunedi_2_verde_sbuffa
 Tu: Smettila di trattarmi come un ragazzino, pensa solo a pesare bene la merce.
 set StatoGioco.resilienza -= 20
+
 set StatoGioco.trueGoodEndingViola = false
 if StatoGioco.spendi(17.70)
 	Viola Frutta: Scusami... volevo solo farti un complimento per il tuo lavoro. Ti lascio subito le cassette sul banco, buona giornata.
@@ -199,6 +209,10 @@ do StatoGioco.segna_ascoltato("Fruttaia")
 => END
 
 ~ giovedi_2
+if StatoGioco.ha_mele == false
+	Viola Frutta: Ciao caro... so che questa settimana non hai potuto comprare le scorte. Senza frutta, domani il tuo mercato non andrà bene. Fatti forza.
+	do StatoGioco.segna_ascoltato("Fruttaia")
+	=> END
 if StatoGioco.scelta_fruttaia == "giovedi_2_sinistra"
 	=> giovedi_2_sinistra
 elif StatoGioco.scelta_fruttaia == "giovedi_2_centro_sinistra"
@@ -216,6 +230,7 @@ Viola Frutta: Senti ragazzo... io ho sempre cercato di volerti bene, ma tu mi tr
 ~ giovedi_2_sinistra_attacca
 Tu: Non me ne frega niente dei tuoi lamenti, vedi di non rompermi le scatole.
 set StatoGioco.resilienza -= 25
+
 set StatoGioco.trueGoodEndingViola = false
 Viola Frutta: Che pena mi fa vedere tutta questa cattiveria in un ragazzo così giovane... Non ti dirò più nulla, vai pure per la tua strada.
 set StatoGioco.scelta_fruttaia = "lunedi_3_rosso"
@@ -237,6 +252,7 @@ Viola Frutta: Ciao Osammà. Tutto pronto per domani? Spero che oggi sia una gior
 ~ giovedi_2_centro_sinistra_ostile
 Tu: Sarà serena solo se eviti di farmi domande inutili.
 set StatoGioco.resilienza -= 25
+
 set StatoGioco.trueGoodEndingViola = false
 Viola Frutta: ... Mi dispiace averti disturbato. Non dirò più una parola, stai tranquillo.
 set StatoGioco.scelta_fruttaia = "lunedi_3_rosso"
@@ -258,6 +274,7 @@ Viola Frutta: Ciao caro, come procede la settimana? A volte ti vedo così pensie
 ~ giovedi_2_centro_destra_taglia
 Tu: Non sono affari che ti riguardano, pensa alle tue mele.
 set StatoGioco.resilienza -= 20
+
 set StatoGioco.trueGoodEndingViola = false
 Viola Frutta: Hai ragione, non volevo ficcare il naso dove non mi compete... Ti lascio alle tue commissioni, scusami ancora.
 set StatoGioco.scelta_fruttaia = "lunedi_3_giallo"
@@ -279,6 +296,7 @@ Viola Frutta: Ciao caro! Ti ho tenuto da parte uno spicchio di mela super dolce 
 ~ giovedi_2_destra_rifiuta
 Tu: Basta con queste smancerie, mi stai dando sui nervi con tutta questa confidenza!
 set StatoGioco.resilienza -= 20
+
 set StatoGioco.trueGoodEndingViola = false
 Viola Frutta: Oh... scusami tanto, volevo solo offrirti un pezzettino di mela. Non c'era malizia, davvero... Ti lascio tranquillo.
 set StatoGioco.scelta_fruttaia = "lunedi_3_verde"
@@ -308,6 +326,7 @@ Viola Frutta: ... Buongiorno...
 ~ lunedi_3_rosso_schernisci
 Tu: Che c'è, hai perso la lingua adesso? Meglio così, almeno non ti sento fiatare.
 set StatoGioco.resilienza -= 25
+
 set StatoGioco.trueGoodEndingViola = false
 if StatoGioco.spendi(17.70)
 	Viola Frutta: ... Il silenzio fa meno male delle parole cattive, ragazzo mio. Ecco la tua frutta... spero solo che prima o poi ti accorgerai di quanto dolore lasci in giro.
@@ -337,6 +356,7 @@ Viola Frutta: Ehm... buongiorno Osammà. A dire il vero non so più come trattar
 ~ lunedi_3_giallo_attacca
 Tu: Trattami da cliente e basta, senza fare la finta buonista!
 set StatoGioco.resilienza -= 20
+
 set StatoGioco.trueGoodEndingViola = false
 if StatoGioco.spendi(17.70)
 	Viola Frutta: Finta buonista?... Perché pensi questo di me, figliolo? Io non fingo mai l'affetto... Mi spezza il cuore sapere che vedi del marcio anche dove c'è solo sincerità.
@@ -386,6 +406,10 @@ do StatoGioco.segna_ascoltato("Fruttaia")
 => END
 
 ~ giovedi_3
+if StatoGioco.ha_mele == false
+	Viola Frutta: Ciao caro... so che questa settimana non hai potuto comprare le scorte. Senza frutta, domani il tuo mercato non andrà bene. Fatti forza.
+	do StatoGioco.segna_ascoltato("Fruttaia")
+	=> END
 if StatoGioco.scelta_fruttaia == "giovedi_3_sinistra"
 	=> giovedi_3_sinistra
 elif StatoGioco.scelta_fruttaia == "giovedi_3_centro"
@@ -401,6 +425,7 @@ Viola Frutta: Vabbè, ciao Osammà... Sei entrato per la frutta o per altro? Spe
 ~ giovedi_3_sinistra_liquida
 Tu: Pensa al tuo di lavoro e lasciami in pace.
 set StatoGioco.resilienza -= 25
+
 set StatoGioco.trueGoodEndingViola = false
 Viola Frutta: ... Non c'era bisogno di rispondermi così. Volevo solo accertarmi che la bancarella andasse bene. Non ti dirò più una parola, stai tranquillo.
 set StatoGioco.scelta_fruttaia = "lunedi_4_rosso"
@@ -423,8 +448,9 @@ Viola Frutta: Sei proprio lunatico, ragazzo mio... un giorno sembri un pezzo di 
 ~ giovedi_3_centro_rabbia
 Tu: Io non sono affatto lunatico, sei tu che sei insopportabile!
 set StatoGioco.resilienza -= 20
+
 set StatoGioco.trueGoodEndingViola = false
-Viola Frutta: Insopportabile?... Ti ho solo teso una mano e aperto la mia bottega fin dal primo giorno. Mi fa davvero male sentire queste parole dopo tutto l'impegno che ci ho messo per accoglierti.
+Viola Frutta: Insopportabile?... Ti ho solo teso una mano e aperto il mio negozio fin dal primo giorno. Mi fa davvero male sentire queste parole dopo tutto l'impegno che ci ho messo per accoglierti.
 set StatoGioco.scelta_fruttaia = "lunedi_4_rosso"
 do StatoGioco.segna_ascoltato("Fruttaia")
 => END
@@ -437,13 +463,14 @@ do StatoGioco.segna_ascoltato("Fruttaia")
 => END
 
 ~ giovedi_3_destra
-Viola Frutta: Ciao tesoro! Sei passato qui in bottega per fare due chiacchiere? Ricordati di riposarti un po' prima di domani, che ti vedo lavorare sodo dalla mattina alla sera!
+Viola Frutta: Ciao tesoro! Sei passato qui in negozio per fare due chiacchiere? Ricordati di riposarti un po' prima di domani, che ti vedo lavorare sodo dalla mattina alla sera!
 - Accetta con affetto => giovedi_3_destra_accetta
 - Prova a rifiutare con durezza => giovedi_3_destra_rifiuta
 
 ~ giovedi_3_destra_rifiuta
 Tu: Dai, ti ho già detto di smetterla di trattarmi come un bambino...
 set StatoGioco.resilienza -= 5
+
 set StatoGioco.trueGoodEndingViola = false
 Viola Frutta: Hai ragione, scusami tanto... A volte dimentico che sei un uomo fatto e finito e non un ragazzino. Non volevo soffocarti con le mie premure, vai pure sereno al tuo lavoro.
 set StatoGioco.scelta_fruttaia = "lunedi_4_verde"
@@ -494,6 +521,10 @@ do StatoGioco.segna_ascoltato("Fruttaia")
 => END
 
 ~ giovedi_4
+if StatoGioco.ha_mele == false
+	Viola Frutta: Ciao caro... so che questa settimana non hai potuto comprare le scorte. Senza frutta, domani il tuo mercato non andrà bene. Fatti forza.
+	do StatoGioco.segna_ascoltato("Fruttaia")
+	=> END
 if StatoGioco.scelta_fruttaia == "giovedi_4_rosso"
 	=> giovedi_4_rosso
 else
@@ -508,6 +539,6 @@ do StatoGioco.segna_ascoltato("Fruttaia")
 if StatoGioco.trueGoodEndingViola == true
 	Viola Frutta: Sei sempre stato buono, gentile e rispettoso con me fin dal primo giorno, tesoro mio. Per me ormai sei come uno di famiglia, e questo mercato è fortunato ad avere un ragazzo così in gamba e perbene!
 else
-	Viola Frutta: Qualche volta sei stato un po' brusco e sulle difensive, lo so bene che la vita non fa sconti e che la fatica si fa sentire... ma ti perdono di cuore, ragazzo mio. So che in fondo hai un animo buono, e per me sei sempre il benvenuto qui in bottega!
+	Viola Frutta: Qualche volta sei stato un po' brusco e sulle difensive, lo so bene che la vita non fa sconti e che la fatica si fa sentire... ma ti perdono di cuore, ragazzo mio. So che in fondo hai un animo buono, e per me sei sempre il benvenuto qui in negozio!
 do StatoGioco.segna_ascoltato("Fruttaia")
 => END

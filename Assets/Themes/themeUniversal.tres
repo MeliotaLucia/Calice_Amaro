@@ -1,6 +1,7 @@
-[gd_resource type="Theme" load_steps=11 format=3 uid="uid://bm45p4vmb15sl"]
+[gd_resource type="Theme" load_steps=17 format=3 uid="uid://bm45p4vmb15sl"]
 
 [ext_resource type="FontFile" uid="uid://bxaa57fjs80cn" path="res://Assets/Fonts/Stylish-Regular.ttf" id="1_sd1x0"]
+[ext_resource type="Texture2D" uid="uid://c4wlkr7uouvx8" path="res://Assets/Images/Decorations/mela.png" id="2_xxj32"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nqk1f"]
 bg_color = Color(0.529412, 0.0392157, 0.0196078, 1)
@@ -33,6 +34,10 @@ spacing_space = 1
 spacing_bottom = -5
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sd1x0"]
+content_margin_left = 5.0
+content_margin_top = 5.0
+content_margin_right = 5.0
+content_margin_bottom = 5.0
 bg_color = Color(0.529412, 0.0392157, 0.0196078, 1)
 border_width_left = 3
 border_width_top = 3
@@ -50,6 +55,10 @@ expand_margin_right = 5.0
 expand_margin_bottom = 5.0
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xxj32"]
+content_margin_left = 5.0
+content_margin_top = 5.0
+content_margin_right = 5.0
+content_margin_bottom = 5.0
 bg_color = Color(0.529412, 0.0392157, 0.0196078, 1)
 border_width_left = 5
 border_width_top = 5
@@ -66,6 +75,10 @@ expand_margin_right = 5.0
 expand_margin_bottom = 5.0
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nbiog"]
+content_margin_left = 5.0
+content_margin_top = 5.0
+content_margin_right = 5.0
+content_margin_bottom = 5.0
 bg_color = Color(0.529412, 0.0392157, 0.0196078, 1)
 border_width_left = 5
 border_width_top = 5
@@ -82,6 +95,10 @@ expand_margin_right = 5.0
 expand_margin_bottom = 5.0
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_62mwt"]
+content_margin_left = 5.0
+content_margin_top = 5.0
+content_margin_right = 5.0
+content_margin_bottom = 5.0
 bg_color = Color(0.529412, 0.0392157, 0.0196078, 1)
 border_width_left = 3
 border_width_top = 3
@@ -98,6 +115,10 @@ expand_margin_right = 5.0
 expand_margin_bottom = 5.0
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tqbti"]
+content_margin_left = 5.0
+content_margin_top = 5.0
+content_margin_right = 5.0
+content_margin_bottom = 5.0
 bg_color = Color(0.529412, 0.0392157, 0.0196078, 1)
 border_width_left = 3
 border_width_top = 3
@@ -113,6 +134,12 @@ expand_margin_top = 5.0
 expand_margin_right = 5.0
 expand_margin_bottom = 5.0
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nb8in"]
+bg_color = Color(0.529412, 0.0392157, 0.0196078, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hxy77"]
+bg_color = Color(0.529412, 0.0392157, 0.0196078, 1)
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3k7o3"]
 bg_color = Color(0.968627, 0.788235, 0.494118, 1)
 border_width_left = 5
@@ -125,6 +152,25 @@ corner_radius_top_left = 10
 corner_radius_top_right = 10
 corner_radius_bottom_right = 10
 corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_d4s7t"]
+bg_color = Color(0.727633, 0.072588, 0.0407384, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ghe6f"]
+bg_color = Color(0.529412, 0.0392157, 0.0196078, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="FontVariation" id="FontVariation_nbiog"]
+base_font = ExtResource("1_sd1x0")
+variation_embolden = 1.0
+spacing_glyph = 2
 
 [resource]
 AcceptDialog/colors/title_color = Color(1, 1, 1, 1)
@@ -139,9 +185,24 @@ Button/styles/focus = SubResource("StyleBoxFlat_xxj32")
 Button/styles/hover = SubResource("StyleBoxFlat_nbiog")
 Button/styles/normal = SubResource("StyleBoxFlat_62mwt")
 Button/styles/pressed = SubResource("StyleBoxFlat_tqbti")
+HSlider/icons/grabber = ExtResource("2_xxj32")
+HSlider/icons/grabber_highlight = ExtResource("2_xxj32")
+HSlider/styles/grabber_area = SubResource("StyleBoxFlat_nb8in")
+HSlider/styles/grabber_area_highlight = SubResource("StyleBoxFlat_hxy77")
 Label/colors/font_color = Color(0, 0, 0, 1)
 Label/font_sizes/font_size = 20
 Label/fonts/font = ExtResource("1_sd1x0")
 PanelContainer/styles/panel = SubResource("StyleBoxFlat_3k7o3")
+PopupMenu/colors/font_color = Color(1, 1, 1, 1)
+PopupMenu/colors/font_hover_color = Color(0.133333, 0.694118, 0.298039, 1)
+PopupMenu/constants/v_separation = 8
+PopupMenu/font_sizes/font_size = 20
+PopupMenu/fonts/font = ExtResource("1_sd1x0")
+PopupMenu/styles/hover = SubResource("StyleBoxFlat_d4s7t")
+PopupMenu/styles/panel = SubResource("StyleBoxFlat_ghe6f")
+RichTextLabel/constants/line_separation = 3
+RichTextLabel/font_sizes/bold_font_size = 22
+RichTextLabel/fonts/bold_font = SubResource("FontVariation_nbiog")
+RichTextLabel/fonts/normal_font = ExtResource("1_sd1x0")
 Window/colors/title_color = Color(0.875, 0.875, 0.875, 1)
 Window/fonts/title_font = ExtResource("1_sd1x0")

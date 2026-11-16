@@ -1,5 +1,7 @@
 extends StaticBody2D
 
+@onready var sprite_coperta: Sprite2D = $"../zonaCopera/coperta"
+
 var popup_blocco: AcceptDialog
 var popup_scelta: ConfirmationDialog
 var tema_personale = load("res://Assets/Themes/themeUniversal.tres")
@@ -70,14 +72,16 @@ func esegui_sonno() -> void:
 	
 	var era_domenica = StatoGioco.ottieni_momento_attuale().begins_with("DOMENICA")
 	StatoGioco.interfaccia_bloccata = true
+	GestoreAudio.riproduci_musica(GestoreAudio.dorme)
 	$SonnoAnimation.start()
 	await $SonnoAnimation.meta_sonno_raggiunta
 	if era_domenica:
 		if StatoGioco.settimana_corrente == StatoGioco.Settimana.QUARTA:
-			StatoGioco.avvia_finale_buono()
+			get_tree().paused = false
+			StatoGioco.avvia_finale()
 			return
 		get_tree().paused = false
-		get_tree().change_scene_to_file("res://Scenes/RiepilogoSettimana.tscn")
+		get_tree().change_scene_to_file("res://Scenes/riepilogoSettimana.tscn")
 		return
 	
 	StatoGioco.personaggi_ascoltati_oggi.clear()
@@ -88,5 +92,13 @@ func esegui_sonno() -> void:
 	$SonnoAnimation.svegliati()
 	StatoGioco.interfaccia_bloccata = false
 	await $SonnoAnimation.risveglio_completato
-	
+	GestoreAudio.riproduci_musica(GestoreAudio.gameplay)
 	get_tree().paused = false
+
+func _on_zona_copera_body_entered(body: Node2D) -> void:
+	if body.name == "Osamma" or body.is_in_group("player"): 
+		sprite_coperta.z_index = 10
+
+func _on_zona_copera_body_exited(body: Node2D) -> void:
+	if body.name == "Osamma" or body.is_in_group("player"):
+		sprite_coperta.z_index = 0

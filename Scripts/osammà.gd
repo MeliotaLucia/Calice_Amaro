@@ -5,7 +5,6 @@ extends CharacterBody2D
 @onready var camera_2d: Camera2D = $Camera2D
 @onready var indicatore_tasto: Label = $IndicatoreTasto
 
-const SCENA_GAME_OVER = preload("res://Scenes/gameOver.tscn")
 var SPEED = 1500.0
 var correndo: bool = false
 var last_direction: Vector2 = Vector2.DOWN
@@ -16,6 +15,10 @@ var sta_parlando: bool = false
 var npc_con_cui_sto_parlando: Node2D = null
 var limite_min: Vector2 = Vector2(-INF, -INF)
 var limite_max: Vector2 = Vector2(INF, INF)
+var layer_mappa: Array[TileMapLayer] = []
+var tempo_passo: float = 0.0
+const RITARDO_PASSO = 0.35 #serve per velocizzare o rallentare i passi
+const SCENA_GAME_OVER = preload("res://Scenes/gameOver.tscn")
 
 func sta_correndo(corre: bool) -> int:
 	if corre:
@@ -124,12 +127,17 @@ func process_movement() -> void:
 		update_chat_box_offset()
 	else:
 		velocity = Vector2.ZERO
-
+		
 func process_animation() -> void:
 	if velocity != Vector2.ZERO: # non è fermo 
 		play_animation("run", last_direction)
+		tempo_passo -= get_process_delta_time()
+		if tempo_passo <= 0:
+			suona_passo()
+			tempo_passo = RITARDO_PASSO / (1.5 if correndo else 1.0) 
 	else:
 		play_animation("idle", last_direction)
+		tempo_passo = 0.0
 
 func play_animation(prefix: String, direction: Vector2) -> void:
 	if abs(direction.x) > abs(direction.y):
@@ -201,9 +209,19 @@ func _on_chat_box_body_entered(body: Node2D) -> void:
 		"npc":
 			if not npc_vicini.has(body):
 				npc_vicini.append(body)
-		"letto", "casa", "bancarella":
+		"letto", "casa", "bancarella","oggetto":
 			if not objects.has(body):
 				objects.append(body)
+
+func _on_chat_box_area_entered(area: Area2D) -> void:
+	if area.name.to_lower().begins_with("oggetto"):
+		if not objects.has(area):
+			objects.append(area)
+
+func _on_chat_box_area_exited(area: Area2D) -> void:
+	if area.name.to_lower().begins_with("oggetto"):
+		if objects.has(area):
+			objects.erase(area)
 
 func smistaElementi(nome: String) -> String:
 	var nome_min = nome.to_lower()
@@ -215,6 +233,8 @@ func smistaElementi(nome: String) -> String:
 		return "letto"
 	elif nome_min.begins_with("bancarella"):
 		return "bancarella"
+	elif nome_min.begins_with("oggetto"): 
+		return "oggetto"
 	else:
 		return ""
 
@@ -226,7 +246,7 @@ func _on_chat_box_body_exited(body: Node2D) -> void:
 		"npc":
 			if npc_vicini.has(body):
 				npc_vicini.erase(body)
-		"letto", "casa", "bancarella":
+		"letto", "casa", "bancarella", "oggetto":
 			if objects.has(body):
 				objects.erase(body)
 
@@ -270,6 +290,7 @@ func _on_dialogo_finito(_resource: DialogueResource) -> void:
 		npc_con_cui_sto_parlando = null
 
 func avvia_crisi_emotiva() -> void:
+	GestoreAudio.ferma_musica()
 	sta_parlando = true
 	velocity = Vector2.ZERO
 	set_physics_process(false)
@@ -309,54 +330,104 @@ func gestisci_indicatore() -> void:
 			tasto_parla = "(Y)"
 			tasto_interagisci = "(B)"
 	
+	var aree_vicine = chat_box.get_overlapping_areas()
+	
 	if npc_vicini.size() > 0:
 		target = npc_vicini[0]
+		if target.name.to_lower() == "chatbox" and target.owner != null:
+			target = target.owner
 		testo_tasto = tasto_parla + " - Parla"
-	elif objects.size() > 0:
-		target = objects[0]
+		
+	elif aree_vicine.size() > 0 or objects.size() > 0:
+		if aree_vicine.size() > 0:
+			target = aree_vicine[0]
+		else:
+			target = objects[0]
+			
+		if (target.name.to_lower() == "porta" or target.name.to_lower() == "entrata") and target.get_parent() != null:
+			target = target.get_parent()
+			
 		if target.name.begins_with("casa"):
 			testo_tasto = tasto_interagisci + " - Entra"
 		elif target.name.begins_with("letto"):
 			testo_tasto = tasto_interagisci + " - Dormi"
 		elif target.name.begins_with("Bancarella"):
 			testo_tasto = tasto_interagisci + " - Vendi"
+		elif target.name.to_lower().begins_with("oggetto"):
+			testo_tasto = tasto_interagisci + " - Esamina"
 		
 	if target != null and not sta_parlando:
 		indicatore_tasto.text = testo_tasto
+		indicatore_tasto.reset_size()
 		indicatore_tasto.show()
-		var altezza_indicatore: int = 0
-		var centrezza_indicatore: int = 0
+		
+		var altezza_indicatore: int = -580 
 		if target.name.begins_with("Bancarella"):
 			altezza_indicatore = -500
-			centrezza_indicatore = -120
 		elif target.name.begins_with("casa"):
 			altezza_indicatore = -260
-			centrezza_indicatore = -120
 		elif target.name.begins_with("letto"):
-			altezza_indicatore = -350
-			centrezza_indicatore = -150
-		else:
-			altezza_indicatore = -580
-			centrezza_indicatore = -150
-		# Il moltiplicatore 0.005 cambia la velocità, il 5.0 cambia l'altezza
+			altezza_indicatore = -550
+		elif target.name.to_lower().begins_with("oggetto"):
+			altezza_indicatore = -300
+		var offset_x = -(indicatore_tasto.size.x / 2.0)
 		var offset_y = altezza_indicatore + sin(Time.get_ticks_msec() * 0.005) * 5.0
-		indicatore_tasto.global_position = target.global_position + Vector2(centrezza_indicatore, offset_y)
+		
+		indicatore_tasto.global_position = target.global_position + Vector2(offset_x, offset_y)
 	else:
 		indicatore_tasto.hide()
 
-#func aggiorna_outfit() -> void:
-#	var percorso_frames = ""
-#	match StatoGioco.outfit_corrente:
-#		"uno": percorso_frames = "res://Resources/osamma_uno.tres"
-#		"due": percorso_frames = "res://Resources/osamma_due.tres"
-#		"tre": percorso_frames = "res://Resources/osamma_tre.tres"
-#		"quattro": percorso_frames = "res://Resources/osamma_quattro.tres"
-#	if ResourceLoader.exists(percorso_frames):
-#		animatedSprite2D.sprite_frames = load(percorso_frames)
-
 func aggiorna_outfit() -> void:
+	var percorso_frames = ""
 	match StatoGioco.outfit_corrente:
-		"uno": animatedSprite2D.modulate = Color.WHITE
-		"due": animatedSprite2D.modulate = Color(0.5, 1.0, 0.5)
-		"tre": animatedSprite2D.modulate = Color(0.5, 0.5, 1.0)
-		"quattro": animatedSprite2D.modulate = Color(1.0, 0.5, 0.5)
+		"uno": percorso_frames = "res://Assets/Themes/osamma_uno.tres"
+		"due": percorso_frames = "res://Assets/Themes/osamma_due.tres"
+		"tre": percorso_frames = "res://Assets/Themes/osamma_tre.tres"
+		"quattro": percorso_frames = "res://Assets/Themes/osamma_quattro.tres"
+		
+	if ResourceLoader.exists(percorso_frames):
+		animatedSprite2D.sprite_frames = load(percorso_frames)
+		play_animation("idle", last_direction)
+	else:
+		printerr("Impossibile caricare l'outfit di Osammà: ", percorso_frames)
+
+func _aggiorna_layer_mappa() -> void:
+	layer_mappa.clear()
+	if get_parent():
+		for figlio in get_parent().get_children():
+			_cerca_tilemap_ricorsivo(figlio)
+
+func _cerca_tilemap_ricorsivo(nodo: Node) -> void:
+	if nodo is TileMapLayer:
+		layer_mappa.append(nodo)
+	for figlio in nodo.get_children():
+		_cerca_tilemap_ricorsivo(figlio)
+
+func ottieni_terreno_attuale() -> String:
+	layer_mappa = layer_mappa.filter(func(layer): return is_instance_valid(layer))
+	if layer_mappa.is_empty():
+		_aggiorna_layer_mappa()
+		layer_mappa = layer_mappa.filter(func(layer): return is_instance_valid(layer))
+	var posizione_piedi = global_position
+	for i in range(layer_mappa.size() - 1, -1, -1):
+		var layer = layer_mappa[i]
+		if is_instance_valid(layer): 
+			var tile_pos = layer.local_to_map(layer.to_local(posizione_piedi))
+			var tile_data = layer.get_cell_tile_data(tile_pos)
+			if tile_data:
+				var terreno = tile_data.get_custom_data("tipo_pavimento")
+				if terreno and terreno != "":
+					return terreno
+	return "pietra"
+
+func suona_passo() -> void:
+	var terreno = ottieni_terreno_attuale()
+	match terreno:
+		"legno":
+			GestoreAudio.riproduci_effetto(GestoreAudio.walkWood)
+		"erba":
+			GestoreAudio.riproduci_effetto(GestoreAudio.walkGrass)
+		"mattonella":
+			GestoreAudio.riproduci_effetto(GestoreAudio.walkTile)
+		"pietra", _:
+			GestoreAudio.riproduci_effetto(GestoreAudio.walkRock)

@@ -1,6 +1,5 @@
-[gd_scene load_steps=14 format=3 uid="uid://dlbrpt6024vth"]
+[gd_scene load_steps=13 format=3 uid="uid://dlbrpt6024vth"]
 
-[ext_resource type="Script" uid="uid://d1wt4ma6055l8" path="res://addons/dialogue_manager/example_balloon/example_balloon.gd" id="1_rdi1m"]
 [ext_resource type="Script" uid="uid://c8amkjjnl7cr8" path="res://Assets/Dialogues/mine_balloon.gd" id="2_3e3at"]
 [ext_resource type="PackedScene" uid="uid://ckvgyvclnwggo" path="res://addons/dialogue_manager/dialogue_label.tscn" id="2_joh23"]
 [ext_resource type="Script" uid="uid://bb52rsfwhkxbn" path="res://addons/dialogue_manager/dialogue_responses_menu.gd" id="3_ceaeo"]
@@ -92,7 +91,7 @@ HSeparator/styles/separator = SubResource("StyleBoxLine_3e3at")
 
 [node name="ExampleBalloon" type="CanvasLayer"]
 layer = 100
-script = ExtResource("1_rdi1m")
+script = ExtResource("2_3e3at")
 
 [node name="Balloon" type="Control" parent="."]
 unique_name_in_owner = true
@@ -103,7 +102,6 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme = SubResource("Theme_qq3yp")
-script = ExtResource("2_3e3at")
 
 [node name="MarginContainer" type="MarginContainer" parent="Balloon"]
 layout_mode = 1

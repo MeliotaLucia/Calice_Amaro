@@ -1,0 +1,23 @@
+~ inizio
+
+if StatoGioco.resilienza >= 85
+	Narratore: Le diffidenze iniziali si sono sciolte, lasciando spazio a un'accoglienza calorosa e inaspettata.
+	Narratore: Osammà è ormai un volto amato e atteso al mercato. 
+	Narratore: Il suo sidro non è più solo una bevanda, ma il simbolo di una nuova casa, circondato dall'affetto di chi ha imparato a guardare oltre le apparenze.
+
+elif StatoGioco.resilienza >= 50
+	Narratore: Non ci sono stati grandi festeggiamenti, ma la comunità ha imparato ad accettare la presenza di Osammà con sincera e pacata gentilezza.
+	Narratore: Tra un sorriso discreto e un cenno d'intesa al mercato, la sua vita qui procede serena. 
+	Narratore: Il suo sidro ha trovato il suo posto nel villaggio e, in un certo senso, lo ha trovato anche lui.
+
+elif StatoGioco.resilienza >= 25
+	Narratore: I sussurri e gli sguardi schivi non sono mai scomparsi del tutto. Il paesino lo tollera, ma fa ancora molta fatica a chiamarlo "uno di famiglia".
+	Narratore: Nonostante il freddo dell'indifferenza, Osammà ha scelto di restare. 
+	Narratore: A testa alta e con ostinata fierezza, continua a mescolare il suo sidro, dimostrando che le proprie radici possono aggrapparsi anche al terreno più duro.
+
+else
+	Narratore: L'ostilità ha finito per logorare anche lo spirito più forte. Le continue angherie sono diventate un peso insostenibile.
+	Narratore: Con il cuore pesante, Osammà è stato costretto a fare i bagagli e lasciare il paesino. 
+	Narratore: Il profumo del suo sidro è svanito, lasciando dietro di sé solo il sapore amaro.
+
+=> END

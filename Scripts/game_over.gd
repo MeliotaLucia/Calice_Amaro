@@ -26,13 +26,14 @@ func avvia_sequenza() -> void:
 	await tween_testo.finished
 	
 	await get_tree().create_timer(0.8, true).timeout
-	
+	GestoreAudio.riproduci_musica(GestoreAudio.crisiEmotiva)
 	btn_menu.disabled = false
 	btn_menu.grab_focus()
 	var tween_btn = create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
 	tween_btn.tween_property(btn_menu, "modulate:a", 1.0, 1.0)
 
 func _on_btn_menu_pressed() -> void:
+	GestoreAudio.riproduci_effetto(GestoreAudio.click)
 	get_tree().paused = false
 	StatoGioco.in_crisi_emotiva = false
 	#StatoGioco.resilienza = 100

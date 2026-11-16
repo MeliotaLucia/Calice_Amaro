@@ -159,8 +159,11 @@ custom_minimum_size = Vector2(0, 40)
 layout_mode = 2
 
 [node name="ImgBancarella" type="TextureRect" parent="VBoxContainer"]
+custom_minimum_size = Vector2(0, 300)
 layout_mode = 2
+size_flags_vertical = 0
 texture = ExtResource("3_00btt")
-stretch_mode = 5
+expand_mode = 2
+stretch_mode = 3
 
 [connection signal="pressed" from="VBoxContainer/BtnMenu" to="." method="_on_btn_menu_pressed"]

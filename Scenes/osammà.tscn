@@ -43,6 +43,7 @@ shape = SubResource("RectangleShape2D_s5n1c")
 
 [node name="ChatBox" type="Area2D" parent="."]
 position = Vector2(88, -30)
+collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ChatBox"]
 shape = SubResource("RectangleShape2D_seisy")
@@ -67,5 +68,7 @@ text = "F"
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[connection signal="area_entered" from="ChatBox" to="." method="_on_chat_box_area_entered"]
+[connection signal="area_exited" from="ChatBox" to="." method="_on_chat_box_area_exited"]
 [connection signal="body_entered" from="ChatBox" to="." method="_on_chat_box_body_entered"]
 [connection signal="body_exited" from="ChatBox" to="." method="_on_chat_box_body_exited"]

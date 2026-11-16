@@ -9,7 +9,9 @@ extends Node2D
 @onready var esci: ConfirmationDialog = $InterfacciaUI/PulsanteMenu/PopupEsci
 @onready var ritorno: ConfirmationDialog = $InterfacciaUI/PulsanteMenu/PopupRitorno
 
+
 func _ready() -> void:
+	GestoreAudio.riproduci_musica(GestoreAudio.gameplay)
 	esci.get_cancel_button().add_theme_font_size_override("font_size", 20)
 	esci.get_ok_button().add_theme_font_size_override("font_size", 20)
 	ritorno.get_cancel_button().add_theme_font_size_override("font_size", 20)

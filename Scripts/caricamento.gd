@@ -19,6 +19,7 @@ var curiosita: Array[String] = [
 
 func _ready() -> void:
 	imposta_testo_animato()
+	GestoreAudio.riproduci_musica(GestoreAudio.caricamento)
 	avvia_caricamento()
 
 func _process(delta: float) -> void:

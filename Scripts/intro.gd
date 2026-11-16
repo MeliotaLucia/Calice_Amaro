@@ -1,29 +1,26 @@
-extends Node2D
+extends CanvasLayer
 
-@onready var animation_intro = $AnimationPlayer
+@onready var video: VideoStreamPlayer = $VideoStreamPlayer
+@onready var audio: AudioStreamPlayer2D = $AudioStreamPlayer2D
 var intro_saltata: bool = false
 
 func _ready() -> void:
-	animation_intro.play("fade_in")
-	get_tree().create_timer(3.0).timeout.connect(_on_tempo_scaduto)
+	video.play()
+	audio.play()
+	video.finished.connect(_on_video_finished)
 
 func _unhandled_input(event: InputEvent) -> void:
-	# ui_accept sono la barra spaziatrice e l'invio
 	if event.is_action_pressed("ui_accept") and not intro_saltata:
-		salta_intro()
+		intro_saltata = true
+		video.stop()
+		audio.stop()
+		transizione_menu()
 
-func salta_intro() -> void:
-	intro_saltata = true
-	animation_intro.stop()
-	get_tree().create_timer(1.0).timeout.connect(start_menu_scene)
-
-func _on_tempo_scaduto() -> void:
+func _on_video_finished() -> void:
 	if not intro_saltata:
-		black_out()
+		transizione_menu()
 
-func black_out():
-	animation_intro.play("fade_out")
-	get_tree().create_timer(3).timeout.connect(start_menu_scene)
-
-func start_menu_scene():
+func transizione_menu() -> void:
+	await get_tree().create_timer(0.5).timeout
+	audio.stop()
 	get_tree().change_scene_to_file("res://Scenes/menu.tscn")

@@ -1,55 +1,70 @@
-[gd_scene load_steps=28 format=3 uid="uid://dubba06nwoofe"]
+[gd_scene load_steps=34 format=3 uid="uid://dubba06nwoofe"]
 
 [ext_resource type="Script" uid="uid://ddhxra31xbv72" path="res://Scripts/minigioco_cottura.gd" id="1_aj7kw"]
 [ext_resource type="FontFile" uid="uid://bxaa57fjs80cn" path="res://Assets/Fonts/Stylish-Regular.ttf" id="1_pxo6c"]
+[ext_resource type="Texture2D" uid="uid://cmwjrp2wyingi" path="res://Assets/Images/Decorations/IconMinigiochi/frullatorelvl1.png" id="2_7k4hc"]
 [ext_resource type="Texture2D" uid="uid://dxofn3ot306l2" path="res://Assets/Images/Sfondi/minigameVuoto.png" id="2_ghi81"]
 [ext_resource type="Texture2D" uid="uid://brcj7yqkcgs2v" path="res://Assets/Images/Decorations/IconMinigiochi/melatagliata.png" id="3_nphhx"]
+[ext_resource type="Texture2D" uid="uid://ih0yfftrd3y7" path="res://Assets/Images/Decorations/IconMinigiochi/frullatorelvl2.png" id="3_wcjgl"]
 [ext_resource type="Texture2D" uid="uid://d22ta73dk108j" path="res://Assets/Images/Decorations/IconMinigiochi/frullatore.png" id="4_axvul"]
+[ext_resource type="Texture2D" uid="uid://bogv55r3ovaea" path="res://Assets/Images/Decorations/IconMinigiochi/frullatorelvl3.png" id="4_fk3od"]
 [ext_resource type="Texture2D" uid="uid://cdshw4rmqh48q" path="res://Assets/Images/Decorations/IconMinigiochi/ciotola.png" id="5_coj2i"]
+[ext_resource type="Texture2D" uid="uid://cdl4kd028450w" path="res://Assets/Images/Decorations/IconMinigiochi/frullatorelvl4.png" id="5_w8gma"]
 [ext_resource type="Texture2D" uid="uid://d15ikpd0sabsq" path="res://Assets/Images/Decorations/IconMinigiochi/fornello.png" id="6_coj2i"]
 [ext_resource type="Texture2D" uid="uid://cnae2wpb81pit" path="res://Assets/Images/Decorations/IconMinigiochi/fuocofornello.png" id="7_aaro3"]
 [ext_resource type="Texture2D" uid="uid://dx13x3cg48prs" path="res://Assets/Images/Decorations/IconMinigiochi/pentolone.png" id="8_aaro3"]
 [ext_resource type="Texture2D" uid="uid://ddsq4t7d2fr" path="res://Assets/Images/Decorations/IconMinigiochi/acqua.png" id="9_kvjkp"]
 [ext_resource type="Texture2D" uid="uid://brs8wcuxo47sb" path="res://Assets/Images/Decorations/IconMinigiochi/limonetagliata.png" id="10_aj7kw"]
 [ext_resource type="Texture2D" uid="uid://dekjk4n1ti80j" path="res://Assets/Images/Decorations/IconMinigiochi/aranciatagliata.png" id="11_ho5ik"]
-[ext_resource type="Texture2D" uid="uid://gwelmmn1rm33" path="res://Assets/Images/Decorations/IconMinigiochi/spezie.png" id="12_f2y3d"]
-[ext_resource type="Texture2D" uid="uid://cpi5126kq1hj5" path="res://Assets/Images/Decorations/IconTaccuino/zucchero.png" id="13_78wj3"]
+[ext_resource type="Texture2D" uid="uid://gdiws7hu6n8d" path="res://Assets/Images/Decorations/IconMinigiochi/spezie.png" id="12_f2y3d"]
 [ext_resource type="Texture2D" uid="uid://b8csh8wymkaja" path="res://Assets/Images/Decorations/IconTaccuino/frecciaAvanti.png" id="15_ho5ik"]
 [ext_resource type="PackedScene" uid="uid://bsqacylqww52x" path="res://Scenes/cursoreVirtuale.tscn" id="16_f2y3d"]
+[ext_resource type="Texture2D" uid="uid://bu83vxd6a42fk" path="res://Assets/Images/Decorations/IconMinigiochi/zucchero.png" id="17_7k4hc"]
 [ext_resource type="Theme" uid="uid://bm45p4vmb15sl" path="res://Assets/Themes/themeUniversal.tres" id="17_78wj3"]
+[ext_resource type="VideoStream" uid="uid://cwaxm33vnjh8r" path="res://Assets/Videos/cottura.ogv" id="22_wcjgl"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_aaro3"]
-size = Vector2(200.75, 122.25)
+size = Vector2(164, 102)
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_aj7kw"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_juq1g"]
-radius = 12.8861
+radius = 9.77106
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_6xnji"]
-radius = 113.004
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_7k4hc"]
+radius = 110.0
+height = 344.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_b4kba"]
-radius = 26.0768
+radius = 15.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wmlwo"]
-size = Vector2(94, 87)
+size = Vector2(94, 156)
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_txdsg"]
-radius = 66.0076
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_78wj3"]
+radius = 52.0
+height = 192.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_18sny"]
-radius = 70.1783
+radius = 77.026
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7k4hc"]
-size = Vector2(155.5, 97)
+size = Vector2(118, 146)
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_wcjgl"]
-radius = 67.0
-height = 136.0
+[sub_resource type="FontVariation" id="FontVariation_jsrd8"]
+base_font = ExtResource("1_pxo6c")
+spacing_glyph = 5
+
+[sub_resource type="Theme" id="Theme_78wj3"]
+default_font = SubResource("FontVariation_jsrd8")
+default_font_size = 42
 
 [node name="MinigiocoCottura" type="Node2D"]
 script = ExtResource("1_aj7kw")
+tex_frullatore_lvl1 = ExtResource("2_7k4hc")
+tex_frullatore_lvl2 = ExtResource("3_wcjgl")
+tex_frullatore_lvl3 = ExtResource("4_fk3od")
+tex_frullatore_lvl4 = ExtResource("5_w8gma")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 layer = -1
@@ -61,6 +76,8 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("2_ghi81")
+expand_mode = 1
+stretch_mode = 6
 
 [node name="TimerBonus" type="Timer" parent="."]
 one_shot = true
@@ -68,116 +85,117 @@ one_shot = true
 [node name="FaseFrullatore" type="Node2D" parent="."]
 
 [node name="MeleTagliate" type="Area2D" parent="FaseFrullatore"]
-position = Vector2(243, 239)
+position = Vector2(247, 229)
 
 [node name="Mele" type="Sprite2D" parent="FaseFrullatore/MeleTagliate"]
 position = Vector2(2, -3)
 texture = ExtResource("3_nphhx")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="FaseFrullatore/MeleTagliate"]
-position = Vector2(9, -6)
+position = Vector2(1, 17)
 shape = SubResource("RectangleShape2D_aaro3")
 
 [node name="MeleTagliate2" type="Area2D" parent="FaseFrullatore"]
-position = Vector2(307, 280)
+position = Vector2(311, 270)
 
 [node name="Mele" type="Sprite2D" parent="FaseFrullatore/MeleTagliate2"]
 position = Vector2(2, -3)
 texture = ExtResource("3_nphhx")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="FaseFrullatore/MeleTagliate2"]
-position = Vector2(9, -6)
+position = Vector2(9, 14)
 shape = SubResource("RectangleShape2D_aaro3")
 
 [node name="MeleTagliate3" type="Area2D" parent="FaseFrullatore"]
-position = Vector2(201, 291)
+position = Vector2(205, 281)
 
 [node name="Mele" type="Sprite2D" parent="FaseFrullatore/MeleTagliate3"]
 position = Vector2(2, -3)
 texture = ExtResource("3_nphhx")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="FaseFrullatore/MeleTagliate3"]
-position = Vector2(9, -6)
+position = Vector2(0, 16)
 shape = SubResource("RectangleShape2D_aaro3")
 
 [node name="MeleTagliate4" type="Area2D" parent="FaseFrullatore"]
-position = Vector2(175, 359)
+position = Vector2(179, 349)
 
 [node name="Mele" type="Sprite2D" parent="FaseFrullatore/MeleTagliate4"]
 position = Vector2(2, -3)
 texture = ExtResource("3_nphhx")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="FaseFrullatore/MeleTagliate4"]
-position = Vector2(9, -6)
+position = Vector2(1, 11)
 shape = SubResource("RectangleShape2D_aaro3")
 
 [node name="MeleTagliate5" type="Area2D" parent="FaseFrullatore"]
-position = Vector2(275, 374)
+position = Vector2(279, 364)
 
 [node name="Mele" type="Sprite2D" parent="FaseFrullatore/MeleTagliate5"]
 position = Vector2(2, -3)
 texture = ExtResource("3_nphhx")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="FaseFrullatore/MeleTagliate5"]
-position = Vector2(9, -6)
+position = Vector2(4, 12)
 shape = SubResource("RectangleShape2D_aaro3")
 
 [node name="MeleTagliate6" type="Area2D" parent="FaseFrullatore"]
-position = Vector2(276, 454)
+position = Vector2(280, 444)
 
 [node name="Mele" type="Sprite2D" parent="FaseFrullatore/MeleTagliate6"]
 position = Vector2(2, -3)
 texture = ExtResource("3_nphhx")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="FaseFrullatore/MeleTagliate6"]
-position = Vector2(9, -6)
+position = Vector2(8, 15)
 shape = SubResource("RectangleShape2D_aaro3")
 
 [node name="MeleTagliate7" type="Area2D" parent="FaseFrullatore"]
-position = Vector2(173, 435)
+position = Vector2(177, 425)
 
 [node name="Mele" type="Sprite2D" parent="FaseFrullatore/MeleTagliate7"]
 position = Vector2(2, -3)
 texture = ExtResource("3_nphhx")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="FaseFrullatore/MeleTagliate7"]
-position = Vector2(9, -6)
+position = Vector2(2, 18)
 shape = SubResource("RectangleShape2D_aaro3")
 
 [node name="MeleTagliate8" type="Area2D" parent="FaseFrullatore"]
-position = Vector2(271, 546)
+position = Vector2(275, 536)
 
 [node name="Mele" type="Sprite2D" parent="FaseFrullatore/MeleTagliate8"]
 position = Vector2(2, -3)
 texture = ExtResource("3_nphhx")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="FaseFrullatore/MeleTagliate8"]
-position = Vector2(9, -6)
+position = Vector2(8, 21)
 shape = SubResource("RectangleShape2D_aaro3")
 
 [node name="MeleTagliate9" type="Area2D" parent="FaseFrullatore"]
-position = Vector2(155, 523)
+position = Vector2(159, 513)
 
 [node name="Mele" type="Sprite2D" parent="FaseFrullatore/MeleTagliate9"]
 position = Vector2(2, -3)
 texture = ExtResource("3_nphhx")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="FaseFrullatore/MeleTagliate9"]
-position = Vector2(9, -6)
+position = Vector2(-3, 15)
 shape = SubResource("RectangleShape2D_aaro3")
 
 [node name="MeleTagliate10" type="Area2D" parent="FaseFrullatore"]
-position = Vector2(190, 576)
+position = Vector2(194, 566)
 
 [node name="Mele" type="Sprite2D" parent="FaseFrullatore/MeleTagliate10"]
 position = Vector2(2, -3)
 texture = ExtResource("3_nphhx")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="FaseFrullatore/MeleTagliate10"]
-position = Vector2(9, -6)
+position = Vector2(4, 18)
 shape = SubResource("RectangleShape2D_aaro3")
 
 [node name="Frullatore" type="Area2D" parent="FaseFrullatore"]
+position = Vector2(16, 0)
 
 [node name="coperchio" type="Sprite2D" parent="FaseFrullatore/Frullatore"]
 position = Vector2(537, 106)
@@ -186,11 +204,10 @@ texture = SubResource("CompressedTexture2D_aj7kw")
 
 [node name="Frullatore" type="Sprite2D" parent="FaseFrullatore/Frullatore"]
 position = Vector2(556, 336)
-scale = Vector2(2.87226, 3.00888)
 texture = ExtResource("4_axvul")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="FaseFrullatore/Frullatore"]
-position = Vector2(699, 455)
+position = Vector2(625, 495)
 scale = Vector2(2.87226, 3.00888)
 shape = SubResource("CircleShape2D_juq1g")
 
@@ -201,93 +218,98 @@ position = Vector2(590, 406)
 
 [node name="ciotola" type="Sprite2D" parent="FaseFrullatore/CiotolaSucco"]
 position = Vector2(-2, -1.00001)
-scale = Vector2(2.3668, 2.41009)
+scale = Vector2(1.5, 1.5)
 texture = ExtResource("5_coj2i")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="FaseFrullatore/CiotolaSucco"]
 position = Vector2(-10, -15)
-shape = SubResource("CircleShape2D_6xnji")
+rotation = 1.5708
+shape = SubResource("CapsuleShape2D_7k4hc")
 disabled = true
 
 [node name="Fornello" type="Area2D" parent="."]
-position = Vector2(1908, 519)
+position = Vector2(2010, 436)
 
 [node name="Sprite2D" type="Sprite2D" parent="Fornello"]
 position = Vector2(9, -31)
-scale = Vector2(3.1, 2.92308)
 texture = ExtResource("6_coj2i")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Fornello"]
-position = Vector2(66, 24)
+position = Vector2(9, 21)
 shape = SubResource("CircleShape2D_b4kba")
 
 [node name="Fuoco" type="Sprite2D" parent="."]
-position = Vector2(1891, 425)
-scale = Vector2(2.8539, 3.07609)
+position = Vector2(2019, 405)
 texture = ExtResource("7_aaro3")
 
 [node name="Pentolino" type="Sprite2D" parent="."]
-position = Vector2(2009, 317)
-scale = Vector2(2.93966, 2.66667)
+position = Vector2(2043, 307)
+scale = Vector2(1, 1.25)
 texture = ExtResource("8_aaro3")
 
 [node name="FaseIngredienti" type="Node2D" parent="."]
 position = Vector2(1200, 0)
 
 [node name="Acqua" type="Area2D" parent="FaseIngredienti"]
+position = Vector2(-1, -18)
 
 [node name="Sprite2D" type="Sprite2D" parent="FaseIngredienti/Acqua"]
 position = Vector2(196, 222)
-scale = Vector2(0.55, 0.589474)
+scale = Vector2(0.5, 0.5)
 texture = ExtResource("9_kvjkp")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="FaseIngredienti/Acqua"]
-position = Vector2(199, 215.5)
+position = Vector2(195, 221)
 shape = SubResource("RectangleShape2D_wmlwo")
 
 [node name="Limone" type="Area2D" parent="FaseIngredienti"]
-position = Vector2(39, -37)
+position = Vector2(57, -1)
 
 [node name="Sprite2D" type="Sprite2D" parent="FaseIngredienti/Limone"]
 position = Vector2(335, 297)
-scale = Vector2(0.781818, 0.721053)
+scale = Vector2(0.8, 0.8)
 texture = ExtResource("10_aj7kw")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="FaseIngredienti/Limone"]
-position = Vector2(340, 297)
-shape = SubResource("CircleShape2D_txdsg")
+position = Vector2(336, 297)
+rotation = 1.5708
+shape = SubResource("CapsuleShape2D_78wj3")
 
 [node name="Arancia" type="Area2D" parent="FaseIngredienti"]
-position = Vector2(-5, -41)
+position = Vector2(-21, -8)
 
 [node name="Sprite2D" type="Sprite2D" parent="FaseIngredienti/Arancia"]
 position = Vector2(192, 391)
-scale = Vector2(0.8, 0.721053)
+scale = Vector2(0.85, 0.85)
 texture = ExtResource("11_ho5ik")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="FaseIngredienti/Arancia"]
-position = Vector2(195, 392)
+position = Vector2(192, 391)
 shape = SubResource("CircleShape2D_18sny")
 
 [node name="Spezie" type="Area2D" parent="FaseIngredienti"]
+position = Vector2(-12, 50)
 
 [node name="Sprite2D" type="Sprite2D" parent="FaseIngredienti/Spezie"]
 position = Vector2(385, 420)
+scale = Vector2(0.8, 0.8)
 texture = ExtResource("12_f2y3d")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="FaseIngredienti/Spezie"]
-position = Vector2(385.75, 429.5)
+position = Vector2(384, 421)
 shape = SubResource("RectangleShape2D_7k4hc")
 
 [node name="Zucchero" type="Area2D" parent="FaseIngredienti"]
+position = Vector2(6, 39)
 
 [node name="Sprite2D" type="Sprite2D" parent="FaseIngredienti/Zucchero"]
 position = Vector2(166, 505)
-texture = ExtResource("13_78wj3")
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("17_7k4hc")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="FaseIngredienti/Zucchero"]
-position = Vector2(172, 514)
-shape = SubResource("CapsuleShape2D_wcjgl")
+[node name="CollisionShape2D" type="CollisionPolygon2D" parent="FaseIngredienti/Zucchero"]
+position = Vector2(164, 513)
+polygon = PackedVector2Array(-61, 20, -51, 29, -38, 38, -22, 45, -5, 45, 14, 46, 34, 42, 46, 37, 56, 29, 65, 19, 75, 3, 81, -15, 87, -27, 93, -39, 85, -49, 66, -56, 44, -59, 28, -61, 38, -80, 35, -82, 22, -62, 5, -63, 1, -71, -5, -71, -18, -59, -32, -59, -42, -58, -56, -56, -69, -53, -79, -47, -87, -43, -90, -37, -88, -29, -82, -26, -80, -18, -78, -10, -75, -1, -70, 9)
 
 [node name="UI" type="CanvasLayer" parent="."]
 
@@ -329,13 +351,14 @@ text = "Timer Bonus: 45"
 
 [node name="FrecciaAvanti" type="TextureButton" parent="UI"]
 visible = false
+modulate = Color(0.705882, 0.0705882, 0.0392157, 1)
 custom_minimum_size = Vector2(50, 50)
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -61.0
+offset_left = -44.0
 offset_top = 215.0
-offset_right = 61.0
+offset_right = 78.0
 offset_bottom = 288.0
 grow_horizontal = 2
 texture_normal = ExtResource("15_ho5ik")
@@ -396,7 +419,12 @@ theme_override_constants/separation = 10
 [node name="VideoTutorial" type="VideoStreamPlayer" parent="TutorialLayer/TutorialPanel/MarginContainer/VBoxContainer/HBoxContainer"]
 custom_minimum_size = Vector2(250, 150)
 layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+stream = ExtResource("22_wcjgl")
+volume_db = -80.0
 autoplay = true
+expand = true
 loop = true
 
 [node name="TestoTutorial" type="Label" parent="TutorialLayer/TutorialPanel/MarginContainer/VBoxContainer/HBoxContainer"]
@@ -412,5 +440,110 @@ size_flags_horizontal = 8
 theme_override_font_sizes/font_size = 18
 text = " Inizia "
 
+[node name="Impostazioni" type="CanvasLayer" parent="."]
+visible = false
+
+[node name="MarginContainer" type="MarginContainer" parent="Impostazioni"]
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_constants/margin_left = 11
+theme_override_constants/margin_top = 11
+
+[node name="Opzioni" type="Button" parent="Impostazioni/MarginContainer"]
+process_mode = 3
+custom_minimum_size = Vector2(25, 25)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 2
+theme = ExtResource("17_78wj3")
+theme_override_font_sizes/font_size = 20
+text = " ⚙️ "
+
+[node name="MarginContainer2" type="MarginContainer" parent="Impostazioni"]
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_constants/margin_left = 11
+theme_override_constants/margin_top = 11
+
+[node name="PanelOpzioni" type="PanelContainer" parent="Impostazioni/MarginContainer2"]
+visible = false
+custom_minimum_size = Vector2(300, 500)
+layout_mode = 2
+theme = ExtResource("17_78wj3")
+
+[node name="MarginContainer" type="MarginContainer" parent="Impostazioni/MarginContainer2/PanelOpzioni"]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_right = 10
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Impostazioni/MarginContainer2/PanelOpzioni/MarginContainer"]
+layout_mode = 2
+
+[node name="Spazio3" type="Control" parent="Impostazioni/MarginContainer2/PanelOpzioni/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+
+[node name="Opzioni" type="Label" parent="Impostazioni/MarginContainer2/PanelOpzioni/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme = SubResource("Theme_78wj3")
+theme_override_colors/font_color = Color(0.529412, 0.0392157, 0.0196078, 1)
+theme_override_constants/outline_size = 2
+text = "OPZIONI"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Spazio" type="Control" parent="Impostazioni/MarginContainer2/PanelOpzioni/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+
+[node name="Finestra" type="Label" parent="Impostazioni/MarginContainer2/PanelOpzioni/MarginContainer/VBoxContainer"]
+layout_mode = 2
+text = "Finestra di Gioco"
+
+[node name="Spazio2" type="Control" parent="Impostazioni/MarginContainer2/PanelOpzioni/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+
+[node name="Musica" type="Label" parent="Impostazioni/MarginContainer2/PanelOpzioni/MarginContainer/VBoxContainer"]
+layout_mode = 2
+text = "Musica"
+
+[node name="HSliderMusica" type="HSlider" parent="Impostazioni/MarginContainer2/PanelOpzioni/MarginContainer/VBoxContainer"]
+layout_mode = 2
+max_value = 1.0
+step = 0.01
+value = 1.0
+
+[node name="Spazio4" type="Control" parent="Impostazioni/MarginContainer2/PanelOpzioni/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+
+[node name="Effetti" type="Label" parent="Impostazioni/MarginContainer2/PanelOpzioni/MarginContainer/VBoxContainer"]
+layout_mode = 2
+text = "Effetti Sonori"
+
+[node name="HSliderEffetti" type="HSlider" parent="Impostazioni/MarginContainer2/PanelOpzioni/MarginContainer/VBoxContainer"]
+layout_mode = 2
+max_value = 1.0
+step = 0.01
+value = 1.0
+
+[node name="Spazio5" type="Control" parent="Impostazioni/MarginContainer2/PanelOpzioni/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+
+[node name="Indietro" type="TextureButton" parent="Impostazioni/MarginContainer2/PanelOpzioni/MarginContainer/VBoxContainer"]
+modulate = Color(0.707691, 0.068969, 0.0379852, 1)
+custom_minimum_size = Vector2(200, 70)
+layout_mode = 2
+texture_normal = ExtResource("15_ho5ik")
+ignore_texture_size = true
+stretch_mode = 5
+
 [connection signal="pressed" from="UI/FrecciaAvanti" to="." method="_on_freccia_avanti_pressed"]
 [connection signal="pressed" from="TutorialLayer/TutorialPanel/MarginContainer/VBoxContainer/Inizia" to="." method="_on_inizia_pressed"]
+[connection signal="pressed" from="Impostazioni/MarginContainer/Opzioni" to="." method="_on_opzioni_pressed"]
+[connection signal="value_changed" from="Impostazioni/MarginContainer2/PanelOpzioni/MarginContainer/VBoxContainer/HSliderMusica" to="." method="_on_slider_musica_cambiato"]
+[connection signal="drag_ended" from="Impostazioni/MarginContainer2/PanelOpzioni/MarginContainer/VBoxContainer/HSliderEffetti" to="." method="_on_slider_effetti_rilasciato"]
+[connection signal="value_changed" from="Impostazioni/MarginContainer2/PanelOpzioni/MarginContainer/VBoxContainer/HSliderEffetti" to="." method="_on_slider_effetti_cambiato"]
+[connection signal="pressed" from="Impostazioni/MarginContainer2/PanelOpzioni/MarginContainer/VBoxContainer/Indietro" to="." method="_on_indietro_pressed"]

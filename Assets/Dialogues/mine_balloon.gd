@@ -1,4 +1,4 @@
-class_name MioDialogueBalloon extends Control
+class_name MioDialogueBalloon extends CanvasLayer
 ## A basic dialogue balloon for use with Dialogue Manager.
 
 ## The dialogue resource
@@ -68,6 +68,9 @@ var mutation_cooldown: Timer = Timer.new()
 ## Indicator to show that player can progress dialogue.
 @onready var progress: Polygon2D = %Progress
 
+# --- VARIABILI NUOVE PER AUDIO ---
+var pitch_corrente: float = 1.0
+
 
 func _ready() -> void:
 	balloon.hide()
@@ -87,6 +90,12 @@ func _ready() -> void:
 	
 	_aggiorna_testo_spazio(StatoGioco.input_corrente)
 	StatoGioco.input_cambiato.connect(_aggiorna_testo_spazio)
+	
+	# --- COLLEGAMENTI AUDIO NUOVI ---
+	# Collega il segnale nativo 'spoke' (ha parlato) che scatta per ogni lettera
+	dialogue_label.spoke.connect(_suona_carattere)
+	# Assicuriamoci che i tasti del menu facciano click
+	responses_menu.response_selected.connect(_suona_click_risposta)
 
 func _aggiorna_testo_spazio(tipo: StatoGioco.TipoInput) -> void:
 	if label_space == null:
@@ -158,8 +167,11 @@ func apply_dialogue_line() -> void:
 	balloon.focus_mode = Control.FOCUS_ALL
 	balloon.grab_focus()
 
+	# --- MODIFICA PITCH IN BASE AL NOME ---
 	character_label.visible = not dialogue_line.character.is_empty()
-	character_label.text = tr(dialogue_line.character, "dialogue")
+	var nome_speaker = tr(dialogue_line.character, "dialogue")
+	character_label.text = nome_speaker
+	imposta_pitch_speaker(nome_speaker) # Nuova funzione
 
 	dialogue_label.hide()
 	dialogue_label.dialogue_line = dialogue_line
@@ -185,6 +197,9 @@ func apply_dialogue_line() -> void:
 	elif dialogue_line.responses.size() > 0:
 		balloon.focus_mode = Control.FOCUS_NONE
 		responses_menu.show()
+		
+		GestoreAudio.riproduci_effetto(GestoreAudio.click, -5.0) 
+		
 	elif dialogue_line.time != "":
 		var time: float = dialogue_line.text.length() * 0.02 if dialogue_line.time == "auto" else dialogue_line.time.to_float()
 		await get_tree().create_timer(time).timeout
@@ -202,9 +217,46 @@ func apply_dialogue_line() -> void:
 func next(next_id: String) -> void:
 	dialogue_line = await dialogue_resource.get_next_dialogue_line(next_id, temporary_game_states)
 
+# --- NUOVE FUNZIONI AUDIO ---
+func imposta_pitch_speaker(nome: String) -> void:
+	var nome_pulito = nome.to_lower()
+	
+	match nome_pulito:
+		"osammà":
+			pitch_corrente = 1.0
+		"viola frutta":
+			pitch_corrente = 0.90 # Voce da vecchia (leggermente più bassa/roca del normale)
+		"gaia spezi":
+			pitch_corrente = 1.15 # Voce da signora (pulita e femminile)
+		"mario zucche":
+			pitch_corrente = 0.65 # Voce bassa e molto profonda
+		"leti out":
+			pitch_corrente = 1.25 # Uguale al cliente 3 (squillante)
+		"cliente":
+			match StatoGioco.id_cliente_dialogo_corrente:
+				2, 3, 5:
+					pitch_corrente = 1.25 # Femminile (come Leti Out)
+				1, 4:
+					pitch_corrente = 0.85 # Maschile (grave ma meno di Mario)
+				6, _:
+					pitch_corrente = 1.0  # Neutro per il 6 o eventuali errori
+		_:
+			pitch_corrente = 1.0 # Default di sicurezza
+	
+
+func _suona_carattere(_lettera: String, _letter_index: int, _speed: float) -> void:
+	if _lettera == " " or _lettera == "":
+		return
+		
+	var pitch_finale = pitch_corrente + randf_range(-0.05, 0.05)
+	
+	GestoreAudio.riproduci_effetto(GestoreAudio.talk, -8.0, pitch_finale)
+
+func _suona_click_risposta(_response) -> void:
+	GestoreAudio.riproduci_effetto(GestoreAudio.click)
+
 
 #region Signals
-
 
 func _on_mutation_cooldown_timeout() -> void:
 	if will_hide_balloon:
@@ -239,8 +291,10 @@ func _on_balloon_gui_input(event: InputEvent) -> void:
 
 	# 2. Quando ha finito di scrivere, usa il mouse o lo Spazio per andare avanti
 	if event is InputEventMouseButton and event.is_pressed() and event.button_index == MOUSE_BUTTON_LEFT:
+		GestoreAudio.riproduci_effetto(GestoreAudio.click) # Suona quando si avanza il testo
 		next(dialogue_line.next_id)
 	elif event.is_action_pressed(next_action) and get_viewport().gui_get_focus_owner() == balloon:
+		GestoreAudio.riproduci_effetto(GestoreAudio.click) # Suona quando si avanza il testo
 		next(dialogue_line.next_id)
 
 

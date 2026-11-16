@@ -1,10 +1,21 @@
-[gd_scene load_steps=6 format=3 uid="uid://d2gj7dxotdxch"]
+[gd_scene load_steps=11 format=3 uid="uid://d2gj7dxotdxch"]
 
 [ext_resource type="PackedScene" uid="uid://bxebqsj0ueqvs" path="res://Scenes/osammà.tscn" id="1_l756w"]
 [ext_resource type="Script" uid="uid://c7t5x2dssq15h" path="res://Scripts/main_game.gd" id="1_pu3va"]
 [ext_resource type="Script" uid="uid://ce2b2d8eq3pfk" path="res://Scripts/interfaccia_ui.gd" id="3_0e3vx"]
 [ext_resource type="PackedScene" uid="uid://dioy4siav65cd" path="res://Scenes/MappaUI.tscn" id="3_6j5ir"]
 [ext_resource type="Theme" uid="uid://bm45p4vmb15sl" path="res://Assets/Themes/themeUniversal.tres" id="5_mgc0q"]
+[ext_resource type="FontFile" uid="uid://bxaa57fjs80cn" path="res://Assets/Fonts/Stylish-Regular.ttf" id="6_6y7pd"]
+[ext_resource type="Script" uid="uid://m8fqfh08hwd2" path="res://Scripts/quest.gd" id="6_bb2iq"]
+[ext_resource type="Texture2D" uid="uid://b8csh8wymkaja" path="res://Assets/Images/Decorations/IconTaccuino/frecciaAvanti.png" id="7_73nn6"]
+
+[sub_resource type="FontVariation" id="FontVariation_6y7pd"]
+base_font = ExtResource("6_6y7pd")
+spacing_glyph = 5
+
+[sub_resource type="Theme" id="Theme_r0mdn"]
+default_font = SubResource("FontVariation_6y7pd")
+default_font_size = 42
 
 [node name="main_game" type="Node2D"]
 y_sort_enabled = true
@@ -168,20 +179,137 @@ custom_minimum_size = Vector2(500, 350)
 layout_mode = 2
 stretch_mode = 2
 
-[node name="ritornaIndietro" type="Button" parent="InterfacciaUI/PannelloRiepilogo"]
+[node name="MarginContainer" type="MarginContainer" parent="InterfacciaUI/PannelloRiepilogo"]
+layout_mode = 2
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+
+[node name="ritornaIndietro" type="Button" parent="InterfacciaUI/PannelloRiepilogo/MarginContainer"]
 visible = false
 custom_minimum_size = Vector2(20, 10)
 layout_mode = 2
 size_flags_horizontal = 8
 size_flags_vertical = 0
 theme_override_font_sizes/font_size = 28
-text = " X "
+text = "X"
+
+[node name="PanelOpzioni" type="PanelContainer" parent="InterfacciaUI"]
+visible = false
+custom_minimum_size = Vector2(300, 500)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -150.0
+offset_top = -250.0
+offset_right = 150.0
+offset_bottom = 250.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("5_mgc0q")
+
+[node name="MarginContainer" type="MarginContainer" parent="InterfacciaUI/PanelOpzioni"]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_right = 10
+
+[node name="VBoxContainer" type="VBoxContainer" parent="InterfacciaUI/PanelOpzioni/MarginContainer"]
+layout_mode = 2
+
+[node name="Spazio3" type="Control" parent="InterfacciaUI/PanelOpzioni/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+
+[node name="Opzioni" type="Label" parent="InterfacciaUI/PanelOpzioni/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme = SubResource("Theme_r0mdn")
+theme_override_colors/font_color = Color(0.529412, 0.0392157, 0.0196078, 1)
+theme_override_constants/outline_size = 2
+text = "OPZIONI"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Spazio" type="Control" parent="InterfacciaUI/PanelOpzioni/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+
+[node name="Finestra" type="Label" parent="InterfacciaUI/PanelOpzioni/MarginContainer/VBoxContainer"]
+layout_mode = 2
+text = "Finestra di Gioco"
+
+[node name="Spazio6" type="Control" parent="InterfacciaUI/PanelOpzioni/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+
+[node name="OptionRisoluzione" type="OptionButton" parent="InterfacciaUI/PanelOpzioni/MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="Spazio2" type="Control" parent="InterfacciaUI/PanelOpzioni/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+
+[node name="Musica" type="Label" parent="InterfacciaUI/PanelOpzioni/MarginContainer/VBoxContainer"]
+layout_mode = 2
+text = "Musica"
+
+[node name="HSliderMusica" type="HSlider" parent="InterfacciaUI/PanelOpzioni/MarginContainer/VBoxContainer"]
+layout_mode = 2
+max_value = 1.0
+step = 0.01
+value = 1.0
+
+[node name="Spazio4" type="Control" parent="InterfacciaUI/PanelOpzioni/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+
+[node name="Effetti" type="Label" parent="InterfacciaUI/PanelOpzioni/MarginContainer/VBoxContainer"]
+layout_mode = 2
+text = "Effetti Sonori"
+
+[node name="HSliderEffetti" type="HSlider" parent="InterfacciaUI/PanelOpzioni/MarginContainer/VBoxContainer"]
+layout_mode = 2
+max_value = 1.0
+step = 0.01
+value = 1.0
+
+[node name="Spazio5" type="Control" parent="InterfacciaUI/PanelOpzioni/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+
+[node name="Indietro" type="TextureButton" parent="InterfacciaUI/PanelOpzioni/MarginContainer/VBoxContainer"]
+modulate = Color(0.707691, 0.068969, 0.0379852, 1)
+custom_minimum_size = Vector2(200, 70)
+layout_mode = 2
+texture_normal = ExtResource("7_73nn6")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Quest" type="CanvasLayer" parent="."]
+process_mode = 3
+script = ExtResource("6_bb2iq")
+
+[node name="PanelContainer" type="PanelContainer" parent="Quest"]
+modulate = Color(1, 1, 1, 0.686275)
+offset_left = 10.0
+offset_top = 10.0
+offset_bottom = 40.0
+theme = ExtResource("5_mgc0q")
+
+[node name="Label" type="Label" parent="Quest/PanelContainer"]
+layout_mode = 2
+text = "QUEST GIORNALIERA"
 
 [connection signal="pressed" from="InterfacciaUI/Menu" to="InterfacciaUI" method="_on_menu_pressed"]
 [connection signal="pressed" from="InterfacciaUI/PulsanteMenu/VBoxContainer/Riprendi" to="InterfacciaUI" method="_on_riprendi_pressed"]
+[connection signal="pressed" from="InterfacciaUI/PulsanteMenu/VBoxContainer/Opzioni" to="InterfacciaUI" method="_on_opzioni_pressed"]
 [connection signal="pressed" from="InterfacciaUI/PulsanteMenu/VBoxContainer/Tasti" to="InterfacciaUI" method="_on_tasti_pressed"]
 [connection signal="pressed" from="InterfacciaUI/PulsanteMenu/VBoxContainer/Ritorna al Menu" to="InterfacciaUI" method="_on_ritorna_al_menu_pressed"]
 [connection signal="pressed" from="InterfacciaUI/PulsanteMenu/VBoxContainer/Esci dal gioco" to="InterfacciaUI" method="_on_esci_pressed"]
 [connection signal="confirmed" from="InterfacciaUI/PulsanteMenu/PopupEsci" to="InterfacciaUI" method="_on_popup_esci_confirmed"]
 [connection signal="confirmed" from="InterfacciaUI/PulsanteMenu/PopupRitorno" to="InterfacciaUI" method="_on_popup_ritorno_confirmed"]
-[connection signal="pressed" from="InterfacciaUI/PannelloRiepilogo/ritornaIndietro" to="InterfacciaUI" method="_on_ritorna_indietro_pressed"]
+[connection signal="pressed" from="InterfacciaUI/PannelloRiepilogo/MarginContainer/ritornaIndietro" to="InterfacciaUI" method="_on_ritorna_indietro_pressed"]
+[connection signal="value_changed" from="InterfacciaUI/PanelOpzioni/MarginContainer/VBoxContainer/HSliderMusica" to="InterfacciaUI" method="_on_slider_musica_cambiato"]
+[connection signal="drag_ended" from="InterfacciaUI/PanelOpzioni/MarginContainer/VBoxContainer/HSliderEffetti" to="InterfacciaUI" method="_on_slider_effetti_rilasciato"]
+[connection signal="value_changed" from="InterfacciaUI/PanelOpzioni/MarginContainer/VBoxContainer/HSliderEffetti" to="InterfacciaUI" method="_on_slider_effetti_cambiato"]
+[connection signal="pressed" from="InterfacciaUI/PanelOpzioni/MarginContainer/VBoxContainer/Indietro" to="InterfacciaUI" method="_on_indietro_pressed"]

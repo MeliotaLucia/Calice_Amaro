@@ -1,5 +1,10 @@
 extends Node2D
 
+@export var tex_frullatore_lvl1: Texture2D
+@export var tex_frullatore_lvl2: Texture2D
+@export var tex_frullatore_lvl3: Texture2D
+@export var tex_frullatore_lvl4: Texture2D
+
 @onready var timer_bonus: Timer = $TimerBonus
 @onready var label_tempo: Label = $UI/MarginContainer/HBoxContainer/TempoLabel
 @onready var label_istruzioni: Label = $UI/MarginContainer/HBoxContainer/IstruzioniLabel
@@ -12,11 +17,19 @@ extends Node2D
 @onready var telecamera: Camera2D = $Telecamera
 @onready var freccia: TextureButton = $UI/FrecciaAvanti
 @onready var ciotola: Area2D = $FaseFrullatore/CiotolaSucco
+@onready var sprite_frullatore: Sprite2D = $FaseFrullatore/Frullatore/Frullatore
 @onready var tutorial_layer: CanvasLayer = $TutorialLayer
 @onready var video_tutorial: VideoStreamPlayer = $TutorialLayer/TutorialPanel/MarginContainer/VBoxContainer/HBoxContainer/VideoTutorial
 @onready var testo_tutorial: Label = $TutorialLayer/TutorialPanel/MarginContainer/VBoxContainer/HBoxContainer/TestoTutorial
 @onready var bottone_inizia: Button = $TutorialLayer/TutorialPanel/MarginContainer/VBoxContainer/Inizia
+@onready var bottone_opzioni: Button = $Impostazioni/MarginContainer/Opzioni
+@onready var pannello_opzioni: PanelContainer = $Impostazioni/MarginContainer2/PanelOpzioni
+@onready var indietro_opzioni: TextureButton = $Impostazioni/MarginContainer2/PanelOpzioni/MarginContainer/VBoxContainer/Indietro
+@onready var slider_musica: HSlider = $Impostazioni/MarginContainer2/PanelOpzioni/MarginContainer/VBoxContainer/HSliderMusica
+@onready var slider_effetti: HSlider = $Impostazioni/MarginContainer2/PanelOpzioni/MarginContainer/VBoxContainer/HSliderEffetti
 
+var bus_musica_id: int
+var bus_effetti_id: int
 var tutorial_attivo: bool = true
 var scala_originale_ciotola: Vector2
 var posizione_originale_ciotola: Vector2
@@ -28,7 +41,13 @@ var pezzi_frutta_totali: int = 10
 var pezzi_frutta_inseriti: int = 0
 
 func _ready() -> void:
+	bus_musica_id = AudioServer.get_bus_index("Musica")
+	bus_effetti_id = AudioServer.get_bus_index("Effetti")
+	slider_musica.value = db_to_linear(AudioServer.get_bus_volume_db(bus_musica_id))
+	slider_effetti.value = db_to_linear(AudioServer.get_bus_volume_db(bus_effetti_id))
+	GestoreAudio.riproduci_musica(GestoreAudio.minigiochi)
 	aggiorna_testi_tutorial()
+	bottone_opzioni.visible = true
 	label_tempo.text = "In attesa..."
 	label_istruzioni.text = "Leggi il tutorial per iniziare"
 	fiamme.visible = false
@@ -53,18 +72,22 @@ func aggiorna_testi_tutorial() -> void:
 	if not testo_tutorial or not bottone_inizia:
 		return
 	if StatoGioco.input_corrente == StatoGioco.TipoInput.PC:
-		testo_tutorial.text = "Clicca gli elementi grafici con il tasto destro del mouse e segui le istruzioni a schermo."
+		testo_tutorial.text = "Clicca gli elementi grafici con il tasto destro del mouse e segui le istruzioni a schermo.\n\nNB. Completa tutti e 3 i minigiochi entro i rispettivi 15 secondi per ottenere un moltiplicatore bonus alle vendite."
 	else:
 		var tasto = "(A)"
 		if StatoGioco.input_corrente == StatoGioco.TipoInput.PLAYSTATION:
 			tasto = "(✖)"
 		elif StatoGioco.input_corrente == StatoGioco.TipoInput.NINTENDO:
 			tasto = "(B)"
-		testo_tutorial.text = "Usa la Levetta Sinistra per muovere il cursore e premi " + tasto + " per interagire con gli elementi grafici e seguire le istruzioni a schermo."
+		testo_tutorial.text = "Usa la Levetta Sinistra per muovere il cursore e premi " + tasto + " per interagire con gli elementi grafici e seguire le istruzioni a schermo.\n\nNB. Completa tutti e 3 i minigiochi entro i rispettivi 15 secondi per ottenere un moltiplicatore bonus alle vendite."
 
 func _on_inizia_pressed() -> void:
+	GestoreAudio.riproduci_effetto(GestoreAudio.click)
 	tutorial_attivo = false
 	tutorial_layer.visible = false
+	bottone_opzioni.visible = false
+	pannello_opzioni.visible = false
+	indietro_opzioni.visible = false
 	if video_tutorial:
 		video_tutorial.stop()
 	if not StatoGioco.bonus_taglio_valido:
@@ -130,6 +153,16 @@ func gestisci_azione(nome: String, nodo: Area2D) -> void:
 				anima_volo(nodo, coperchio.global_position)
 				pezzi_frutta_inseriti += 1
 				label_istruzioni.text = "Inserisci la frutta: %d / %d" % [pezzi_frutta_inseriti, pezzi_frutta_totali]
+				
+				if pezzi_frutta_inseriti == 3:
+					sprite_frullatore.texture = tex_frullatore_lvl1
+				elif pezzi_frutta_inseriti == 5:
+					sprite_frullatore.texture = tex_frullatore_lvl2
+				elif pezzi_frutta_inseriti == 7:
+					sprite_frullatore.texture = tex_frullatore_lvl3
+				elif pezzi_frutta_inseriti == 10:
+					sprite_frullatore.texture = tex_frullatore_lvl4
+				
 				if pezzi_frutta_inseriti >= pezzi_frutta_totali:
 					fase_attuale = "FRULLA"
 					label_istruzioni.text = "Premi il pulsante per frullare"
@@ -183,7 +216,6 @@ func anima_volo(nodo: Area2D, destinazione: Vector2) -> void:
 	nodo.get_node("CollisionShape2D").disabled = true
 	var durata_totale = 0.4
 	var meta_durata = durata_totale / 2.0
-	#Calcoliamo il punto più alto della parabola
 	var punto_piu_alto = min(nodo.global_position.y, destinazione.y) - 150.0
 	var tween_base = create_tween()
 	tween_base.set_parallel(true)
@@ -194,6 +226,7 @@ func anima_volo(nodo: Area2D, destinazione: Vector2) -> void:
 	tween_arco.tween_property(nodo, "global_position:y", destinazione.y, meta_durata).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 
 func _on_freccia_avanti_pressed() -> void:
+	GestoreAudio.riproduci_effetto(GestoreAudio.click)
 	freccia.visible = false
 	fase_attuale = "IN_VIAGGIO"
 	var larghezza_schermo = get_viewport_rect().size.x
@@ -219,4 +252,23 @@ func esegui_slide_cucina() -> void:
 		fase_attuale = "VERSA_SUCCO"
 		label_istruzioni.text = "Versa il succo nel pentolino"
 	)
-	
+
+func _on_slider_musica_cambiato(valore: float) -> void:
+	AudioServer.set_bus_volume_db(bus_musica_id, linear_to_db(valore))
+
+func _on_slider_effetti_cambiato(valore: float) -> void:
+	AudioServer.set_bus_volume_db(bus_effetti_id, linear_to_db(valore))
+
+func _on_slider_effetti_rilasciato(_valore_non_usato: bool) -> void:
+	GestoreAudio.riproduci_effetto(GestoreAudio.click)
+
+func _on_opzioni_pressed() -> void:
+	GestoreAudio.riproduci_effetto(GestoreAudio.click)
+	pannello_opzioni.visible = true
+	indietro_opzioni.visible = true
+	indietro_opzioni.grab_focus()
+
+func _on_indietro_pressed() -> void:
+	GestoreAudio.riproduci_effetto(GestoreAudio.click)
+	pannello_opzioni.visible = false
+	indietro_opzioni.visible = false

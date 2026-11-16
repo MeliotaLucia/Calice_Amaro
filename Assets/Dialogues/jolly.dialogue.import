@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=15
+type="Resource"
+uid="uid://bh7agxh12reoh"
+path="res://.godot/imported/jolly.dialogue-9e1978521134d3c0be5df521bea9495d.tres"
+
+[deps]
+
+source_file="res://Assets/Dialogues/jolly.dialogue"
+dest_files=["res://.godot/imported/jolly.dialogue-9e1978521134d3c0be5df521bea9495d.tres"]
+
+[params]
+
+defaults=true

@@ -11,7 +11,7 @@ var taccuino_aperto: bool = false
 func _ready() -> void:
 	visible = false
 
-func _unhandled_input(event: InputEvent) -> void:
+func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel") and taccuino_aperto:
 		alterna_taccuino()
 		get_viewport().set_input_as_handled()
@@ -19,9 +19,9 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("apri_taccuino"):
 		if StatoGioco.interfaccia_bloccata and not taccuino_aperto:
 			return
-		if StatoGioco.player != null and StatoGioco.player.is_inside_tree():
-			if not get_tree().paused or taccuino_aperto:
-				alterna_taccuino()
+		#if StatoGioco.player != null and StatoGioco.player.is_inside_tree():
+		if not get_tree().paused or taccuino_aperto:
+			alterna_taccuino()
 
 func alterna_taccuino() -> void:
 	GestoreAudio.riproduci_effetto(GestoreAudio.click)

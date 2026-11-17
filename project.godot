@@ -21,7 +21,7 @@ config/icon="res://icon.svg"
 DialogueManager="*res://addons/dialogue_manager/dialogue_manager.gd"
 StatoGioco="*res://Scripts/statoGioco.gd"
 GestoreAudio="*res://Scenes/gestoreAudio.tscn"
-TaccuinoGui="*res://Scenes/taccuinoGUI.tscn"
+TaccuinoGui="*res://Scenes/TaccuinoGUI.tscn"
 
 [dialogue_manager]
 

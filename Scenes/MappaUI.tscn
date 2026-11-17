@@ -42,7 +42,8 @@ layout_mode = 0
 offset_right = 3840.0
 offset_bottom = 2160.0
 texture = ExtResource("2_1u76t")
-expand_mode = 1
+expand_mode = 3
+stretch_mode = 4
 
 [node name="IconOsamma" type="TextureRect" parent="CentroSchermo/MascheraRitaglio/MappaAperta"]
 layout_mode = 0

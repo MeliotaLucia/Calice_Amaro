@@ -340,14 +340,14 @@ position = Vector2(-11.5, 314.5)
 shape = SubResource("RectangleShape2D_f7sut")
 
 [node name="OggettoMensole1" type="Area2D" parent="."]
-position = Vector2(532, -60)
+position = Vector2(537, -362)
 collision_layer = 2
 script = ExtResource("17_3265c")
 id_dialogo = "mensole_frutta"
 metadata/_custom_type_script = "uid://bo04mi104046n"
 
 [node name="StaticBody2D2" type="StaticBody2D" parent="OggettoMensole1"]
-position = Vector2(2, -2)
+position = Vector2(-8, 272)
 
 [node name="scaffaaleavanto2" type="Sprite2D" parent="OggettoMensole1/StaticBody2D2"]
 position = Vector2(364, -191)
@@ -364,7 +364,7 @@ position = Vector2(1, 79)
 shape = SubResource("RectangleShape2D_c8x73")
 
 [node name="CollisionShape2D3" type="CollisionShape2D" parent="OggettoMensole1"]
-position = Vector2(6, 81)
+position = Vector2(-4, 355)
 shape = SubResource("RectangleShape2D_c8x73")
 
 [node name="OggettoMensole2" type="Area2D" parent="."]

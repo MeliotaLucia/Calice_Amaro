@@ -27,6 +27,7 @@ var timestamp_ultimo_salvataggio: int = 0
 var slot_corrente: int = 1
 var interfaccia_bloccata: bool = false
 var deve_fare_tutorial: bool = false
+var mostra_crediti_all_avvio: bool = false
 
 #Informazioni sul gameplay
 var giorno_corrente: Giorno = Giorno.LUNEDI

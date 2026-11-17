@@ -30,13 +30,13 @@ func elabora_testo_quest() -> String:
 		match StatoGioco.giorno_corrente:
 			StatoGioco.Giorno.LUNEDI:
 				if not StatoGioco.personaggi_ascoltati_oggi.has("Fruttaia"): 
-					fornitori_mancanti.append("Viola")
+					fornitori_mancanti.append("la fruttivendola Viola")
 			StatoGioco.Giorno.MARTEDI:
 				if not StatoGioco.personaggi_ascoltati_oggi.has("Zuccheraio"): 
-					fornitori_mancanti.append("Mario")
+					fornitori_mancanti.append("lo zuccheriere Mario")
 			StatoGioco.Giorno.MERCOLEDI:
 				if not StatoGioco.personaggi_ascoltati_oggi.has("Speziaia"): 
-					fornitori_mancanti.append("Gaia")
+					fornitori_mancanti.append("la speziale Gaia")
 			StatoGioco.Giorno.GIOVEDI:
 				if not StatoGioco.personaggi_ascoltati_oggi.has("Fruttaia"): 
 					fornitori_mancanti.append("Viola")

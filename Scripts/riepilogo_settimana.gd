@@ -74,6 +74,8 @@ func _physics_process(_delta: float) -> void:
 			btn_opzioni.text = "⚙️ (R1)"
 		StatoGioco.TipoInput.NINTENDO:
 			btn_opzioni.text = "⚙️ (R)"
+	if not pannello_opzioni.visible:
+		btn_continua.grab_focus()
 
 func imposta_descrizione() -> void:
 	var nome_settimana = ""

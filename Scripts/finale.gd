@@ -41,4 +41,5 @@ func concludi_gioco() -> void:
 	if FileAccess.file_exists(percorso):
 		DirAccess.remove_absolute(percorso)
 	StatoGioco.reset_totale_nuova_partita()
+	StatoGioco.mostra_crediti_all_avvio = true
 	StatoGioco.vai_a_scena_con_caricamento("res://Scenes/menu.tscn")

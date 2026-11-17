@@ -38,7 +38,6 @@ func _ready() -> void:
 	sfondo2 = sfondo.duplicate()
 	sfondo.get_parent().add_child(sfondo2)
 	sfondo.get_parent().move_child(sfondo2, sfondo.get_index())
-	
 	GestoreAudio.riproduci_musica(GestoreAudio.menuPrincipale)
 	popup_sovrascrivi.get_cancel_button().add_theme_font_size_override("font_size", 20)
 	popup_sovrascrivi.get_ok_button().add_theme_font_size_override("font_size", 20)
@@ -46,7 +45,6 @@ func _ready() -> void:
 	popup_reset.get_ok_button().add_theme_font_size_override("font_size", 20)
 	cancelladati.get_ok_button().add_theme_font_size_override("font_size", 20)
 	
-	menu_bottoni.visible = true
 	if pannello_slot:
 		pannello_slot.visible = false
 		
@@ -85,8 +83,6 @@ func _ready() -> void:
 		if btn and not btn.mouse_entered.is_connected(btn.grab_focus):
 			btn.mouse_entered.connect(btn.grab_focus)
 			
-	inizia.grab_focus()
-	
 	bus_musica_id = AudioServer.get_bus_index("Musica")
 	bus_effetti_id = AudioServer.get_bus_index("Effetti")
 	slider_musica.value = db_to_linear(AudioServer.get_bus_volume_db(bus_musica_id))
@@ -99,6 +95,13 @@ func _ready() -> void:
 	slider_effetti.focus_exited.connect(_on_slider_effetti_focus.bind(false))
 	slider_effetti.mouse_entered.connect(_on_slider_effetti_focus.bind(true))
 	slider_effetti.mouse_exited.connect(_on_slider_effetti_focus.bind(false))
+	
+	if StatoGioco.mostra_crediti_all_avvio:
+		StatoGioco.mostra_crediti_all_avvio = false
+		_on_crediti_pressed()
+	else:
+		menu_bottoni.visible = true
+		inizia.grab_focus()
 
 func _process(delta: float) -> void:
 	var larghezza = sfondo.size.x
